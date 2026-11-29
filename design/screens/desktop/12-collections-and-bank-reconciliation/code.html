@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"tertiary-fixed-dim":"#ffb4a6","primary-fixed-dim":"#a0d1b8","surface-container-highest":"#e1e3df","background":"#f8faf6","on-tertiary-fixed":"#3f0300","primary":"#013625","on-primary-fixed":"#002115","surface-container-high":"#e7e9e5","error-container":"#ffdad6","surface-variant":"#e1e3df","primary-fixed":"#bbeed3","on-primary-container":"#8cbda4","surface-container-lowest":"#ffffff","on-tertiary-fixed-variant":"#832516","on-primary-fixed-variant":"#204f3c","on-tertiary-container":"#ff9683","tertiary-fixed":"#ffdad4","on-background":"#191c1a","surface-bright":"#f8faf6","on-error-container":"#93000a","secondary-fixed-dim":"#eac173","secondary-container":"#ffd484","surface-container-low":"#f3f4f0","tertiary":"#610b02","on-secondary":"#ffffff","outline-variant":"#c0c9c2","on-secondary-fixed":"#261900","inverse-primary":"#a0d1b8","on-primary":"#ffffff","inverse-surface":"#2e312f","outline":"#717973","surface":"#f8faf6","on-secondary-fixed-variant":"#5d4200","on-secondary-container":"#795a16","primary-container":"#1e4d3a","surface-tint":"#396753","tertiary-container":"#812315","surface-dim":"#d9dad7","surface-container":"#edeeeb","on-surface":"#191c1a","secondary":"#785915","error":"#ba1a1a","inverse-on-surface":"#f0f1ed","on-error":"#ffffff","on-surface-variant":"#414944","secondary-fixed":"#ffdea4","on-tertiary":"#ffffff"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"margin":"2rem","space-md":"1rem","space-sm":"0.5rem","space-lg":"1.5rem","gutter":"1.5rem","space-xs":"0.25rem","space-xl":"2rem"},"fontFamily":{"headline-md":["Newsreader"],"label-lg":["Manrope"],"body-sm":["Manrope"],"body-lg":["Manrope"],"display-lg-mobile":["Newsreader"],"body-md":["Manrope"],"label-sm":["Manrope"],"title-md":["Manrope"],"headline-lg":["Newsreader"],"headline-sm":["Newsreader"],"label-md":["Manrope"],"title-lg":["Manrope"],"display-lg":["Newsreader"]},"fontSize":{"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"500"}],"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}],"body-sm":["13px",{"lineHeight":"18px","fontWeight":"400"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"display-lg-mobile":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"500"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.03em","fontWeight":"600"}],"title-md":["16px",{"lineHeight":"24px","fontWeight":"600"}],"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.015em","fontWeight":"500"}],"headline-sm":["20px",{"lineHeight":"28px","fontWeight":"500"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"title-lg":["18px",{"lineHeight":"26px","fontWeight":"600"}],"display-lg":["40px",{"lineHeight":"48px","letterSpacing":"-0.02em","fontWeight":"500"}]}}}}</script></head><body class="bg-surface font-body-md text-body-md text-on-surface"><aside class="fixed left-0 top-0 h-full w-64 bg-primary-container text-on-primary z-50 flex flex-col py-space-lg"><div class="px-space-lg mb-space-lg flex items-center gap-space-sm"><img alt="Steward Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrDtuHvCbyzVJl6uRxoXH7_n2kaV8VsNweSvleovdsGOw-mpg0hX3_sWTWoZpF3aVGL9xmn2d98mFaVSIsHltwqdeRcsbDktJWV5SuE-IAB0t7ReUgGb9GC5-pr2sSRdsvozvmfTdg_ge5bI8qI2fNwj2NV3CUf9eTBqMo-WQ6DxtAes9xHoDKkvSaE4QIGa5g5XarBqdFABusNk7CgpA4K37xttZZq35ghugzIVctM"/><span class="font-headline-sm text-headline-sm text-on-primary tracking-tight">Steward</span></div><nav class="flex-1 px-space-sm space-y-space-xs overflow-y-auto" data-active-classes="bg-primary text-on-primary font-semibold rounded-lg"><a class="flex items-center px-space-md py-space-sm rounded-lg font-body-md text-body-md text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors" data-path="home" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">home</span>Home</a><a class="flex items-center px-space-md py-space-sm rounded-lg font-body-md text-body-md text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors" data-path="savings" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">savings</span>Savings</a><a class="flex items-center px-space-md py-space-sm rounded-lg font-body-md text-body-md text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors" data-path="billing" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">receipt_long</span>Billing</a><a class="flex items-center px-space-md py-space-sm rounded-lg font-body-md text-body-md text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors" data-path="collections" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">account_balance_wallet</span>Collections</a><a class="flex items-center justify-between px-space-md py-space-sm rounded-lg font-body-md text-body-md text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors" data-path="approvals" href="#"><span class="flex items-center"><span class="material-symbols-outlined mr-3 text-[20px]">fact_check</span>Approvals</span><span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">7</span></a><a class="flex items-center px-space-md py-space-sm rounded-lg font-body-md text-body-md text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors" data-path="vendors" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">storefront</span>Vendors</a><a class="flex items-center px-space-md py-space-sm rounded-lg font-body-md text-body-md text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors" data-path="tax-and-filings" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">description</span>Tax and Filings</a><a class="flex items-center px-space-md py-space-sm rounded-lg font-body-md text-body-md text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors" data-path="month-end-and-audit" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">verified</span>Month-End and Audit</a><a class="flex items-center px-space-md py-space-sm rounded-lg font-body-md text-body-md text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors" data-path="helpdesk" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">support_agent</span>Helpdesk</a><a class="flex items-center px-space-md py-space-sm rounded-lg font-body-md text-body-md text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors" data-path="agm-and-meetings" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">groups</span>AGM and Meetings</a><a class="flex items-center px-space-md py-space-sm rounded-lg font-body-md text-body-md text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors" data-path="vault-and-handover" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">folder_managed</span>Vault and Handover</a><a class="flex items-center px-space-md py-space-sm rounded-lg font-body-md text-body-md text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors" data-path="settings" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">settings</span>Settings</a></nav></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface-container-lowest border-b border-outline-variant z-40 px-margin flex items-center justify-between gap-gutter"><div class="flex items-center gap-space-sm"><img alt="Steward Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrDtuHvCbyzVJl6uRxoXH7_n2kaV8VsNweSvleovdsGOw-mpg0hX3_sWTWoZpF3aVGL9xmn2d98mFaVSIsHltwqdeRcsbDktJWV5SuE-IAB0t7ReUgGb9GC5-pr2sSRdsvozvmfTdg_ge5bI8qI2fNwj2NV3CUf9eTBqMo-WQ6DxtAes9xHoDKkvSaE4QIGa5g5XarBqdFABusNk7CgpA4K37xttZZq35ghugzIVctM"/><div><div class="flex items-center gap-1 font-title-md text-title-md text-on-surface cursor-pointer"><span>Lakeview Residency, Bengaluru</span><span class="material-symbols-outlined text-[18px] text-on-surface-variant">expand_more</span></div><div class="font-label-sm text-label-sm text-on-surface-variant">320 flats · FY 2026-27</div></div></div><div class="flex-1 max-w-md"><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-[18px]">search</span><input class="w-full h-10 pl-10 pr-4 rounded-lg bg-surface-container-low border border-outline-variant font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary-container" placeholder="Search flats, vendors, filings, or documents..." type="text"/></div></div><div class="flex items-center gap-space-md"><div class="hidden xl:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm"><span class="material-symbols-outlined text-[14px]">verified_user</span><span>Trusted device</span></div><button class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span></button><div class="flex items-center gap-space-sm"><div class="text-right hidden sm:block"><div class="font-label-lg text-label-lg text-on-surface">Arun Menon</div><div class="inline-block px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">Treasurer</div></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="relative pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<div class="px-margin py-space-lg flex flex-col gap-space-lg">
+<!-- Header Block -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">TREASURY &amp; BANKING</span>
+<span class="text-outline-variant font-label-sm text-label-sm">·</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">HDFC OPERATING ACCOUNT #...8821</span>
+<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-label-sm bg-primary-fixed text-on-primary-fixed-variant ml-1 font-semibold">Active Feed</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Collections &amp; Bank Reconciliation</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Live two-way matching between bank statement credits and society billing receipts · December 2026
+        </p>
+</div>
+<div class="flex items-center gap-space-sm self-start lg:self-auto shrink-0">
+<button class="h-10 px-4 rounded-lg bg-surface-container-lowest text-on-surface font-label-lg text-label-lg shadow-sm hover:bg-surface-container-low transition-colors flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">upload_file</span>
+<span>Upload Bank Statement (CSV/PDF)</span>
+</button>
+<button class="h-10 px-4 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg shadow-sm hover:bg-primary transition-colors flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]">done_all</span>
+<span>Reconcile Selected (4)</span>
+</button>
+</div>
+</div>
+<!-- Reconciliation Health Dashboard (Summary Metrics Bento) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-space-md">
+<!-- Metric 1: Health Ring & Ratio -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Matched Ratio</span>
+<span class="material-symbols-outlined text-primary text-[20px]">check_circle</span>
+</div>
+<div class="flex items-baseline gap-2 my-2">
+<span class="font-headline-lg text-headline-lg text-primary tracking-tight font-semibold">96%</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">142 of 148</span>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary-container h-full rounded-full" style="width: 96%"></div>
+</div>
+</div>
+<!-- Metric 2: Statement Credits -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Statement Credits</span>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">account_balance</span>
+</div>
+<div class="my-2">
+<div class="font-headline-md text-headline-md text-on-surface tracking-tight font-semibold tabular-nums">₹34,58,000</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">148 gross incoming credits</div>
+</div>
+<div class="flex items-center gap-1 font-label-sm text-label-sm text-primary font-medium">
+<span class="material-symbols-outlined text-[14px]">south_east</span>
+<span>+8.4% vs last cycle</span>
+</div>
+</div>
+<!-- Metric 3: Reconciled Receipts -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Reconciled Receipts</span>
+<span class="material-symbols-outlined text-primary-container text-[20px]">receipt_long</span>
+</div>
+<div class="my-2">
+<div class="font-headline-md text-headline-md text-on-surface tracking-tight font-semibold tabular-nums">₹33,20,000</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">Assigned to unit ledgers</div>
+</div>
+<div class="flex items-center gap-1 font-label-sm text-label-sm text-on-surface-variant">
+<span>₹12,400 pending auto-tag</span>
+</div>
+</div>
+<!-- Metric 4: Unmatched Exceptions -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md uppercase tracking-wider text-secondary">Exceptions</span>
+<span class="material-symbols-outlined text-secondary text-[20px]">warning</span>
+</div>
+<div class="my-2">
+<div class="font-headline-md text-headline-md text-secondary tracking-tight font-semibold tabular-nums">6 entries</div>
+<div class="font-label-sm text-label-sm font-semibold text-secondary tabular-nums mt-0.5">₹1,38,000 pending</div>
+</div>
+<div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm self-start">
+<span class="material-symbols-outlined text-[12px]">person_alert</span>
+<span>Requires review</span>
+</div>
+</div>
+<!-- Metric 5: Closing Balance -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Bank Closing Balance</span>
+<span class="material-symbols-outlined text-primary text-[20px]">verified</span>
+</div>
+<div class="my-2">
+<div class="font-headline-md text-headline-md text-primary tracking-tight font-semibold tabular-nums">₹42,18,450</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">As of 05 Dec 2026, 18:30</div>
+</div>
+<div class="flex items-center gap-1 font-label-sm text-label-sm text-on-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-primary inline-block"></span>
+<span>HDFC Core CBS Synchronized</span>
+</div>
+</div>
+</div>
+<!-- Reconciler Split Header & Filter Bar -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-space-sm bg-surface-container-low px-space-md py- space-sm rounded-xl">
+<div class="flex items-center gap-space-md w-full sm:w-auto">
+<div class="flex items-center gap-1 font-label-lg text-label-lg text-on-surface">
+<span class="material-symbols-outlined text-primary-container text-[20px]">sync_alt</span>
+<span class="font-semibold">Bilateral Matching Matrix</span>
+</div>
+<div class="h-4 w-px bg-outline-variant hidden sm:block"></div>
+<div class="flex items-center gap-2">
+<button class="px-2.5 py-1 rounded bg-surface-container-lowest text-primary font-label-sm text-label-sm font-semibold shadow-sm" type="button">All (148)</button>
+<button class="px-2.5 py-1 rounded hover:bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm transition-colors" type="button">Exceptions Only (6)</button>
+<button class="px-2.5 py-1 rounded hover:bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm transition-colors" type="button">High Confidence (138)</button>
+</div>
+</div>
+<div class="flex items-center gap-space-sm w-full sm:w-auto justify-end">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Showing latest verified batch</span>
+<button class="p-1.5 text-on-surface-variant hover:text-on-surface rounded hover:bg-surface-container-high transition-colors" title="Download reconciliation audit CSV" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+</div>
+</div>
+<!-- Split-Screen Ledger Reconciliation View -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-md items-start">
+<!-- LEFT COLUMN: HDFC STATEMENT CREDITS (7 Cols) -->
+<div class="lg:col-span-6 flex flex-col gap-space-sm">
+<!-- Section Header Left -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div>
+<div class="flex items-center gap-2">
+<span class="font-title-md text-title-md text-on-surface font-semibold">HDFC Statement Credits</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">148 txns</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Operating A/C 50200088219011 · Auto-feed</p>
+</div>
+<div class="flex items-center gap-2">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-2.5 top-2 text-[16px] text-on-surface-variant">filter_list</span>
+<input class="h-8 pl-8 pr-3 bg-surface-container-low rounded-lg font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:bg-surface-container-lowest transition-colors w-40" placeholder="Search narration..." type="text"/>
+</div>
+</div>
+</div>
+<!-- Left Items Stack -->
+<div class="flex flex-col gap-space-sm">
+<!-- Item 1 (Matched) -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between gap-space-sm transition-colors hover:bg-surface-container-low/40">
+<div class="flex items-start gap-space-sm min-w-0">
+<div class="w-8 h-8 rounded-lg bg-primary-fixed flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-primary text-[18px]">check</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface font-semibold">04 Dec 2026</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">14:22 IST</span>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface truncate font-medium mt-0.5">
+                  UPI-CR-4340192841-KESHAV
+                </div>
+<div class="font-label-sm text-label-sm text-on-surface-variant truncate">
+                  UTR: 434019284144 · Axis Pay via UPI
+                </div>
+</div>
+</div>
+<div class="text-right shrink-0">
+<div class="font-title-md text-title-md text-on-surface font-semibold tabular-nums">₹7,975.00</div>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary font-semibold mt-0.5">
+<span class="material-symbols-outlined text-[13px]">verified</span>
+<span>Matched</span>
+</span>
+</div>
+</div>
+<!-- Item 2 (Matched) -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between gap-space-sm transition-colors hover:bg-surface-container-low/40">
+<div class="flex items-start gap-space-sm min-w-0">
+<div class="w-8 h-8 rounded-lg bg-primary-fixed flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-primary text-[18px]">check</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface font-semibold">03 Dec 2026</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">18:04 IST</span>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface truncate font-medium mt-0.5">
+                  NEFT-HDFCN263481-VIKRAM M
+                </div>
+<div class="font-label-sm text-label-sm text-on-surface-variant truncate">
+                  CMS NetBanking direct credit
+                </div>
+</div>
+</div>
+<div class="text-right shrink-0">
+<div class="font-title-md text-title-md text-on-surface font-semibold tabular-nums">₹14,800.00</div>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary font-semibold mt-0.5">
+<span class="material-symbols-outlined text-[13px]">verified</span>
+<span>Matched</span>
+</span>
+</div>
+</div>
+<!-- Item 3 (Unmatched - Exception) -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between gap-space-sm bg-secondary-container/10">
+<div class="flex items-start gap-space-sm min-w-0">
+<div class="w-8 h-8 rounded-lg bg-secondary-fixed flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-secondary text-[18px]">priority_high</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface font-semibold">03 Dec 2026</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">11:15 IST</span>
+<span class="px-1.5 py-0.5 rounded text-[10px] font-label-sm bg-secondary-container text-on-secondary-container font-semibold">Needs Review</span>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface truncate font-semibold mt-0.5">
+                  IMPS-P2A-638291048-UNKNOWN
+                </div>
+<div class="font-label-sm text-label-sm text-on-surface-variant truncate">
+                  Ref: SBIN000431 / 'Rajesh K' in IMPS remark
+                </div>
+</div>
+</div>
+<div class="text-right shrink-0">
+<div class="font-title-md text-title-md text-on-surface font-semibold tabular-nums">₹10,800.00</div>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-secondary font-semibold mt-0.5">
+<span class="material-symbols-outlined text-[13px]">error_outline</span>
+<span>Unmatched Credit</span>
+</span>
+</div>
+</div>
+<!-- Item 4 (Matched) -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between gap-space-sm transition-colors hover:bg-surface-container-low/40">
+<div class="flex items-start gap-space-sm min-w-0">
+<div class="w-8 h-8 rounded-lg bg-primary-fixed flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-primary text-[18px]">check</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface font-semibold">02 Dec 2026</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">09:40 IST</span>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface truncate font-medium mt-0.5">
+                  UPI-CR-9281746201-ANANYA S
+                </div>
+<div class="font-label-sm text-label-sm text-on-surface-variant truncate">
+                  Paytm UPI / Society VAN LVRA305
+                </div>
+</div>
+</div>
+<div class="text-right shrink-0">
+<div class="font-title-md text-title-md text-on-surface font-semibold tabular-nums">₹9,350.00</div>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary font-semibold mt-0.5">
+<span class="material-symbols-outlined text-[13px]">verified</span>
+<span>Matched</span>
+</span>
+</div>
+</div>
+<!-- Item 5 (Unmatched - Utility Credit) -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between gap-space-sm bg-secondary-container/10">
+<div class="flex items-start gap-space-sm min-w-0">
+<div class="w-8 h-8 rounded-lg bg-secondary-fixed flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-secondary text-[18px]">account_balance_wallet</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface font-semibold">01 Dec 2026</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">16:50 IST</span>
+<span class="px-1.5 py-0.5 rounded text-[10px] font-label-sm bg-secondary-container text-on-secondary-container font-semibold">Govt/Discom</span>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface truncate font-semibold mt-0.5">
+                  RTGS-CORP-4829103-INFRA REBATE
+                </div>
+<div class="font-label-sm text-label-sm text-on-surface-variant truncate">
+                  BESCOM Solar Generation Export Credit #KA-BLR-098
+                </div>
+</div>
+</div>
+<div class="text-right shrink-0">
+<div class="font-title-md text-title-md text-on-surface font-semibold tabular-nums">₹45,000.00</div>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-secondary font-semibold mt-0.5">
+<span class="material-symbols-outlined text-[13px]">help_outline</span>
+<span>Unmatched Credit</span>
+</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between p-space-sm px-space-md bg-surface-container-low rounded-xl text-on-surface-variant font-label-sm text-label-sm">
+<span>Showing 5 of 148 entries</span>
+<div class="flex items-center gap-1">
+<button class="p-1 rounded hover:bg-surface-container-high transition-colors" type="button"><span class="material-symbols-outlined text-[16px]">chevron_left</span></button>
+<span class="px-2 font-medium text-on-surface">Page 1 of 30</span>
+<button class="p-1 rounded hover:bg-surface-container-high transition-colors" type="button"><span class="material-symbols-outlined text-[16px]">chevron_right</span></button>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN: SOCIETY RECEIPTS & INVOICES (Steward Ingestion) (6 Cols) -->
+<div class="lg:col-span-6 flex flex-col gap-space-sm">
+<!-- Section Header Right -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div>
+<div class="flex items-center gap-2">
+<span class="font-title-md text-title-md text-on-surface font-semibold">Society Invoices &amp; Ledgers</span>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm">Steward Ingestion</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Automated rule-based ledger pairing engine</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-primary">bolt</span>
+<span>AI confidence ranking</span>
+</span>
+</div>
+</div>
+<!-- Right Items Stack (Directly mirroring left for row-level harmony) -->
+<div class="flex flex-col gap-space-sm">
+<!-- Match 1 for Keshav Murthy -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between gap-space-sm">
+<div class="flex items-start gap-space-sm min-w-0">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center shrink-0 mt-0.5 font-label-sm text-label-sm font-semibold text-on-surface">
+                A1
+              </div>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Flat A-102</span>
+<span class="text-on-surface-variant text-[13px]">·</span>
+<span class="font-body-sm text-body-sm text-on-surface truncate">Keshav Murthy</span>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant truncate">
+                  Dec Maintenance Invoice #INV-12-0102
+                </div>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="inline-flex items-center px-1.5 py-0.2 rounded text-[10px] font-label-sm bg-primary text-on-primary font-medium">Confidence 100%</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Matched via VAN</span>
+</div>
+</div>
+</div>
+<div class="text-right shrink-0">
+<div class="font-title-md text-title-md text-on-surface font-semibold tabular-nums">₹7,975.00</div>
+<span class="font-label-sm text-label-sm text-primary font-medium">Ledger Updated</span>
+</div>
+</div>
+<!-- Match 2 for Vikram Mehta -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between gap-space-sm">
+<div class="flex items-start gap-space-sm min-w-0">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center shrink-0 mt-0.5 font-label-sm text-label-sm font-semibold text-on-surface">
+                D12
+              </div>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Flat D-1201</span>
+<span class="text-on-surface-variant text-[13px]">·</span>
+<span class="font-body-sm text-body-sm text-on-surface truncate">Vikram Mehta</span>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant truncate">
+                  Dec Maintenance Invoice #INV-12-1201
+                </div>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="inline-flex items-center px-1.5 py-0.2 rounded text-[10px] font-label-sm bg-primary text-on-primary font-medium">Confidence 100%</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Matched via CMS Narration</span>
+</div>
+</div>
+</div>
+<div class="text-right shrink-0">
+<div class="font-title-md text-title-md text-on-surface font-semibold tabular-nums">₹14,800.00</div>
+<span class="font-label-sm text-label-sm text-primary font-medium">Ledger Updated</span>
+</div>
+</div>
+<!-- Match 3 for IMPS Unknown (Actionable Suggestion) -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div class="flex items-start gap-space-sm min-w-0">
+<div class="w-8 h-8 rounded-lg bg-secondary-fixed-dim/40 text-on-secondary-fixed-variant flex items-center justify-center shrink-0 mt-0.5 font-label-sm text-label-sm font-semibold">
+                C3
+              </div>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Suggested: Flat C-303</span>
+<span class="text-on-surface-variant text-[13px]">·</span>
+<span class="font-body-sm text-body-sm text-on-surface truncate">Rajesh Kumar</span>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant truncate">
+                  Outstanding Due: ₹10,800 (Dec Bill #INV-12-0303)
+                </div>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="inline-flex items-center px-1.5 py-0.2 rounded text-[10px] font-label-sm bg-secondary-fixed text-on-secondary-fixed-variant font-bold">85% Match</span>
+<span class="font-label-sm text-label-sm text-secondary font-medium">Narration matched 'Rajesh K'</span>
+</div>
+</div>
+</div>
+<div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0 pt-2 sm:pt-0">
+<div class="font-title-md text-title-md text-on-surface font-semibold tabular-nums hidden sm:block">₹10,800.00</div>
+<button class="h-8 px-3 rounded-lg bg-primary-container text-on-primary font-label-sm text-label-sm hover:bg-primary transition-colors flex items-center gap-1 shadow-sm whitespace-nowrap" type="button">
+<span class="material-symbols-outlined text-[14px]">link</span>
+<span>One-Tap Confirm Match</span>
+</button>
+</div>
+</div>
+<!-- Match 4 for Ananya Sen -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between gap-space-sm">
+<div class="flex items-start gap-space-sm min-w-0">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center shrink-0 mt-0.5 font-label-sm text-label-sm font-semibold text-on-surface">
+                A3
+              </div>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Flat A-305</span>
+<span class="text-on-surface-variant text-[13px]">·</span>
+<span class="font-body-sm text-body-sm text-on-surface truncate">Ananya Sen</span>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant truncate">
+                  Dec Maintenance Invoice #INV-12-0305
+                </div>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="inline-flex items-center px-1.5 py-0.2 rounded text-[10px] font-label-sm bg-primary text-on-primary font-medium">Confidence 100%</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Matched via Smart UPI Link</span>
+</div>
+</div>
+</div>
+<div class="text-right shrink-0">
+<div class="font-title-md text-title-md text-on-surface font-semibold tabular-nums">₹9,350.00</div>
+<span class="font-label-sm text-label-sm text-primary font-medium">Ledger Updated</span>
+</div>
+</div>
+<!-- Match 5 for BESCOM Solar Rebate (Actionable Ledger Routing) -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div class="flex items-start gap-space-sm min-w-0">
+<div class="w-8 h-8 rounded-lg bg-secondary-fixed-dim/40 text-on-secondary-fixed-variant flex items-center justify-center shrink-0 mt-0.5 font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[16px]">solar_power</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface font-semibold">BESCOM Power Export</span>
+<span class="text-on-surface-variant text-[13px]">·</span>
+<span class="font-body-sm text-body-sm text-on-surface truncate">Solar Grid Return</span>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant truncate">
+                  Ledger Head: Common Utility Rebates (4100-BESCOM)
+                </div>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="inline-flex items-center px-1.5 py-0.2 rounded text-[10px] font-label-sm bg-secondary-fixed text-on-secondary-fixed-variant font-bold">Non-Resident Credit</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Recurring Net Metering</span>
+</div>
+</div>
+</div>
+<div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0 pt-2 sm:pt-0">
+<div class="font-title-md text-title-md text-on-surface font-semibold tabular-nums hidden sm:block">₹45,000.00</div>
+<button class="h-8 px-3 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-sm text-label-sm transition-colors flex items-center gap-1 shadow-sm whitespace-nowrap" type="button">
+<span class="material-symbols-outlined text-[14px]">edit_note</span>
+<span>Assign to Ledger</span>
+</button>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between p-space-sm px-space-md bg-surface-container-low rounded-xl text-on-surface-variant font-label-sm text-label-sm">
+<span>Steward Ingestion Sync: 100% active</span>
+<button class="text-primary font-semibold hover:underline flex items-center gap-1" type="button">
+<span>Configure Auto-Rules</span>
+<span class="material-symbols-outlined text-[14px]">settings</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Match Rule Info Footer Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-primary-fixed text-on-primary-fixed-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">smart_toy</span>
+</div>
+<div>
+<div class="font-title-md text-title-md text-on-surface font-semibold">Steward Automated Reconciler</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Matches on Virtual Account Number (VAN), Flat UTR patterns, and exact invoice amount. Kavya (Accountant) has reviewed 142 matches.
+          </p>
+</div>
+</div>
+<div class="flex items-center gap-space-md shrink-0 border-t md:border-t-0 pt-2 md:pt-0">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">verified_user</span>
+<span class="font-label-sm text-label-sm text-on-surface font-medium">Audit Trail Logged</span>
+</div>
+<button class="text-primary font-label-sm text-label-sm font-semibold hover:underline" type="button">
+          View Audit History
+        </button>
+</div>
+</div>
+</div>
+</div></main></div></body></html>

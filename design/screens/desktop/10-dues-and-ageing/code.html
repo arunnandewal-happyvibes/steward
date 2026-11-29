@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"tertiary-fixed-dim":"#ffb4a6","primary-fixed-dim":"#a0d1b8","surface-container-highest":"#e1e3df","background":"#f8faf6","on-tertiary-fixed":"#3f0300","primary":"#013625","on-primary-fixed":"#002115","surface-container-high":"#e7e9e5","error-container":"#ffdad6","surface-variant":"#e1e3df","primary-fixed":"#bbeed3","on-primary-container":"#8cbda4","surface-container-lowest":"#ffffff","on-tertiary-fixed-variant":"#832516","on-primary-fixed-variant":"#204f3c","on-tertiary-container":"#ff9683","tertiary-fixed":"#ffdad4","on-background":"#191c1a","surface-bright":"#f8faf6","on-error-container":"#93000a","secondary-fixed-dim":"#eac173","secondary-container":"#ffd484","surface-container-low":"#f3f4f0","tertiary":"#610b02","on-secondary":"#ffffff","outline-variant":"#c0c9c2","on-secondary-fixed":"#261900","inverse-primary":"#a0d1b8","on-primary":"#ffffff","inverse-surface":"#2e312f","outline":"#717973","surface":"#f8faf6","on-secondary-fixed-variant":"#5d4200","on-secondary-container":"#795a16","primary-container":"#1e4d3a","surface-tint":"#396753","tertiary-container":"#812315","surface-dim":"#d9dad7","surface-container":"#edeeeb","on-surface":"#191c1a","secondary":"#785915","error":"#ba1a1a","inverse-on-surface":"#f0f1ed","on-error":"#ffffff","on-surface-variant":"#414944","secondary-fixed":"#ffdea4","on-tertiary":"#ffffff"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"margin":"2rem","space-md":"1rem","space-sm":"0.5rem","space-lg":"1.5rem","gutter":"1.5rem","space-xs":"0.25rem","space-xl":"2rem"},"fontFamily":{"headline-md":["Newsreader"],"label-lg":["Manrope"],"body-sm":["Manrope"],"body-lg":["Manrope"],"display-lg-mobile":["Newsreader"],"body-md":["Manrope"],"label-sm":["Manrope"],"title-md":["Manrope"],"headline-lg":["Newsreader"],"headline-sm":["Newsreader"],"label-md":["Manrope"],"title-lg":["Manrope"],"display-lg":["Newsreader"]},"fontSize":{"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"500"}],"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}],"body-sm":["13px",{"lineHeight":"18px","fontWeight":"400"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"display-lg-mobile":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"500"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.03em","fontWeight":"600"}],"title-md":["16px",{"lineHeight":"24px","fontWeight":"600"}],"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.015em","fontWeight":"500"}],"headline-sm":["20px",{"lineHeight":"28px","fontWeight":"500"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"title-lg":["18px",{"lineHeight":"26px","fontWeight":"600"}],"display-lg":["40px",{"lineHeight":"48px","letterSpacing":"-0.02em","fontWeight":"500"}]}}}}</script></head><body class="bg-surface font-body-md text-body-md text-on-surface"><aside class="fixed left-0 top-0 h-full w-64 bg-primary-container text-on-primary z-50 flex flex-col py-space-lg"><div class="px-space-lg mb-space-lg flex items-center gap-space-sm"><img alt="Steward Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrDtuHvCbyzVJl6uRxoXH7_n2kaV8VsNweSvleovdsGOw-mpg0hX3_sWTWoZpF3aVGL9xmn2d98mFaVSIsHltwqdeRcsbDktJWV5SuE-IAB0t7ReUgGb9GC5-pr2sSRdsvozvmfTdg_ge5bI8qI2fNwj2NV3CUf9eTBqMo-WQ6DxtAes9xHoDKkvSaE4QIGa5g5XarBqdFABusNk7CgpA4K37xttZZq35ghugzIVctM"/><span class="font-headline-sm text-headline-sm text-on-primary tracking-tight">Steward</span></div><nav class="flex-1 px-space-sm space-y-space-xs overflow-y-auto" data-active-classes="bg-primary text-on-primary font-semibold rounded-lg"><a class="flex items-center px-space-md py-space-sm rounded-lg font-body-md text-body-md text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors" data-path="home" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">home</span>Home</a><a class="flex items-center px-space-md py-space-sm rounded-lg font-body-md text-body-md text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors" data-path="savings" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">savings</span>Savings</a><a class="flex items-center px-space-md py-space-sm rounded-lg font-body-md text-body-md text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors" data-path="billing" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">receipt_long</span>Billing</a><a class="flex items-center px-space-md py-space-sm rounded-lg font-body-md text-body-md text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors" data-path="collections" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">account_balance_wallet</span>Collections</a><a class="flex items-center justify-between px-space-md py-space-sm rounded-lg font-body-md text-body-md text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors" data-path="approvals" href="#"><span class="flex items-center"><span class="material-symbols-outlined mr-3 text-[20px]">fact_check</span>Approvals</span><span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">7</span></a><a class="flex items-center px-space-md py-space-sm rounded-lg font-body-md text-body-md text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors" data-path="vendors" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">storefront</span>Vendors</a><a class="flex items-center px-space-md py-space-sm rounded-lg font-body-md text-body-md text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors" data-path="tax-and-filings" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">description</span>Tax and Filings</a><a class="flex items-center px-space-md py-space-sm rounded-lg font-body-md text-body-md text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors" data-path="month-end-and-audit" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">verified</span>Month-End and Audit</a><a class="flex items-center px-space-md py-space-sm rounded-lg font-body-md text-body-md text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors" data-path="helpdesk" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">support_agent</span>Helpdesk</a><a class="flex items-center px-space-md py-space-sm rounded-lg font-body-md text-body-md text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors" data-path="agm-and-meetings" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">groups</span>AGM and Meetings</a><a class="flex items-center px-space-md py-space-sm rounded-lg font-body-md text-body-md text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors" data-path="vault-and-handover" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">folder_managed</span>Vault and Handover</a><a class="flex items-center px-space-md py-space-sm rounded-lg font-body-md text-body-md text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors" data-path="settings" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">settings</span>Settings</a></nav></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface-container-lowest border-b border-outline-variant z-40 px-margin flex items-center justify-between gap-gutter"><div class="flex items-center gap-space-sm"><img alt="Steward Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrDtuHvCbyzVJl6uRxoXH7_n2kaV8VsNweSvleovdsGOw-mpg0hX3_sWTWoZpF3aVGL9xmn2d98mFaVSIsHltwqdeRcsbDktJWV5SuE-IAB0t7ReUgGb9GC5-pr2sSRdsvozvmfTdg_ge5bI8qI2fNwj2NV3CUf9eTBqMo-WQ6DxtAes9xHoDKkvSaE4QIGa5g5XarBqdFABusNk7CgpA4K37xttZZq35ghugzIVctM"/><div><div class="flex items-center gap-1 font-title-md text-title-md text-on-surface cursor-pointer"><span>Lakeview Residency, Bengaluru</span><span class="material-symbols-outlined text-[18px] text-on-surface-variant">expand_more</span></div><div class="font-label-sm text-label-sm text-on-surface-variant">320 flats · FY 2026-27</div></div></div><div class="flex-1 max-w-md"><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-[18px]">search</span><input class="w-full h-10 pl-10 pr-4 rounded-lg bg-surface-container-low border border-outline-variant font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary-container" placeholder="Search flats, vendors, filings, or documents..." type="text"/></div></div><div class="flex items-center gap-space-md"><div class="hidden xl:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm"><span class="material-symbols-outlined text-[14px]">verified_user</span><span>Trusted device</span></div><button class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span></button><div class="flex items-center gap-space-sm"><div class="text-right hidden sm:block"><div class="font-label-lg text-label-lg text-on-surface">Arun Menon</div><div class="inline-block px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">Treasurer</div></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="relative pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full px-margin pb-space-xl">
+<!-- Top Breadcrumb & Page Header Section -->
+<div class="pt-space-lg pb-space-lg flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+<div class="space-y-space-xs">
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant tracking-wider uppercase">Collections &amp; Receivables</span>
+<span class="font-label-sm text-label-sm text-outline-variant">·</span>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">FY 2026-27</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Dues &amp; Ageing Analysis</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Outstanding maintenance tracking, ageing buckets, and committee-governed recovery reminders.</p>
+</div>
+<div class="flex items-center gap-space-sm flex-shrink-0">
+<button class="h-10 px-space-md rounded-lg bg-surface-container-lowest border border-outline-variant font-label-lg text-label-lg text-on-surface hover:bg-surface-container-low transition-colors flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">download</span>
+        Export Ageing Ledger
+      </button>
+<button class="h-10 px-space-md rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary transition-colors flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]">notifications_active</span>
+        Send Bulk Reminder (28 Flats)
+      </button>
+</div>
+</div>
+<!-- Key Metrics & Ageing Buckets Bento Overview -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-gutter mb-space-lg">
+<!-- Macro Summary Metric -->
+<div class="lg:col-span-1 rounded-lg bg-surface-container-lowest border border-outline-variant p-space-lg flex flex-col justify-between">
+<div>
+<div class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wide">Total Outstanding</div>
+<div class="mt-2 font-headline-lg text-headline-lg text-on-surface tracking-tight">₹3,42,000</div>
+<div class="mt-1 font-body-sm text-body-sm text-on-surface-variant">28 of 320 Flats in Default</div>
+</div>
+<div class="pt-space-md border-t border-outline-variant mt-4">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface-variant">On-time collection</span>
+<span class="font-bold text-primary">91.1%</span>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full mt-1.5 overflow-hidden">
+<div class="bg-primary-container h-full rounded-full" style="width: 91.1%;"></div>
+</div>
+</div>
+</div>
+<!-- Bucket 1: 0–30 Days -->
+<div class="rounded-lg bg-surface-container-lowest border border-outline-variant p-space-lg flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wide">0–30 Days</span>
+<span class="px-2 py-0.5 rounded bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm">Low Risk</span>
+</div>
+<div class="mt-2 font-headline-lg text-headline-lg text-on-surface tracking-tight">₹2,10,000</div>
+<div class="mt-1 font-body-sm text-body-sm text-on-surface-variant">16 flats · 60% of total dues</div>
+</div>
+<div class="pt-space-md border-t border-outline-variant mt-4 font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary">schedule</span>
+<span>Current billing cycle</span>
+</div>
+</div>
+<!-- Bucket 2: 31–60 Days -->
+<div class="rounded-lg bg-surface-container-lowest border border-outline-variant p-space-lg flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wide">31–60 Days</span>
+<span class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">Follow-up Active</span>
+</div>
+<div class="mt-2 font-headline-lg text-headline-lg text-on-surface tracking-tight">₹82,000</div>
+<div class="mt-1 font-body-sm text-body-sm text-on-surface-variant">7 flats · 23% of total dues</div>
+</div>
+<div class="pt-space-md border-t border-outline-variant mt-4 font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">mark_chat_read</span>
+<span>1 month overdue</span>
+</div>
+</div>
+<!-- Bucket 3: 61–90 Days -->
+<div class="rounded-lg bg-surface-container-lowest border border-outline-variant p-space-lg flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wide">61–90 Days</span>
+<span class="px-2 py-0.5 rounded border border-secondary text-secondary font-label-sm text-label-sm">Notice Triggered</span>
+</div>
+<div class="mt-2 font-headline-lg text-headline-lg text-on-surface tracking-tight">₹34,000</div>
+<div class="mt-1 font-body-sm text-body-sm text-on-surface-variant">3 flats · 10% of total dues</div>
+</div>
+<div class="pt-space-md border-t border-outline-variant mt-4 font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">mail</span>
+<span>Demand letters queued</span>
+</div>
+</div>
+<!-- Bucket 4: 90+ Days -->
+<div class="rounded-lg bg-surface-container-lowest border border-outline-variant p-space-lg flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wide">90+ Days</span>
+<span class="px-2 py-0.5 rounded bg-tertiary-container text-on-tertiary font-label-sm text-label-sm">Action Required</span>
+</div>
+<div class="mt-2 font-headline-lg text-headline-lg text-tertiary tracking-tight">₹16,000</div>
+<div class="mt-1 font-body-sm text-body-sm text-on-surface-variant">2 flats · 5% of total dues</div>
+</div>
+<div class="pt-space-md border-t border-outline-variant mt-4 font-body-sm text-body-sm text-tertiary flex items-center gap-1.5 font-medium">
+<span class="material-symbols-outlined text-[16px]">gavel</span>
+<span>Legal escalation ready</span>
+</div>
+</div>
+</div>
+<!-- Filter & Action Toolbar -->
+<div class="rounded-lg bg-surface-container-lowest border border-outline-variant p-space-md mb-space-lg flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<div class="flex flex-wrap items-center gap-space-sm flex-1">
+<div class="relative min-w-[280px] max-w-sm flex-1">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-on-surface-variant text-[18px]">search</span>
+<input class="w-full h-10 pl-10 pr-3 rounded-lg bg-surface-container-low border border-outline-variant font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary-container" placeholder="Search by flat, resident name, or mobile..." type="text"/>
+</div>
+<div class="flex flex-wrap items-center gap-1.5">
+<button class="px-3 py-1.5 rounded-lg bg-primary-container text-on-primary font-label-sm text-label-sm flex items-center gap-1" type="button">
+<span>All Overdue</span>
+<span class="opacity-80">(28)</span>
+</button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface font-label-sm text-label-sm hover:bg-surface-container transition-colors flex items-center gap-1" type="button">
+<span>90+ Days Critical</span>
+<span class="text-tertiary font-bold">(2)</span>
+</button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface font-label-sm text-label-sm hover:bg-surface-container transition-colors" type="button">
+          Tenanted Units (8)
+        </button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface font-label-sm text-label-sm hover:bg-surface-container transition-colors" type="button">
+          Disputed Balance (1)
+        </button>
+</div>
+</div>
+<div class="flex items-center justify-between lg:justify-end gap-space-sm border-t lg:border-t-0 pt-space-sm lg:pt-0 border-outline-variant">
+<label class="flex items-center gap-2 cursor-pointer select-none">
+<input class="w-4 h-4 rounded border-outline-variant accent-primary cursor-pointer" id="selectAllFlats" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Select all 28 flats for WhatsApp + Email reminder</span>
+</label>
+</div>
+</div>
+<!-- Main Ledger Table Container -->
+<div class="rounded-lg bg-surface-container-lowest border border-outline-variant overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="w-10 px-4 py-3 text-center">
+<input class="w-4 h-4 rounded border-outline-variant accent-primary cursor-pointer" type="checkbox"/>
+</th>
+<th class="px-4 py-3 font-label-sm text-label-sm text-on-surface uppercase tracking-wider">Flat</th>
+<th class="px-4 py-3 font-label-sm text-label-sm text-on-surface uppercase tracking-wider">Resident Details</th>
+<th class="px-4 py-3 font-label-sm text-label-sm text-on-surface uppercase tracking-wider">Tenancy</th>
+<th class="px-4 py-3 font-label-sm text-label-sm text-on-surface uppercase tracking-wider text-right">Total Due</th>
+<th class="px-4 py-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-right">0–30d</th>
+<th class="px-4 py-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-right">31–60d</th>
+<th class="px-4 py-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-right">61–90d</th>
+<th class="px-4 py-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-right">90+d</th>
+<th class="px-4 py-3 font-label-sm text-label-sm text-on-surface uppercase tracking-wider">Last Reminder</th>
+<th class="px-4 py-3 font-label-sm text-label-sm text-on-surface uppercase tracking-wider text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant font-body-md text-body-md text-on-surface">
+<!-- Row 1: Flat B-402 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="px-4 py-3.5 text-center">
+<input class="w-4 h-4 rounded border-outline-variant accent-primary cursor-pointer row-checkbox" type="checkbox"/>
+</td>
+<td class="px-4 py-3.5 font-label-lg text-label-lg text-on-surface font-semibold">
+              B-402
+            </td>
+<td class="px-4 py-3.5">
+<div class="font-body-md text-body-md text-on-surface font-medium">Sunita Rao</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">+91 98452 11204</div>
+</td>
+<td class="px-4 py-3.5">
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Owner</span>
+</td>
+<td class="px-4 py-3.5 text-right font-title-md text-title-md text-on-surface font-semibold tabular-nums">
+              ₹30,294
+              <div class="font-label-sm text-label-sm text-secondary font-normal">Incl. ₹594 fee</div>
+</td>
+<td class="px-4 py-3.5 text-right font-body-sm text-body-sm tabular-nums text-on-surface">₹9,900</td>
+<td class="px-4 py-3.5 text-right font-body-sm text-body-sm tabular-nums font-semibold text-secondary">₹19,800</td>
+<td class="px-4 py-3.5 text-right font-body-sm text-body-sm tabular-nums text-outline-variant">—</td>
+<td class="px-4 py-3.5 text-right font-body-sm text-body-sm tabular-nums text-outline-variant">—</td>
+<td class="px-4 py-3.5">
+<div class="font-body-sm text-body-sm text-on-surface">28 Nov 2026</div>
+<div class="flex items-center gap-1 font-label-sm text-label-sm text-primary">
+<span class="material-symbols-outlined text-[14px]">done_all</span>
+<span>WhatsApp Delivered</span>
+</div>
+</td>
+<td class="px-4 py-3.5 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="h-8 px-2.5 rounded-lg bg-surface-container border border-outline-variant text-on-surface font-label-sm text-label-sm hover:bg-surface-container-high transition-colors" type="button">
+                  View Ledger
+                </button>
+<button class="h-8 px-2.5 rounded-lg bg-primary-container text-on-primary font-label-sm text-label-sm hover:bg-primary transition-colors flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[14px]">send</span>
+                  1-Tap Reminder
+                </button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Flat C-104 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors bg-error-container/10">
+<td class="px-4 py-3.5 text-center">
+<input class="w-4 h-4 rounded border-outline-variant accent-primary cursor-pointer row-checkbox" type="checkbox"/>
+</td>
+<td class="px-4 py-3.5 font-label-lg text-label-lg text-on-surface font-semibold">
+              C-104
+            </td>
+<td class="px-4 py-3.5">
+<div class="flex items-center gap-2">
+<span class="font-body-md text-body-md text-on-surface font-medium">Harish Kulkarni</span>
+<span class="px-1.5 py-0.5 rounded bg-tertiary text-on-tertiary font-label-sm text-label-sm">Critical Default</span>
+</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">+91 94481 77390</div>
+</td>
+<td class="px-4 py-3.5">
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Owner</span>
+</td>
+<td class="px-4 py-3.5 text-right font-title-md text-title-md text-tertiary font-bold tabular-nums">
+              ₹16,000
+            </td>
+<td class="px-4 py-3.5 text-right font-body-sm text-body-sm tabular-nums text-outline-variant">—</td>
+<td class="px-4 py-3.5 text-right font-body-sm text-body-sm tabular-nums text-outline-variant">—</td>
+<td class="px-4 py-3.5 text-right font-body-sm text-body-sm tabular-nums text-outline-variant">—</td>
+<td class="px-4 py-3.5 text-right font-body-sm text-body-sm tabular-nums font-bold text-tertiary">₹16,000</td>
+<td class="px-4 py-3.5">
+<div class="font-body-sm text-body-sm text-on-surface">15 Nov 2026</div>
+<div class="font-label-sm text-label-sm text-tertiary font-medium">Formal Notice Sent</div>
+</td>
+<td class="px-4 py-3.5 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="h-8 px-2.5 rounded-lg bg-surface-container border border-outline-variant text-on-surface font-label-sm text-label-sm hover:bg-surface-container-high transition-colors" type="button">
+                  View Ledger
+                </button>
+<button class="h-8 px-2.5 rounded-lg bg-tertiary text-on-tertiary font-label-sm text-label-sm hover:bg-tertiary-container transition-colors flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[14px]">priority_high</span>
+                  Escalate to Secretary
+                </button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Flat D-702 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="px-4 py-3.5 text-center">
+<input class="w-4 h-4 rounded border-outline-variant accent-primary cursor-pointer row-checkbox" type="checkbox"/>
+</td>
+<td class="px-4 py-3.5 font-label-lg text-label-lg text-on-surface font-semibold">
+              D-702
+            </td>
+<td class="px-4 py-3.5">
+<div class="font-body-md text-body-md text-on-surface font-medium">Praveen Kumar</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">+91 97410 88219 (Owner: V. Sridhar)</div>
+</td>
+<td class="px-4 py-3.5">
+<span class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">Tenant</span>
+</td>
+<td class="px-4 py-3.5 text-right font-title-md text-title-md text-on-surface font-semibold tabular-nums">
+              ₹14,800
+            </td>
+<td class="px-4 py-3.5 text-right font-body-sm text-body-sm tabular-nums text-outline-variant">—</td>
+<td class="px-4 py-3.5 text-right font-body-sm text-body-sm tabular-nums font-semibold text-secondary">₹14,800</td>
+<td class="px-4 py-3.5 text-right font-body-sm text-body-sm tabular-nums text-outline-variant">—</td>
+<td class="px-4 py-3.5 text-right font-body-sm text-body-sm tabular-nums text-outline-variant">—</td>
+<td class="px-4 py-3.5">
+<div class="font-body-sm text-body-sm text-on-surface">01 Dec 2026</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">SMS Delivered</div>
+</td>
+<td class="px-4 py-3.5 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="h-8 px-2.5 rounded-lg bg-surface-container border border-outline-variant text-on-surface font-label-sm text-label-sm hover:bg-surface-container-high transition-colors" type="button">
+                  View
+                </button>
+<button class="h-8 px-2.5 rounded-lg bg-primary-container text-on-primary font-label-sm text-label-sm hover:bg-primary transition-colors flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[14px]">send</span>
+                  1-Tap Reminder
+                </button>
+</div>
+</td>
+</tr>
+<!-- Row 4: Flat A-305 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="px-4 py-3.5 text-center">
+<input class="w-4 h-4 rounded border-outline-variant accent-primary cursor-pointer row-checkbox" type="checkbox"/>
+</td>
+<td class="px-4 py-3.5 font-label-lg text-label-lg text-on-surface font-semibold">
+              A-305
+            </td>
+<td class="px-4 py-3.5">
+<div class="font-body-md text-body-md text-on-surface font-medium">Ananya Sen</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">+91 99002 44102</div>
+</td>
+<td class="px-4 py-3.5">
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Owner</span>
+</td>
+<td class="px-4 py-3.5 text-right font-title-md text-title-md text-on-surface font-semibold tabular-nums">
+              ₹19,200
+            </td>
+<td class="px-4 py-3.5 text-right font-body-sm text-body-sm tabular-nums text-outline-variant">—</td>
+<td class="px-4 py-3.5 text-right font-body-sm text-body-sm tabular-nums text-outline-variant">—</td>
+<td class="px-4 py-3.5 text-right font-body-sm text-body-sm tabular-nums font-semibold text-secondary">₹19,200</td>
+<td class="px-4 py-3.5 text-right font-body-sm text-body-sm tabular-nums text-outline-variant">—</td>
+<td class="px-4 py-3.5">
+<div class="font-body-sm text-body-sm text-on-surface">20 Nov 2026</div>
+<div class="font-label-sm text-label-sm text-secondary font-medium">Demand Note (Email)</div>
+</td>
+<td class="px-4 py-3.5 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="h-8 px-2.5 rounded-lg bg-surface-container border border-outline-variant text-on-surface font-label-sm text-label-sm hover:bg-surface-container-high transition-colors" type="button">
+                  View
+                </button>
+<button class="h-8 px-2.5 rounded-lg bg-primary-container text-on-primary font-label-sm text-label-sm hover:bg-primary transition-colors flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[14px]">send</span>
+                  1-Tap Reminder
+                </button>
+</div>
+</td>
+</tr>
+<!-- Row 5: Flat E-501 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="px-4 py-3.5 text-center">
+<input class="w-4 h-4 rounded border-outline-variant accent-primary cursor-pointer row-checkbox" type="checkbox"/>
+</td>
+<td class="px-4 py-3.5 font-label-lg text-label-lg text-on-surface font-semibold">
+              E-501
+            </td>
+<td class="px-4 py-3.5">
+<div class="font-body-md text-body-md text-on-surface font-medium">Rajesh G.</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">+91 98860 12890</div>
+</td>
+<td class="px-4 py-3.5">
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Owner</span>
+</td>
+<td class="px-4 py-3.5 text-right font-title-md text-title-md text-on-surface font-semibold tabular-nums">
+              ₹8,850
+            </td>
+<td class="px-4 py-3.5 text-right font-body-sm text-body-sm tabular-nums text-on-surface">₹8,850</td>
+<td class="px-4 py-3.5 text-right font-body-sm text-body-sm tabular-nums text-outline-variant">—</td>
+<td class="px-4 py-3.5 text-right font-body-sm text-body-sm tabular-nums text-outline-variant">—</td>
+<td class="px-4 py-3.5 text-right font-body-sm text-body-sm tabular-nums text-outline-variant">—</td>
+<td class="px-4 py-3.5">
+<div class="font-body-sm text-body-sm text-on-surface">04 Dec 2026</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">WhatsApp Clicked</div>
+</td>
+<td class="px-4 py-3.5 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="h-8 px-2.5 rounded-lg bg-surface-container border border-outline-variant text-on-surface font-label-sm text-label-sm hover:bg-surface-container-high transition-colors" type="button">
+                  View
+                </button>
+<button class="h-8 px-2.5 rounded-lg bg-primary-container text-on-primary font-label-sm text-label-sm hover:bg-primary transition-colors flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[14px]">send</span>
+                  1-Tap Reminder
+                </button>
+</div>
+</td>
+</tr>
+<!-- Row 6: Flat F-202 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="px-4 py-3.5 text-center">
+<input class="w-4 h-4 rounded border-outline-variant accent-primary cursor-pointer row-checkbox" type="checkbox"/>
+</td>
+<td class="px-4 py-3.5 font-label-lg text-label-lg text-on-surface font-semibold">
+              F-202
+            </td>
+<td class="px-4 py-3.5">
+<div class="font-body-md text-body-md text-on-surface font-medium">Karthik Raman</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">+91 96112 55401</div>
+</td>
+<td class="px-4 py-3.5">
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Owner</span>
+</td>
+<td class="px-4 py-3.5 text-right font-title-md text-title-md text-on-surface font-semibold tabular-nums">
+              ₹7,975
+            </td>
+<td class="px-4 py-3.5 text-right font-body-sm text-body-sm tabular-nums text-on-surface">₹7,975</td>
+<td class="px-4 py-3.5 text-right font-body-sm text-body-sm tabular-nums text-outline-variant">—</td>
+<td class="px-4 py-3.5 text-right font-body-sm text-body-sm tabular-nums text-outline-variant">—</td>
+<td class="px-4 py-3.5 text-right font-body-sm text-body-sm tabular-nums text-outline-variant">—</td>
+<td class="px-4 py-3.5">
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Not sent yet</span>
+</td>
+<td class="px-4 py-3.5 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="h-8 px-2.5 rounded-lg bg-surface-container border border-outline-variant text-on-surface font-label-sm text-label-sm hover:bg-surface-container-high transition-colors" type="button">
+                  View
+                </button>
+<button class="h-8 px-2.5 rounded-lg bg-primary-container text-on-primary font-label-sm text-label-sm hover:bg-primary transition-colors flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[14px]">send</span>
+                  Send Reminder
+                </button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer / Pagination Metadata -->
+<div class="px-space-md py-3 bg-surface-container-low border-t border-outline-variant flex flex-col sm:flex-row items-center justify-between gap-space-sm font-body-sm text-body-sm text-on-surface-variant">
+<div>
+        Showing <span class="font-semibold text-on-surface">6</span> of <span class="font-semibold text-on-surface">28</span> overdue accounts
+      </div>
+<div class="flex items-center gap-1">
+<button class="px-2.5 py-1 rounded border border-outline-variant bg-surface-container-lowest text-on-surface disabled:opacity-40" disabled="" type="button">Previous</button>
+<button class="px-2.5 py-1 rounded bg-primary-container text-on-primary font-semibold" type="button">1</button>
+<button class="px-2.5 py-1 rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container" type="button">2</button>
+<button class="px-2.5 py-1 rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container" type="button">3</button>
+<button class="px-2.5 py-1 rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container" type="button">Next</button>
+</div>
+</div>
+</div>
+<!-- Bottom Recovery Analytics & Committee Protocol Box -->
+<div class="mt-space-lg grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<div class="lg:col-span-2 rounded-lg bg-surface-container-lowest border border-outline-variant p-space-lg">
+<div class="flex items-start gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed flex items-center justify-center flex-shrink-0 text-on-primary-fixed-variant">
+<span class="material-symbols-outlined text-[22px]">policy</span>
+</div>
+<div class="space-y-1">
+<h3 class="font-title-lg text-title-lg text-on-surface">Steward Automated Recovery Protocol</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            Flats in <strong>0–30 days</strong> receive automated WhatsApp reminders with quick UPI links and instant digital receipting. Flats exceeding <strong>60 days</strong> receive committee-signed formal demand letters drafted by Kavya (Accountant) and verified by CA Suresh Rao under Society Bye-law Clause 14(b).
+          </p>
+</div>
+</div>
+<div class="mt-space-md pt-space-md border-t border-outline-variant grid grid-cols-1 sm:grid-cols-3 gap-space-md font-body-sm text-body-sm">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Interest Formula</span>
+<span class="text-on-surface font-medium mt-0.5">18% p.a. simple interest on 30+ days</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Grace Period</span>
+<span class="text-on-surface font-medium mt-0.5">10th of every calendar month</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Legal Escalation Stage</span>
+<span class="text-on-surface font-medium mt-0.5">Notice issued at Day 90 threshold</span>
+</div>
+</div>
+</div>
+<!-- Quick Communication Channel Health -->
+<div class="rounded-lg bg-surface-container-lowest border border-outline-variant p-space-lg flex flex-col justify-between">
+<div>
+<div class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wide">Channel Health &amp; Gateways</div>
+<div class="mt-space-md space-y-space-sm font-body-sm text-body-sm">
+<div class="flex items-center justify-between">
+<span class="flex items-center gap-1.5 text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-primary">chat</span>
+              WhatsApp Official API
+            </span>
+<span class="px-2 py-0.5 rounded bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm">Operational</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="flex items-center gap-1.5 text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-primary">contactless</span>
+              UPI Autopay via Razorpay
+            </span>
+<span class="px-2 py-0.5 rounded bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm">Active</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="flex items-center gap-1.5 text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">mail</span>
+              Registered Post Delivery
+            </span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">2 In-transit</span>
+</div>
+</div>
+</div>
+<div class="pt-space-md border-t border-outline-variant mt-space-md">
+<a class="font-label-sm text-label-sm text-primary hover:underline flex items-center gap-1 font-semibold" href="#">
+<span>Configure Recovery Templates</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<script>
+  // Simple client-side micro-interaction for Master Checkbox
+  const masterCheck = document.getElementById('selectAllFlats');
+  const rowChecks = document.querySelectorAll('.row-checkbox');
+
+  if (masterCheck) {
+    masterCheck.addEventListener('change', (e) => {
+      rowChecks.forEach(cb => {
+        cb.checked = e.target.checked;
+      });
+    });
+  }
+</script></main></div></body></html>

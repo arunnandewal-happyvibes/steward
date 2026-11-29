@@ -1,0 +1,69 @@
+# Steward
+
+**Your society, professionally stewarded.**
+
+Steward is an all-in-one management product for gated communities in India, starting in Bengaluru. It pairs simple software with a trained team (accountant, CA reviewer, on-site manager) so a volunteer managing committee gets clean books, on-time tax filings, tracked resident issues and a clean handover when the committee changes.
+
+> Status: **pre-build.** Product context, architecture principles, research and the first 13 desktop screen designs are in this repo. No technology stack has been chosen yet; that is a deliberate, separate decision (see [architecture.md](architecture.md)).
+
+## Who it is for
+
+The managing committee of a residential society: Treasurer first, then President and Secretary. The primary persona is a volunteer treasurer of a 320-flat Whitefield society who says:
+
+> "I don't mind the work. I mind not knowing if we've done it right."
+
+Resident-facing screens and an internal Steward-team console are out of scope for v1.
+
+## Product principles
+
+1. **Proof of savings is the pitch.** Show, in rupees and with evidence, the penalties, interest, notices and duplicate payments the society avoided. AGM-presentable.
+2. **Authenticate once, approve with one tap.** Strong MFA on a trusted device, one-tap routine approvals, fresh step-up checks for high-risk actions.
+3. **Continuity is the differentiator.** Documents, filings and open items survive every committee change, with in-platform onboarding for the incoming committee.
+
+Tax and statutory compliance (TDS, GST, income tax, audit, PF/ESI/PT) is the primary goal, delivered through CA-reviewed workflows.
+
+## The 10 workflows
+
+| # | Workflow | v1 order |
+|---|---|---|
+| 1 | Monthly billing and dues engine | First slice |
+| 2 | Collections and daily bank reconciliation | First slice |
+| 3 | Vendor onboarding and bill approval | First slice |
+| 4 | TDS and GST workflow | After CA sign-off |
+| 5 | Month-end close and committee report | First slice |
+| 6 | Annual audit and income-tax pack | After CA sign-off |
+| 7 | Penalties-avoided report | Capture data from day one |
+| 8 | Resident helpdesk with SLAs (committee view) | Later |
+| 9 | AGM and committee operations | Later |
+| 10 | Committee handover | Later |
+
+Full definitions are in [context.md](context.md#7-the-10-workflows-approved-by-the-founder).
+
+## Repository layout
+
+```
+context.md          Product context and decisions so far. Read first.
+architecture.md     Architecture principles (no stack yet).
+CLAUDE.md           Working agreements for Claude Code sessions.
+brand/              Logo draft and go-to-market flyer.
+design/
+  DESIGN.md         Design system (tokens, type, components).
+  screens/desktop/  Google Stitch exports: code.html + screen.png per screen.
+docs/
+  research/         Competitor analysis, persona, user journey.
+  decisions/        Architecture decision records (ADRs).
+```
+
+## Viewing the screens
+
+Each folder in [design/screens/desktop](design/screens/desktop) has a static `screen.png` and a `code.html` you can open directly in a browser (it loads Tailwind and Google Fonts from CDNs). See [design/screens/README.md](design/screens/README.md) for coverage against the 34-screen inventory and known issues.
+
+## Open items
+
+Trademark and domain check for "Steward", a CA partner for tax rules and filing scope, step-up and two-approver thresholds, pricing, the savings measurement method, and legal review of money and personal-data handling. Details in [context.md](context.md#9-assumptions-and-open-items).
+
+## Caveats
+
+Competitor information comes from public pages and may be incomplete or out of date. Nothing here is tax or legal advice; a CA must confirm all tax treatment. The sample society "Lakeview Residency" and all names and figures in the designs are fictional.
+
+© 2026 Steward. All rights reserved.

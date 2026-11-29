@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"tertiary-fixed-dim":"#ffb4a6","primary-fixed-dim":"#a0d1b8","surface-container-highest":"#e1e3df","background":"#f8faf6","on-tertiary-fixed":"#3f0300","primary":"#013625","on-primary-fixed":"#002115","surface-container-high":"#e7e9e5","error-container":"#ffdad6","surface-variant":"#e1e3df","primary-fixed":"#bbeed3","on-primary-container":"#8cbda4","surface-container-lowest":"#ffffff","on-tertiary-fixed-variant":"#832516","on-primary-fixed-variant":"#204f3c","on-tertiary-container":"#ff9683","tertiary-fixed":"#ffdad4","on-background":"#191c1a","surface-bright":"#f8faf6","on-error-container":"#93000a","secondary-fixed-dim":"#eac173","secondary-container":"#ffd484","surface-container-low":"#f3f4f0","tertiary":"#610b02","on-secondary":"#ffffff","outline-variant":"#c0c9c2","on-secondary-fixed":"#261900","inverse-primary":"#a0d1b8","on-primary":"#ffffff","inverse-surface":"#2e312f","outline":"#717973","surface":"#f8faf6","on-secondary-fixed-variant":"#5d4200","on-secondary-container":"#795a16","primary-container":"#1e4d3a","surface-tint":"#396753","tertiary-container":"#812315","surface-dim":"#d9dad7","surface-container":"#edeeeb","on-surface":"#191c1a","secondary":"#785915","error":"#ba1a1a","inverse-on-surface":"#f0f1ed","on-error":"#ffffff","on-surface-variant":"#414944","secondary-fixed":"#ffdea4","on-tertiary":"#ffffff"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"margin":"2rem","space-md":"1rem","space-sm":"0.5rem","space-lg":"1.5rem","gutter":"1.5rem","space-xs":"0.25rem","space-xl":"2rem"},"fontFamily":{"headline-md":["Newsreader"],"label-lg":["Manrope"],"body-sm":["Manrope"],"body-lg":["Manrope"],"display-lg-mobile":["Newsreader"],"body-md":["Manrope"],"label-sm":["Manrope"],"title-md":["Manrope"],"headline-lg":["Newsreader"],"headline-sm":["Newsreader"],"label-md":["Manrope"],"title-lg":["Manrope"],"display-lg":["Newsreader"]},"fontSize":{"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"500"}],"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}],"body-sm":["13px",{"lineHeight":"18px","fontWeight":"400"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"display-lg-mobile":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"500"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.03em","fontWeight":"600"}],"title-md":["16px",{"lineHeight":"24px","fontWeight":"600"}],"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.015em","fontWeight":"500"}],"headline-sm":["20px",{"lineHeight":"28px","fontWeight":"500"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"title-lg":["18px",{"lineHeight":"26px","fontWeight":"600"}],"display-lg":["40px",{"lineHeight":"48px","letterSpacing":"-0.02em","fontWeight":"500"}]}}}}</script></head><body class="bg-surface font-body-md text-body-md text-on-surface"><aside class="fixed left-0 top-0 h-full w-64 bg-primary-container text-on-primary z-50 flex flex-col py-space-lg"><div class="px-space-lg mb-space-lg flex items-center gap-space-sm"><img alt="Steward Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrDtuHvCbyzVJl6uRxoXH7_n2kaV8VsNweSvleovdsGOw-mpg0hX3_sWTWoZpF3aVGL9xmn2d98mFaVSIsHltwqdeRcsbDktJWV5SuE-IAB0t7ReUgGb9GC5-pr2sSRdsvozvmfTdg_ge5bI8qI2fNwj2NV3CUf9eTBqMo-WQ6DxtAes9xHoDKkvSaE4QIGa5g5XarBqdFABusNk7CgpA4K37xttZZq35ghugzIVctM"/><span class="font-headline-sm text-headline-sm text-on-primary tracking-tight">Steward</span></div><nav class="flex-1 px-space-sm space-y-space-xs overflow-y-auto" data-active-classes="bg-primary text-on-primary font-semibold rounded-lg"><a class="flex items-center px-space-md py-space-sm rounded-lg font-body-md text-body-md text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors" data-path="home" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">home</span>Home</a><a class="flex items-center px-space-md py-space-sm rounded-lg font-body-md text-body-md text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors" data-path="savings" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">savings</span>Savings</a><a class="flex items-center px-space-md py-space-sm rounded-lg font-body-md text-body-md text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors" data-path="billing" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">receipt_long</span>Billing</a><a class="flex items-center px-space-md py-space-sm rounded-lg font-body-md text-body-md text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors" data-path="collections" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">account_balance_wallet</span>Collections</a><a class="flex items-center justify-between px-space-md py-space-sm rounded-lg font-body-md text-body-md text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors" data-path="approvals" href="#"><span class="flex items-center"><span class="material-symbols-outlined mr-3 text-[20px]">fact_check</span>Approvals</span><span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">7</span></a><a class="flex items-center px-space-md py-space-sm rounded-lg font-body-md text-body-md text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors" data-path="vendors" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">storefront</span>Vendors</a><a class="flex items-center px-space-md py-space-sm rounded-lg font-body-md text-body-md text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors" data-path="tax-and-filings" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">description</span>Tax and Filings</a><a class="flex items-center px-space-md py-space-sm rounded-lg font-body-md text-body-md text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors" data-path="month-end-and-audit" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">verified</span>Month-End and Audit</a><a class="flex items-center px-space-md py-space-sm rounded-lg font-body-md text-body-md text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors" data-path="helpdesk" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">support_agent</span>Helpdesk</a><a class="flex items-center px-space-md py-space-sm rounded-lg font-body-md text-body-md text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors" data-path="agm-and-meetings" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">groups</span>AGM and Meetings</a><a class="flex items-center px-space-md py-space-sm rounded-lg font-body-md text-body-md text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors" data-path="vault-and-handover" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">folder_managed</span>Vault and Handover</a><a class="flex items-center px-space-md py-space-sm rounded-lg font-body-md text-body-md text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors" data-path="settings" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">settings</span>Settings</a></nav></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface-container-lowest border-b border-outline-variant z-40 px-margin flex items-center justify-between gap-gutter"><div class="flex items-center gap-space-sm"><img alt="Steward Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrDtuHvCbyzVJl6uRxoXH7_n2kaV8VsNweSvleovdsGOw-mpg0hX3_sWTWoZpF3aVGL9xmn2d98mFaVSIsHltwqdeRcsbDktJWV5SuE-IAB0t7ReUgGb9GC5-pr2sSRdsvozvmfTdg_ge5bI8qI2fNwj2NV3CUf9eTBqMo-WQ6DxtAes9xHoDKkvSaE4QIGa5g5XarBqdFABusNk7CgpA4K37xttZZq35ghugzIVctM"/><div><div class="flex items-center gap-1 font-title-md text-title-md text-on-surface cursor-pointer"><span>Lakeview Residency, Bengaluru</span><span class="material-symbols-outlined text-[18px] text-on-surface-variant">expand_more</span></div><div class="font-label-sm text-label-sm text-on-surface-variant">320 flats · FY 2026-27</div></div></div><div class="flex-1 max-w-md"><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-[18px]">search</span><input class="w-full h-10 pl-10 pr-4 rounded-lg bg-surface-container-low border border-outline-variant font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary-container" placeholder="Search flats, vendors, filings, or documents..." type="text"/></div></div><div class="flex items-center gap-space-md"><div class="hidden xl:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm"><span class="material-symbols-outlined text-[14px]">verified_user</span><span>Trusted device</span></div><button class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span></button><div class="flex items-center gap-space-sm"><div class="text-right hidden sm:block"><div class="font-label-lg text-label-lg text-on-surface">Arun Menon</div><div class="inline-block px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">Treasurer</div></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="relative pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<!-- Top Navigation Tab Sync Hook -->
+<script>
+    (function syncActiveNav() {
+      const navLinks = document.querySelectorAll('aside nav a');
+      navLinks.forEach(link => {
+        if (link.getAttribute('data-path') === 'billing') {
+          link.className = 'flex items-center px-space-md py-space-sm rounded-lg font-body-md text-body-md bg-primary text-on-primary font-semibold transition-colors';
+        } else {
+          link.classList.remove('bg-primary', 'text-on-primary', 'font-semibold');
+          link.classList.add('text-on-primary-container', 'hover:bg-primary', 'hover:text-on-primary');
+        }
+      });
+    })();
+  </script>
+<div class="px-margin py-space-lg space-y-space-lg max-w-[1440px] mx-auto w-full">
+<!-- Header Block -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-md">
+<div class="space-y-space-xs">
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">Billing &amp; Assessments</span>
+<span class="text-outline-variant font-body-sm">·</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">December 2026</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[13px]">hourglass_top</span> Draft Run #BR-2026-12
+          </span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Billing Run Review: December 2026</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+          Review monthly maintenance charges, arrears, and automated late fees before publishing and delivering digitally signed notices to 320 flats.
+        </p>
+</div>
+<div class="flex items-center gap-space-sm flex-wrap">
+<button class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-surface-container-lowest text-on-surface font-label-lg text-label-lg hover:bg-surface-container-low transition-colors" id="btn-export-draft" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+          Export Draft Invoices
+        </button>
+<button class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg hover:bg-primary-container transition-colors shadow-sm" id="btn-publish-trigger" type="button">
+<span class="material-symbols-outlined text-[18px]">lock_clock</span>
+          Publish &amp; Distribute to 320 Flats
+        </button>
+</div>
+</div>
+<!-- Verification Audit Pill -->
+<div class="bg-surface-container-low rounded-lg p-space-md flex flex-col md:flex-row items-start md:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-fixed text-on-primary-fixed-variant flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div>
+<span class="font-title-md text-title-md text-on-surface">Pre-dispatch Audit Complete</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Reviewed &amp; reconciled by <span class="font-semibold text-on-surface">Kavya (Steward Senior Accountant)</span> on 05 Dec 2026, 11:30 AM IST. All ledger balances cross-referenced with Canara Bank Escrow Account #...8921.
+          </p>
+</div>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-label-sm text-label-sm">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+        Ledger Consistency: 100% matched
+      </div>
+</div>
+<!-- Run Summary Metrics Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter">
+<!-- Total Amount to be Billed -->
+<div class="bg-surface-container-lowest rounded-lg p-space-md flex flex-col justify-between h-full">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wide text-on-surface-variant">Total to be Billed</span>
+<div class="mt-2 font-headline-lg text-headline-lg text-primary tabular-nums tracking-tight">₹38,42,850</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm">
+<span>Gross Receivables</span>
+<span class="font-label-sm text-label-sm text-secondary font-medium">320 Units</span>
+</div>
+</div>
+<!-- Regular Monthly Maintenance -->
+<div class="bg-surface-container-lowest rounded-lg p-space-md flex flex-col justify-between h-full">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wide text-on-surface-variant">Regular Maintenance</span>
+<div class="mt-2 font-headline-lg text-headline-lg text-on-surface tabular-nums tracking-tight">₹34,56,000</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm">
+<span>Baseline Pool</span>
+<span class="font-label-sm text-label-sm text-on-surface">avg ₹10,800/flat</span>
+</div>
+</div>
+<!-- Carried Forward Arrears -->
+<div class="bg-surface-container-lowest rounded-lg p-space-md flex flex-col justify-between h-full">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wide text-tertiary">Carried Arrears</span>
+<div class="mt-2 font-headline-lg text-headline-lg text-tertiary tabular-nums tracking-tight">₹3,18,500</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm">
+<span>Overdue Pool</span>
+<span class="font-label-sm text-label-sm text-tertiary font-semibold">28 flats affected</span>
+</div>
+</div>
+<!-- Automated Late Fees -->
+<div class="bg-surface-container-lowest rounded-lg p-space-md flex flex-col justify-between h-full">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wide text-secondary">Automated Late Fees</span>
+<div class="mt-2 font-headline-lg text-headline-lg text-on-surface tabular-nums tracking-tight">₹42,350</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm">
+<span>18% p.a. pro-rata</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Auto-calculated</span>
+</div>
+</div>
+<!-- Meter Adjustments -->
+<div class="bg-surface-container-lowest rounded-lg p-space-md flex flex-col justify-between h-full">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wide text-on-surface-variant">Utility Adjustments</span>
+<div class="mt-2 font-headline-lg text-headline-lg text-on-surface tabular-nums tracking-tight">₹26,000</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm">
+<span>Sub-meter / EV</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">19 meters read</span>
+</div>
+</div>
+</div>
+<!-- Formula Rules & Highlighted Exceptions Layout (Split Grid) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-stretch">
+<!-- Run Formula Checklist (7 cols) -->
+<div class="lg:col-span-7 bg-surface-container-lowest rounded-lg p-space-md space-y-space-md flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between">
+<h3 class="font-title-md text-title-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-primary">rule_settings</span>
+              Applied Assessment Logic &amp; Policies
+            </h3>
+<span class="font-label-sm text-label-sm text-secondary bg-secondary-fixed/50 px-2 py-0.5 rounded">AGM 2026 Mandate</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+            Rules strictly verified against Lakeview Residency Bye-Laws (Clause 14B) &amp; KA Apartment Ownership Act 1972.
+          </p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-sm">
+<div class="bg-surface-container-low rounded-lg p-3 space-y-1">
+<div class="flex items-center gap-1.5 text-on-surface font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px] text-primary">calculate</span>
+              Formula Model
+            </div>
+<div class="font-title-md text-title-md text-on-surface">Hybrid Formula</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              ₹3.50/sq ft + ₹1,500 common facility fee per flat.
+            </p>
+</div>
+<div class="bg-surface-container-low rounded-lg p-3 space-y-1">
+<div class="flex items-center gap-1.5 text-on-surface font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px] text-secondary">schedule</span>
+              Late Penalty Cutoff
+            </div>
+<div class="font-title-md text-title-md text-on-surface">15 Days Grace</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Due on 20 Dec 2026. 1.5% p.m. pro-rata applied automatically thereafter.
+            </p>
+</div>
+<div class="bg-surface-container-low rounded-lg p-3 space-y-1">
+<div class="flex items-center gap-1.5 text-on-surface font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px] text-primary">cell_tower</span>
+              Dispatch Route
+            </div>
+<div class="font-title-md text-title-md text-on-surface">Multi-Channel</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Direct WhatsApp message with PDF attachment + Email PDF + SMS link.
+            </p>
+</div>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm pt-2">
+<span>Digital Signature: Steward Cryptographic Token #LVR-449</span>
+<span class="text-primary font-medium">Valid GSTIN: 29AABCS8891P1ZK</span>
+</div>
+</div>
+<!-- Attention & Exceptions Strip (5 cols) -->
+<div class="lg:col-span-5 bg-surface-container-lowest rounded-lg p-space-md space-y-space-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between">
+<h3 class="font-title-md text-title-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-secondary">priority_high</span>
+              Pre-Publication Exceptions
+            </h3>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container text-on-surface-variant">15 Flagged Items</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+            Variance detected against November baseline run.
+          </p>
+</div>
+<div class="space-y-space-xs">
+<!-- Exception 1 -->
+<div class="p-3 rounded-lg bg-surface-container-low flex items-start gap-3">
+<div class="w-6 h-6 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[14px]">swap_horiz</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<span class="font-title-md text-title-md text-on-surface">12 Flats with Rate Changes</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Updated Area / Tenant</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Includes newly occupied penthouse D-1201 and 4 tenant transitions in Tower B.
+              </p>
+</div>
+</div>
+<!-- Exception 2 -->
+<div class="p-3 rounded-lg bg-surface-container-low flex items-start gap-3">
+<div class="w-6 h-6 rounded-full bg-primary-fixed text-on-primary-fixed-variant flex items-center justify-center flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[14px]">assignment_turned_in</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<span class="font-title-md text-title-md text-on-surface">3 Approved Dispute Credits</span>
+<span class="font-label-sm text-label-sm text-primary font-medium">₹14,200 offset</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Plumbing backflow damage credits authorized by Arun Menon (Treasurer).
+              </p>
+</div>
+</div>
+</div>
+<div class="pt-1">
+<button class="text-primary hover:underline font-label-sm text-label-sm flex items-center gap-1" onclick="filterTable('changed')" type="button">
+<span>Filter preview ledger to view these 15 exceptions</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Detailed Invoice Preview Ledger Card -->
+<div class="bg-surface-container-lowest rounded-lg p-space-md space-y-space-md">
+<!-- Search, Count & Interactive Filter Toolbar -->
+<div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-space-sm">
+<div class="flex-1 max-w-lg relative">
+<span class="material-symbols-outlined absolute left-3.5 top-3 text-on-surface-variant text-[18px]">search</span>
+<input class="w-full h-11 pl-10 pr-4 rounded-lg bg-surface-container-low text-on-surface placeholder:text-on-surface-variant font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-primary" id="ledger-search-input" oninput="searchLedger()" placeholder="Search flat number or resident name..." type="text"/>
+</div>
+<!-- Filter Chips -->
+<div class="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0" id="filter-container">
+<button class="filter-pill px-3 py-1.5 rounded-lg font-label-md text-label-md bg-primary text-on-primary whitespace-nowrap transition-colors" data-filter="all" onclick="setFilter('all', this)" type="button">
+            All Flats (320)
+          </button>
+<button class="filter-pill px-3 py-1.5 rounded-lg font-label-md text-label-md bg-surface-container text-on-surface-variant hover:bg-surface-container-high whitespace-nowrap transition-colors" data-filter="arrears" onclick="setFilter('arrears', this)" type="button">
+            Has Arrears (28)
+          </button>
+<button class="filter-pill px-3 py-1.5 rounded-lg font-label-md text-label-md bg-surface-container text-on-surface-variant hover:bg-surface-container-high whitespace-nowrap transition-colors" data-filter="changed" onclick="setFilter('changed', this)" type="button">
+            Rate Changed (12)
+          </button>
+<button class="filter-pill px-3 py-1.5 rounded-lg font-label-md text-label-md bg-surface-container text-on-surface-variant hover:bg-surface-container-high whitespace-nowrap transition-colors" data-filter="high" onclick="setFilter('high', this)" type="button">
+            High Value (&gt;₹20k)
+          </button>
+</div>
+</div>
+<!-- Ledger Table -->
+<div class="overflow-x-auto rounded-lg">
+<table class="w-full text-left border-collapse" id="invoice-preview-table">
+<thead>
+<tr class="bg-surface-container-low font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider h-11">
+<th class="px-4 py-2">Flat No.</th>
+<th class="px-4 py-2">Resident &amp; Type</th>
+<th class="px-4 py-2 text-right">Area (sq ft)</th>
+<th class="px-4 py-2 text-right">Maint. Base</th>
+<th class="px-4 py-2 text-right">Arrears</th>
+<th class="px-4 py-2 text-right">Late Fee</th>
+<th class="px-4 py-2 text-right">Total Invoice</th>
+<th class="px-4 py-2">Audit Status</th>
+<th class="px-4 py-2 text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container font-body-sm text-body-sm">
+<!-- Row 1: Flat A-101 -->
+<tr class="table-row-item hover:bg-surface-container-low/50 transition-colors h-14" data-flat="A-101" data-name="Rajiv Chawla" data-total="7975" data-type="regular">
+<td class="px-4 py-2 font-title-md text-title-md text-on-surface">A-101</td>
+<td class="px-4 py-2">
+<div class="font-title-md text-title-md text-on-surface">Rajiv Chawla</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Owner · Resident</div>
+</td>
+<td class="px-4 py-2 text-right tabular-nums text-on-surface">1,850</td>
+<td class="px-4 py-2 text-right tabular-nums text-on-surface">₹7,975</td>
+<td class="px-4 py-2 text-right tabular-nums text-on-surface-variant">₹0</td>
+<td class="px-4 py-2 text-right tabular-nums text-on-surface-variant">₹0</td>
+<td class="px-4 py-2 text-right tabular-nums font-title-md text-title-md text-on-surface">₹7,975</td>
+<td class="px-4 py-2">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[13px]">check</span> Verified
+                </span>
+</td>
+<td class="px-4 py-2 text-right">
+<button class="font-label-md text-label-md text-primary hover:underline px-2 py-1" onclick="previewInvoiceModal('A-101', 'Rajiv Chawla', '7975', '0', '0')" type="button">
+                  Preview PDF
+                </button>
+</td>
+</tr>
+<!-- Row 2: Flat B-402 (Arrears + High Value) -->
+<tr class="table-row-item hover:bg-surface-container-low/50 transition-colors h-14" data-flat="B-402" data-name="Sunita Rao" data-total="30294" data-type="arrears high">
+<td class="px-4 py-2 font-title-md text-title-md text-on-surface">B-402</td>
+<td class="px-4 py-2">
+<div class="font-title-md text-title-md text-on-surface">Sunita Rao</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Owner · Non-Resident</div>
+</td>
+<td class="px-4 py-2 text-right tabular-nums text-on-surface">2,400</td>
+<td class="px-4 py-2 text-right tabular-nums text-on-surface">₹9,900</td>
+<td class="px-4 py-2 text-right tabular-nums text-tertiary font-medium">₹19,800 <span class="font-label-sm text-label-sm block text-on-surface-variant">60 days overdue</span></td>
+<td class="px-4 py-2 text-right tabular-nums text-secondary font-medium">₹594</td>
+<td class="px-4 py-2 text-right tabular-nums font-title-md text-title-md text-tertiary">₹30,294</td>
+<td class="px-4 py-2">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[13px]">history_edu</span> Arrears Attached
+                </span>
+</td>
+<td class="px-4 py-2 text-right">
+<button class="font-label-md text-label-md text-secondary hover:underline px-2 py-1 font-semibold" onclick="previewInvoiceModal('B-402', 'Sunita Rao', '9900', '19800', '594')" type="button">
+                  Review Breakdown
+                </button>
+</td>
+</tr>
+<!-- Row 3: Flat C-804 (Tenant) -->
+<tr class="table-row-item hover:bg-surface-container-low/50 transition-colors h-14" data-flat="C-804" data-name="Deepa Nair" data-total="6575" data-type="regular">
+<td class="px-4 py-2 font-title-md text-title-md text-on-surface">C-804</td>
+<td class="px-4 py-2">
+<div class="font-title-md text-title-md text-on-surface">Deepa Nair</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Tenant · Occupant</div>
+</td>
+<td class="px-4 py-2 text-right tabular-nums text-on-surface">1,450</td>
+<td class="px-4 py-2 text-right tabular-nums text-on-surface">₹6,575</td>
+<td class="px-4 py-2 text-right tabular-nums text-on-surface-variant">₹0</td>
+<td class="px-4 py-2 text-right tabular-nums text-on-surface-variant">₹0</td>
+<td class="px-4 py-2 text-right tabular-nums font-title-md text-title-md text-on-surface">₹6,575</td>
+<td class="px-4 py-2">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[13px]">check</span> Verified
+                </span>
+</td>
+<td class="px-4 py-2 text-right">
+<button class="font-label-md text-label-md text-primary hover:underline px-2 py-1" onclick="previewInvoiceModal('C-804', 'Deepa Nair', '6575', '0', '0')" type="button">
+                  Preview PDF
+                </button>
+</td>
+</tr>
+<!-- Row 4: Flat D-1201 Penthouse (Rate Changed) -->
+<tr class="table-row-item hover:bg-surface-container-low/50 transition-colors h-14" data-flat="D-1201" data-name="Vikram Mehta" data-total="14800" data-type="changed">
+<td class="px-4 py-2 font-title-md text-title-md text-on-surface">D-1201</td>
+<td class="px-4 py-2">
+<div class="font-title-md text-title-md text-on-surface">Vikram Mehta</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Penthouse Owner</div>
+</td>
+<td class="px-4 py-2 text-right tabular-nums text-on-surface">3,800</td>
+<td class="px-4 py-2 text-right tabular-nums text-on-surface">₹14,800</td>
+<td class="px-4 py-2 text-right tabular-nums text-on-surface-variant">₹0</td>
+<td class="px-4 py-2 text-right tabular-nums text-on-surface-variant">₹0</td>
+<td class="px-4 py-2 text-right tabular-nums font-title-md text-title-md text-on-surface">₹14,800</td>
+<td class="px-4 py-2">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-container-highest text-on-surface font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[13px]">published_with_changes</span> Rate Updated
+                </span>
+</td>
+<td class="px-4 py-2 text-right">
+<button class="font-label-md text-label-md text-primary hover:underline px-2 py-1" onclick="previewInvoiceModal('D-1201', 'Vikram Mehta', '14800', '0', '0')" type="button">
+                  Review Calculation
+                </button>
+</td>
+</tr>
+<!-- Row 5: Flat E-203 (Arrears 30 days) -->
+<tr class="table-row-item hover:bg-surface-container-low/50 transition-colors h-14" data-flat="E-203" data-name="Amit Verma" data-total="17832" data-type="arrears">
+<td class="px-4 py-2 font-title-md text-title-md text-on-surface">E-203</td>
+<td class="px-4 py-2">
+<div class="font-title-md text-title-md text-on-surface">Amit Verma</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Owner · Resident</div>
+</td>
+<td class="px-4 py-2 text-right tabular-nums text-on-surface">2,100</td>
+<td class="px-4 py-2 text-right tabular-nums text-on-surface">₹8,850</td>
+<td class="px-4 py-2 text-right tabular-nums text-tertiary">₹8,850 <span class="font-label-sm text-label-sm block text-on-surface-variant">30 days overdue</span></td>
+<td class="px-4 py-2 text-right tabular-nums text-secondary">₹132</td>
+<td class="px-4 py-2 text-right tabular-nums font-title-md text-title-md text-on-surface">₹17,832</td>
+<td class="px-4 py-2">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[13px]">check</span> Verified
+                </span>
+</td>
+<td class="px-4 py-2 text-right">
+<button class="font-label-md text-label-md text-primary hover:underline px-2 py-1" onclick="previewInvoiceModal('E-203', 'Amit Verma', '8850', '8850', '132')" type="button">
+                  Preview PDF
+                </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer / Pagination Metadata -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-space-sm pt-space-xs text-on-surface-variant font-body-sm text-body-sm">
+<div>
+          Showing <span class="font-semibold text-on-surface">5</span> of <span class="font-semibold text-on-surface">320</span> billable units
+        </div>
+<div class="flex items-center gap-1">
+<button class="px-3 py-1 rounded bg-surface-container text-on-surface-variant cursor-not-allowed opacity-50" disabled="" type="button">Previous</button>
+<span class="px-3 py-1 font-label-md text-label-md text-on-surface font-semibold bg-surface-container-high rounded">Page 1 of 64</span>
+<button class="px-3 py-1 rounded bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors" type="button">Next</button>
+</div>
+</div>
+</div>
+<!-- Final Confirmation Banner -->
+<div class="bg-primary text-on-primary rounded-lg p-space-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md">
+<div class="space-y-1 max-w-3xl">
+<div class="flex items-center gap-2 font-label-sm text-label-sm uppercase tracking-wider text-primary-fixed">
+<span class="material-symbols-outlined text-[18px]">verified</span> Ready for Instant Batch Dispatch
+        </div>
+<div class="font-headline-sm text-headline-sm">Publishing will generate 320 digitally signed GST-compliant invoices</div>
+<p class="font-body-md text-body-md text-primary-fixed-dim">
+          Residents receive personalized PDF statements via WhatsApp and registered email. Every flat receives dedicated Razorpay Virtual Account (VAN) details for instant UPI and NEFT reconciliation.
+        </p>
+</div>
+<div class="flex items-center gap-3 flex-shrink-0">
+<button class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-surface-container-lowest text-primary font-label-lg text-label-lg hover:bg-primary-fixed transition-colors" onclick="openPublishModal()" type="button">
+<span class="material-symbols-outlined text-[18px]">send_and_archive</span>
+          Confirm &amp; Publish Batch
+        </button>
+</div>
+</div>
+</div>
+<!-- Interactive Modal: Single Invoice Preview Dialog -->
+<div class="fixed inset-0 z-50 bg-inverse-surface/40 flex items-center justify-center p-4 hidden" id="invoice-modal">
+<div class="bg-surface-container-lowest rounded-lg max-w-xl w-full p-space-lg space-y-space-md shadow-xl border border-outline-variant">
+<div class="flex items-start justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Draft Invoice Preview</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-0.5" id="modal-flat-title">Flat A-101 · Rajiv Chawla</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Tax Invoice #INV-2026-12-0101 · Issued: 05 Dec 2026</p>
+</div>
+<button class="p-1 rounded-md text-on-surface-variant hover:bg-surface-container" onclick="closeInvoiceModal()" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="space-y-space-sm bg-surface-container-low p-space-md rounded-lg">
+<div class="flex justify-between items-center text-body-sm text-on-surface">
+<span>Standard Base Maintenance (Area Based)</span>
+<span class="font-semibold tabular-nums" id="modal-base-amt">₹7,975</span>
+</div>
+<div class="flex justify-between items-center text-body-sm text-on-surface">
+<span>Carried Over Arrears</span>
+<span class="font-semibold tabular-nums" id="modal-arrears-amt">₹0</span>
+</div>
+<div class="flex justify-between items-center text-body-sm text-on-surface">
+<span>Automated Late Fee Surcharge (1.5%/mo)</span>
+<span class="font-semibold tabular-nums" id="modal-late-amt">₹0</span>
+</div>
+<div class="pt-2 border-t border-outline-variant flex justify-between items-center font-title-lg text-title-lg text-on-surface">
+<span>Net Payable on 20 Dec 2026</span>
+<span class="text-primary tabular-nums font-bold" id="modal-total-amt">₹7,975</span>
+</div>
+</div>
+<div class="p-3 bg-surface-container rounded-lg text-on-surface-variant font-body-sm text-body-sm space-y-1">
+<div class="flex items-center gap-1.5 font-label-md text-label-md text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-primary">qr_code_2</span>
+          Integrated Resident Payment Rail
+        </div>
+<div>Virtual Account: <span class="font-mono text-on-surface font-semibold">LVR000A101</span> · IFSC: <span class="font-mono text-on-surface">UTIB0CCH274</span></div>
+<div>Direct UPI Intent will be attached to resident WhatsApp alert.</div>
+</div>
+<div class="flex items-center justify-end gap-2 pt-2">
+<button class="px-4 py-2 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors" onclick="closeInvoiceModal()" type="button">
+          Close Preview
+        </button>
+<button class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors" onclick="downloadSingleDraft()" type="button">
+<span class="material-symbols-outlined text-[16px]">picture_as_pdf</span> Download Single Draft
+        </button>
+</div>
+</div>
+</div>
+<!-- Interactive Modal: Batch Publish Authorization -->
+<div class="fixed inset-0 z-50 bg-inverse-surface/40 flex items-center justify-center p-4 hidden" id="publish-modal">
+<div class="bg-surface-container-lowest rounded-lg max-w-lg w-full p-space-lg space-y-space-md shadow-xl border border-outline-variant">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-fixed text-on-primary-fixed-variant flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[24px]">verified_user</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Authorize December 2026 Run</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Lakeview Residency Managing Committee Approval</p>
+</div>
+</div>
+<div class="text-body-md text-on-surface space-y-2">
+<p>
+          You are confirming publication for <span class="font-semibold">320 apartments</span> totaling <span class="font-semibold text-primary">₹38,42,850</span>.
+        </p>
+<ul class="text-body-sm text-on-surface-variant space-y-1 list-disc list-inside">
+<li>Digital signatures will be permanently embedded.</li>
+<li>Ledger balances will be locked for the month.</li>
+<li>Instant notifications queued for WhatsApp, Email, &amp; SMS.</li>
+</ul>
+</div>
+<div class="flex items-center gap-2 pt-2">
+<input class="w-4 h-4 rounded text-primary focus:ring-primary" id="auth-confirm-check" type="checkbox"/>
+<label class="font-body-sm text-body-sm text-on-surface cursor-pointer select-none" for="auth-confirm-check">
+          I confirm that all 15 audit variances have been inspected and authorized.
+        </label>
+</div>
+<div class="flex items-center justify-end gap-2 pt-2">
+<button class="px-4 py-2 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors" onclick="closePublishModal()" type="button">
+          Cancel
+        </button>
+<button class="inline-flex items-center gap-1.5 px-5 py-2 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors disabled:opacity-50 disabled:cursor-not-allowed" disabled="" id="confirm-publish-button" onclick="executePublishBatch()" type="button">
+<span class="material-symbols-outlined text-[16px]">task_alt</span> Publish &amp; Send to 320 Flats
+        </button>
+</div>
+</div>
+</div>
+<!-- Notification Toast -->
+<div class="fixed bottom-6 right-6 z-50 bg-primary text-on-primary px-4 py-3 rounded-lg shadow-lg flex items-center gap-3 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none" id="toast-banner">
+<span class="material-symbols-outlined text-[20px]" id="toast-icon">check_circle</span>
+<span class="font-body-md text-body-md" id="toast-message">Batch published successfully.</span>
+</div>
+<!-- Micro-interactions Script -->
+<script>
+    let activeFilter = 'all';
+
+    function setFilter(filterType, element) {
+      activeFilter = filterType;
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        btn.className = 'filter-pill px-3 py-1.5 rounded-lg font-label-md text-label-md bg-surface-container text-on-surface-variant hover:bg-surface-container-high whitespace-nowrap transition-colors';
+      });
+      element.className = 'filter-pill px-3 py-1.5 rounded-lg font-label-md text-label-md bg-primary text-on-primary whitespace-nowrap transition-colors';
+      applyFilters();
+    }
+
+    function searchLedger() {
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const query = (document.getElementById('ledger-search-input').value || '').toLowerCase();
+      const rows = document.querySelectorAll('#invoice-preview-table tbody tr');
+
+      rows.forEach(row => {
+        const rowType = row.getAttribute('data-type') || '';
+        const flat = (row.getAttribute('data-flat') || '').toLowerCase();
+        const name = (row.getAttribute('data-name') || '').toLowerCase();
+        const total = parseFloat(row.getAttribute('data-total') || '0');
+
+        let matchesSearch = flat.includes(query) || name.includes(query);
+        let matchesFilter = true;
+
+        if (activeFilter === 'arrears') {
+          matchesFilter = rowType.includes('arrears');
+        } else if (activeFilter === 'changed') {
+          matchesFilter = rowType.includes('changed');
+        } else if (activeFilter === 'high') {
+          matchesFilter = total > 20000;
+        }
+
+        if (matchesSearch && matchesFilter) {
+          row.style.display = '';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+    }
+
+    function previewInvoiceModal(flat, name, base, arrears, late) {
+      document.getElementById('modal-flat-title').textContent = `${flat} · ${name}`;
+      document.getElementById('modal-base-amt').textContent = '₹' + Number(base).toLocaleString('en-IN');
+      document.getElementById('modal-arrears-amt').textContent = '₹' + Number(arrears).toLocaleString('en-IN');
+      document.getElementById('modal-late-amt').textContent = '₹' + Number(late).toLocaleString('en-IN');
+      const total = Number(base) + Number(arrears) + Number(late);
+      document.getElementById('modal-total-amt').textContent = '₹' + total.toLocaleString('en-IN');
+      document.getElementById('invoice-modal').classList.remove('hidden');
+    }
+
+    function closeInvoiceModal() {
+      document.getElementById('invoice-modal').classList.add('hidden');
+    }
+
+    function openPublishModal() {
+      document.getElementById('publish-modal').classList.remove('hidden');
+    }
+
+    function closePublishModal() {
+      document.getElementById('publish-modal').classList.add('hidden');
+    }
+
+    document.getElementById('btn-publish-trigger')?.addEventListener('click', openPublishModal);
+
+    const authCheck = document.getElementById('auth-confirm-check');
+    const publishBtn = document.getElementById('confirm-publish-button');
+    if (authCheck && publishBtn) {
+      authCheck.addEventListener('change', (e) => {
+        publishBtn.disabled = !e.target.checked;
+      });
+    }
+
+    function executePublishBatch() {
+      closePublishModal();
+      showToast('Distribution initiated: 320 digital invoices queued for delivery via WhatsApp & Email.');
+    }
+
+    function downloadSingleDraft() {
+      closeInvoiceModal();
+      showToast('Generating draft PDF statement for download...');
+    }
+
+    document.getElementById('btn-export-draft')?.addEventListener('click', () => {
+      showToast('Compiling ZIP package of 320 draft ledger statements...');
+    });
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast-banner');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 4000);
+    }
+  </script>
+</div></main></div></body></html>
