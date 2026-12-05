@@ -11,12 +11,16 @@ import { type Formula } from "./billing";
 import { buildFlat, duesSeeds, seedNotes, summarise, type AppliedPayment } from "./dues";
 import { sumPaise } from "./format";
 import { approvalSeeds, approversRequired, needsStepUp, people, Role, seedActivity, TODAY, type ApprovalSeed } from "./sample-data";
+import { bankChangeSeeds, vendorById } from "./vendors";
 
 export type ApprovalRecord = { role: Role; method: "one-tap" | "step-up"; at: string };
 export type Activity = { who: string; what: string; when: string };
 export type DuesAction = { kind: "reminder" | "notice" | "escalated"; by: string; at: string };
 export type Resolution = { target: { type: "flat"; flat: string } | { type: "head"; head: LedgerHead }; by: string; at: string };
 export type Note = { who: string; date: string; text: string };
+export type Signoff = { role: Role; at: string };
+export type Query = { who: string; at: string; text: string };
+export type CaptureInput = Pick<ApprovalSeed, "vendorId" | "item" | "detail" | "amount" | "invoice" | "invoiceDate" | "due" | "budgetHead"> & { varianceReason?: string };
 export type FormulaProposal = {
   formula: Formula;
   reason: string;
@@ -35,6 +39,10 @@ type State = {
   followUps: Record<string, string>;
   notes: Record<string, Note[]>;
   formulaProposal: FormulaProposal | null;
+  capturedBills: ApprovalSeed[];
+  queries: Record<string, Query[]>;
+  bankChangeApprovals: Record<string, Signoff>;
+  vendorApprovals: Record<string, Signoff>;
 };
 
 const initialState = (): State => ({
@@ -49,6 +57,10 @@ const initialState = (): State => ({
   followUps: {},
   notes: seedNotes,
   formulaProposal: null,
+  capturedBills: [],
+  queries: {},
+  bankChangeApprovals: {},
+  vendorApprovals: {},
 });
 
 const KEY = "steward-prototype-v1";
@@ -74,6 +86,10 @@ type Ctx = State & {
   proposeFormula: (formula: Formula, reason: string) => void;
   approveFormula: () => void;
   withdrawFormula: () => void;
+  captureBill: (input: CaptureInput) => string | null;
+  raiseQuery: (id: string, text: string) => void;
+  approveBankChange: (vendorId: string) => void;
+  approveVendor: (vendorId: string) => void;
   reset: () => void;
 };
 
@@ -102,9 +118,10 @@ export function ProtoProvider({ children }: { children: React.ReactNode }) {
 
   const approve = useCallback((id: string, method: ApprovalRecord["method"]) => {
     setState((s) => {
-      const seed = approvalSeeds.find((a) => a.id === id);
+      const seed = [...approvalSeeds, ...s.capturedBills].find((a) => a.id === id);
       const done = s.approvals[id] ?? [];
-      if (!seed || done.some((r) => r.role === s.role) || done.length >= approversRequired(seed.amount)) return s;
+      // Separation of duties: whoever captured a bill cannot approve it.
+      if (!seed || seed.requestedRole === s.role || done.some((r) => r.role === s.role) || done.length >= approversRequired(seed.amount)) return s;
       const time = new Date().toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" });
       const who = people[s.role].name;
       const complete = done.length + 1 >= approversRequired(seed.amount);
@@ -215,11 +232,81 @@ export function ProtoProvider({ children }: { children: React.ReactNode }) {
     });
   }, []);
 
+  const captureBill = useCallback((input: CaptureInput) => {
+    const v = vendorById(input.vendorId);
+    if (!v) return null;
+    const id = `cap-${Date.now().toString(36)}`;
+    setState((s) => {
+      if (v.status === "new" && !s.vendorApprovals[v.id]) return s;
+      const who = people[s.role];
+      const bill: ApprovalSeed = {
+        ...input,
+        id,
+        vendor: v.name,
+        capturedOn: TODAY,
+        check: "Captured in the committee workspace",
+        requestedBy: `${who.name} (${who.role})`,
+        requestedRole: s.role,
+        reviewedBy: "Kavya (Steward accountant) will check it today",
+        priorApprovals: [],
+      };
+      return {
+        ...s,
+        capturedBills: [bill, ...s.capturedBills],
+        approvals: { ...s.approvals, [id]: [] },
+        activity: [{ who: who.name, what: `captured a ${fmt(input.amount)} bill from ${v.name} (${input.invoice})`, when: now() }, ...s.activity],
+      };
+    });
+    return id;
+  }, []);
+
+  const raiseQuery = useCallback((id: string, text: string) => {
+    const clean = text.trim();
+    if (!clean) return;
+    setState((s) => {
+      const bill = [...approvalSeeds, ...s.capturedBills].find((a) => a.id === id);
+      if (!bill) return s;
+      const who = `${people[s.role].name} (${people[s.role].role})`;
+      return {
+        ...s,
+        queries: { ...s.queries, [id]: [...(s.queries[id] ?? []), { who, at: now(), text: clean }] },
+        activity: [{ who: people[s.role].name, what: `sent a query on the ${bill.vendor} bill to Kavya`, when: now() }, ...s.activity],
+      };
+    });
+  }, []);
+
+  const approveBankChange = useCallback((vendorId: string) => {
+    setState((s) => {
+      const change = bankChangeSeeds.find((c) => c.vendorId === vendorId);
+      if (!change || s.bankChangeApprovals[vendorId]) return s;
+      const at = now();
+      const v = vendorById(vendorId);
+      return {
+        ...s,
+        bankChangeApprovals: { ...s.bankChangeApprovals, [vendorId]: { role: s.role, at } },
+        activity: [{ who: people[s.role].name, what: `approved new bank details for ${v?.name} with a step-up check; other office-bearers notified`, when: at }, ...s.activity],
+      };
+    });
+  }, []);
+
+  const approveVendor = useCallback((vendorId: string) => {
+    setState((s) => {
+      const v = vendorById(vendorId);
+      if (!v || v.status !== "new" || s.vendorApprovals[vendorId]) return s;
+      const at = now();
+      return {
+        ...s,
+        vendorApprovals: { ...s.vendorApprovals, [vendorId]: { role: s.role, at } },
+        activity: [{ who: people[s.role].name, what: `approved ${v.name} as a new vendor with a step-up check`, when: at }, ...s.activity],
+      };
+    });
+  }, []);
+
   const reset = useCallback(() => setState(initialState()), []);
 
   const value = useMemo(
-    () => ({ ...state, setRole, approve, publishBilling, duesAction, resolve, followUp, addNote, proposeFormula, approveFormula, withdrawFormula, reset }),
-    [state, setRole, approve, publishBilling, duesAction, resolve, followUp, addNote, proposeFormula, approveFormula, withdrawFormula, reset],
+    () => ({ ...state, setRole, approve, publishBilling, duesAction, resolve, followUp, addNote, proposeFormula, approveFormula, withdrawFormula, captureBill, raiseQuery, approveBankChange, approveVendor, reset }),
+    [state, setRole, approve, publishBilling, duesAction, resolve, followUp, addNote, proposeFormula, approveFormula, withdrawFormula, captureBill, raiseQuery, approveBankChange, approveVendor, reset],
   );
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
 }
@@ -236,13 +323,18 @@ export type ApprovalView = ApprovalSeed & {
   stepUp: boolean;
   complete: boolean;
   approvedByMe: boolean;
+  /** The current viewer captured this bill, so they cannot approve it. */
+  requestedByMe: boolean;
+  /** Payment is held: the vendor has a bank change awaiting approval. */
+  held: boolean;
+  queries: Query[];
 };
 
 /** Approvals with their derived status, from the current viewer's point of view. */
 export function useApprovals(): { all: ApprovalView[]; pending: ApprovalView[]; waitingOnMe: ApprovalView[] } {
-  const { approvals, role } = useProto();
+  const { approvals, role, capturedBills, queries, bankChangeApprovals } = useProto();
   return useMemo(() => {
-    const all = approvalSeeds.map((seed) => {
+    const all = [...capturedBills, ...approvalSeeds].map((seed) => {
       const records = approvals[seed.id] ?? [];
       const required = approversRequired(seed.amount);
       return {
@@ -252,11 +344,14 @@ export function useApprovals(): { all: ApprovalView[]; pending: ApprovalView[]; 
         stepUp: needsStepUp(seed.amount),
         complete: records.length >= required,
         approvedByMe: records.some((r) => r.role === role),
+        requestedByMe: seed.requestedRole === role,
+        held: bankChangeSeeds.some((c) => c.vendorId === seed.vendorId) && !bankChangeApprovals[seed.vendorId],
+        queries: queries[seed.id] ?? [],
       };
     });
     const pending = all.filter((a) => !a.complete);
-    return { all, pending, waitingOnMe: pending.filter((a) => !a.approvedByMe) };
-  }, [approvals, role]);
+    return { all, pending, waitingOnMe: pending.filter((a) => !a.approvedByMe && !a.requestedByMe) };
+  }, [approvals, role, capturedBills, queries, bankChangeApprovals]);
 }
 
 /** Payments applied to flats from confirmed bank matches. */
@@ -291,4 +386,19 @@ export function useReconciliation() {
       pendingAmount: sumPaise(pending.map((u) => u.amount)),
     };
   }, [resolutions]);
+}
+
+/** Vendor status as of now, including approvals made in this browser. */
+export function useVendorState() {
+  const { bankChangeApprovals, vendorApprovals } = useProto();
+  return useMemo(
+    () => ({
+      bankChangePending: (id: string) => bankChangeSeeds.some((c) => c.vendorId === id) && !bankChangeApprovals[id],
+      bankChange: (id: string) => bankChangeSeeds.find((c) => c.vendorId === id),
+      bankChangeApproval: (id: string) => bankChangeApprovals[id],
+      vendorApproved: (id: string) => vendorById(id)?.status !== "new" || !!vendorApprovals[id],
+      vendorApproval: (id: string) => vendorApprovals[id],
+    }),
+    [bankChangeApprovals, vendorApprovals],
+  );
 }

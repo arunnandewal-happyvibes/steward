@@ -20,8 +20,9 @@ export function approverStatus(a: ApprovalView): string {
 /** The right control for an approval from the current viewer's seat. */
 export function ApprovalAction({ a, onStepUp, compact }: { a: ApprovalView; onStepUp: (a: ApprovalView) => void; compact?: boolean }) {
   const { approve } = useProto();
-  if (a.complete) return <Chip tone="approved">Approved</Chip>;
+  if (a.complete) return <Chip tone="approved">{a.held ? "Approved · payment held" : "Approved"}</Chip>;
   if (a.approvedByMe) return <Chip tone="pending">You approved · awaiting 2nd</Chip>;
+  if (a.requestedByMe) return <Chip tone="draft">Captured by you</Chip>;
   if (a.stepUp)
     return (
       <Button variant="secondary" size="sm" icon={Lock} onClick={() => onStepUp(a)}>
@@ -127,7 +128,9 @@ export function StepUpModal({ approval, onClose }: { approval: ApprovalView | nu
               {live.vendor} · <Money value={live.amount} />
               <br />
               {live.complete
-                ? "Both office-bearers have approved. The bill moves to payment."
+                ? live.held
+                  ? "Both office-bearers have approved. Payment is held until the vendor's new bank details are approved."
+                  : "Both office-bearers have approved. The bill moves to payment."
                 : "A second office-bearer must approve before payment. They have been notified."}
             </p>
             <p className="mt-4 text-xs text-muted">Recorded in the audit trail as {people[role].name}, {people[role].role}, with a step-up check.</p>

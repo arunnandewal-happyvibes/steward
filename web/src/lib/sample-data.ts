@@ -110,6 +110,7 @@ export const savingsReview = { reviewer: "CA Suresh Rao", firm: "Suresh Rao & As
 
 export type ApprovalSeed = {
   id: string;
+  vendorId: string;
   vendor: string;
   item: string;
   detail: string;
@@ -118,20 +119,27 @@ export type ApprovalSeed = {
   budgetHead: string;
   invoice: string;
   check: string;
+  invoiceDate: string;
+  /** When the invoice was captured, and by whom. */
+  capturedOn: string;
   requestedBy: string;
+  /** Set when an office-bearer captured the bill: they cannot then approve it (separation of duties). */
+  requestedRole?: Role;
   reviewedBy: string;
+  /** Why the amount differs from the contract, if it does. */
+  varianceReason?: string;
   /** Office-bearers who approved before the prototype session started. */
   priorApprovals: Role[];
 };
 
 export const approvalSeeds: ApprovalSeed[] = [
-  { id: "ap-secureguard", vendor: "SecureGuard Services", item: "November security staff", detail: "16 guards and a supervisor", amount: rupees(1_18_000), due: "2026-12-12", budgetHead: "Security", invoice: "INV-8921", check: "Attendance verified", requestedBy: "Kavya", reviewedBy: "Kavya (Steward accountant)", priorApprovals: ["president"] },
-  { id: "ap-greenleaf", vendor: "GreenLeaf Landscaping", item: "Monthly garden care", detail: "Lawn trimming and hedge work", amount: rupees(42_500), due: "2026-12-14", budgetHead: "Gardening", invoice: "GL-104", check: "Contract rate OK", requestedBy: "Kavya", reviewedBy: "Kavya (Steward accountant)", priorApprovals: [] },
-  { id: "ap-aquapure", vendor: "Aqua Pure STP Solutions", item: "STP maintenance", detail: "Chemicals and monthly service", amount: rupees(36_000), due: "2026-12-15", budgetHead: "STP and water", invoice: "AP-2211", check: "Lab report OK", requestedBy: "Imran", reviewedBy: "Kavya (Steward accountant)", priorApprovals: [] },
-  { id: "ap-otis", vendor: "Otis Elevator India", item: "Lift AMC renewal, Q3", detail: "Comprehensive maintenance, Towers A, B and C", amount: rupees(1_45_000), due: "2026-12-18", budgetHead: "Lift and elevator", invoice: "OT-9904", check: "Contract rate OK", requestedBy: "Kavya", reviewedBy: "Kavya (Steward accountant)", priorApprovals: [] },
-  { id: "ap-hydrotech", vendor: "HydroTech Membranes", item: "STP membrane replacement", detail: "Stage-2 ultrafiltration unit", amount: rupees(84_500), due: "2026-12-20", budgetHead: "Capital expense", invoice: "HT-0412", check: "3 quotes compared", requestedBy: "Imran", reviewedBy: "Kavya (Steward accountant)", priorApprovals: ["treasurer"] },
-  { id: "ap-cleancrest", vendor: "CleanCrest Housekeeping", item: "November housekeeping", detail: "12 staff, common areas", amount: rupees(46_800), due: "2026-12-17", budgetHead: "Housekeeping", invoice: "CC-1130", check: "Attendance verified", requestedBy: "Kavya", reviewedBy: "Kavya (Steward accountant)", priorApprovals: [] },
-  { id: "ap-brightspark", vendor: "BrightSpark Electricals", item: "Basement lighting repair", detail: "Tower B2, 18 fittings", amount: rupees(18_400), due: "2026-12-16", budgetHead: "Repairs", invoice: "BS-077", check: "Ticket #T-2231 closed", requestedBy: "Imran", reviewedBy: "Kavya (Steward accountant)", priorApprovals: [] },
+  { id: "ap-secureguard", vendorId: "secureguard", invoiceDate: "2026-12-01", capturedOn: "2026-12-02", vendor: "SecureGuard Services", item: "November security staff", detail: "16 guards and a supervisor", amount: rupees(1_18_000), due: "2026-12-12", budgetHead: "Security", invoice: "INV-8921", check: "Attendance verified", requestedBy: "Kavya", reviewedBy: "Kavya (Steward accountant)", priorApprovals: ["president"] },
+  { id: "ap-greenleaf", vendorId: "greenleaf", invoiceDate: "2026-12-01", capturedOn: "2026-12-02", vendor: "GreenLeaf Landscaping", item: "Monthly garden care", detail: "Lawn trimming and hedge work", amount: rupees(42_500), due: "2026-12-14", budgetHead: "Gardening", invoice: "GL-104", check: "Contract rate OK", requestedBy: "Kavya", reviewedBy: "Kavya (Steward accountant)", priorApprovals: [] },
+  { id: "ap-aquapure", vendorId: "aquapure", invoiceDate: "2026-12-02", capturedOn: "2026-12-03", vendor: "Aqua Pure STP Solutions", item: "STP maintenance", detail: "Chemicals and monthly service", amount: rupees(36_000), due: "2026-12-15", budgetHead: "STP and water", invoice: "AP-2211", check: "Lab report OK", requestedBy: "Imran", reviewedBy: "Kavya (Steward accountant)", priorApprovals: [] },
+  { id: "ap-otis", vendorId: "otis", invoiceDate: "2026-11-28", capturedOn: "2026-12-01", vendor: "Otis Elevator India", item: "Lift AMC renewal, Q3", detail: "Comprehensive maintenance, Towers A, B and C", amount: rupees(1_45_000), due: "2026-12-18", budgetHead: "Lift and elevator", invoice: "OT-9904", check: "Contract rate OK", requestedBy: "Kavya", reviewedBy: "Kavya (Steward accountant)", priorApprovals: [] },
+  { id: "ap-hydrotech", vendorId: "hydrotech", invoiceDate: "2026-11-30", capturedOn: "2026-12-01", vendor: "HydroTech Membranes", item: "STP membrane replacement", detail: "Stage-2 ultrafiltration unit", amount: rupees(84_500), due: "2026-12-20", budgetHead: "Capital expense", invoice: "HT-0412", check: "3 quotes compared", requestedBy: "Imran", reviewedBy: "Kavya (Steward accountant)", priorApprovals: ["treasurer"] },
+  { id: "ap-cleancrest", vendorId: "cleancrest", invoiceDate: "2026-12-01", capturedOn: "2026-12-03", vendor: "CleanCrest Housekeeping", item: "November housekeeping", detail: "12 staff, common areas", amount: rupees(46_800), due: "2026-12-17", budgetHead: "Housekeeping", invoice: "CC-1130", check: "Attendance verified", requestedBy: "Kavya", reviewedBy: "Kavya (Steward accountant)", priorApprovals: [] },
+  { id: "ap-brightspark", vendorId: "brightspark", invoiceDate: "2026-12-03", capturedOn: "2026-12-04", vendor: "BrightSpark Electricals", item: "Basement lighting repair", detail: "Tower B2, 18 fittings", amount: rupees(18_400), due: "2026-12-16", budgetHead: "Repairs", invoice: "BS-077", check: "Ticket #T-2231 closed", requestedBy: "Imran", reviewedBy: "Kavya (Steward accountant)", priorApprovals: [] },
 ];
 
 /** Bills above the limit need a fresh step-up check and a second office-bearer. */
