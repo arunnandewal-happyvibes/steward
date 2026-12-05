@@ -4,9 +4,10 @@
  * Totals are computed from their parts, never typed in, so a figure on screen
  * can always be traced to the records below (architecture.md 3.1, 3.3).
  */
-import { Paise, paise, rupees, sumPaise } from "./format";
+import { formatINR, Paise, paise, rupees, sumPaise } from "./format";
 import { monthlyFor, savedFormula, societyTotals } from "./billing";
 import { tdsDeductedIn } from "./vendors";
+import { TDS_BASELINE, tdsSavings } from "./tax";
 
 /** The prototype's fixed "today", so days-left counts stay stable while we iterate. */
 export const TODAY = "2026-12-05";
@@ -46,8 +47,12 @@ export type SavingsItem = {
   whatHappened: string;
   howCaught: string;
   evidence: string;
+  /** How the amount is worked out, when it is computed from records and a baseline. */
+  method?: string;
   status: string;
 };
+
+const tds = tdsSavings();
 
 export const savingsItems: SavingsItem[] = [
   {
@@ -64,17 +69,18 @@ export const savingsItems: SavingsItem[] = [
     status: "Filed on time",
   },
   {
-    id: "tds-interest",
-    label: "TDS interest avoided",
-    shortLabel: "TDS interest",
+    id: "tds-on-time",
+    label: "TDS interest and late-return fees avoided",
+    shortLabel: "TDS on time",
     category: "Statutory TDS",
-    amount: rupees(46_000),
+    amount: tds.total,
     date: "2026-11-06",
-    title: "TDS on October contractor bills paid before the 7 Nov due date",
-    whatHappened: "High-value contractor payments were made on 05 Nov. TDS under section 194C was due by 07 Nov.",
-    howCaught: "The compliance calendar flagged it; CA Suresh Rao reviewed and Kavya paid challan 281 on 06 Nov.",
-    evidence: "Challan BSR 0291083, Form 26Q receipt",
-    status: "Paid on time",
+    title: "TDS deposited and returns filed on time, April to October",
+    whatHappened: `All ${tds.depositCount} monthly TDS deposits so far (${formatINR(tds.deposited)}) were paid by the 7th of the next month, and the Q1 and Q2 returns were filed before their due dates. In ${TDS_BASELINE.fy} the society filed its TDS returns late and paid interest and late fees.`,
+    howCaught: `The compliance calendar set each deadline. CA Suresh Rao reviewed each deposit and Kavya paid each challan before the due date; October’s ${formatINR(tdsDeductedIn("2026-10"))} was paid on 06 Nov.`,
+    evidence: `This year’s challans, Form 26Q acknowledgements for Q1 and Q2, and ${TDS_BASELINE.fy} challans as the baseline`,
+    method: `What last year’s delays would have cost on this year’s TDS: ${tds.fees.map((f) => `${f.q} late fee ${formatINR(f.fee)}`).join(", ")} (₹200 a day for ${TDS_BASELINE.returnDaysLate} days, capped at the quarter’s TDS), plus ${formatINR(tds.interest)} interest (1.5% a month for ${TDS_BASELINE.interestMonths} months on ${formatINR(tds.deposited)}). Draft rules, for the CA to confirm.`,
+    status: "Deposited and filed on time",
   },
   {
     id: "duplicate",

@@ -99,6 +99,7 @@ export default function SavingsPage() {
                   <div className="rounded-lg bg-panel p-3 text-[13px]"><p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.05em] text-muted">How it was caught</p>{s.howCaught}</div>
                 </div>
                 <p className="mt-3 flex items-center gap-1.5 text-xs text-muted"><FileCheck aria-hidden className="size-3.5 text-forest" />Evidence: {s.evidence}</p>
+                {s.method && <p className="mt-1 text-xs text-muted"><span className="font-semibold text-charcoal">How the amount is worked out:</span> {s.method}</p>}
               </div>
               <div className="lg:text-right">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.05em] text-muted">Saved</p>

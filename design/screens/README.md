@@ -47,7 +47,7 @@ Not every screen needs a full mobile layout. Approvals, step-up, homes, savings 
 
 The persona poster uses "Suresh Menon"; that is the research persona, not a screen character.
 
-Financial year: FY 2026-27. Savings this year: ₹2,46,000, always broken down as late-filing penalties avoided ₹84,000, TDS interest avoided ₹46,000, duplicate vendor payments caught ₹58,000, electricity tariff corrected ₹58,000. Outstanding dues: ₹3,42,000 (₹2,10,000 / ₹82,000 / ₹34,000 / ₹16,000 by age). Bank reconciliation: 142 of 148 matched.
+Financial year: FY 2026-27. Savings this year: ₹2,18,159, always broken down as late-filing penalties avoided ₹84,000, TDS interest and late-return fees avoided ₹18,159, duplicate vendor payments caught ₹58,000, electricity tariff corrected ₹58,000. The TDS item is computed in the prototype from this year's TDS records and a sample baseline (last year's returns 45 days late, two months' interest on deposits); its rules are drafts for the CA. It replaced a typed ₹46,000 "TDS interest avoided" on 5 Dec 2026, because the TDS records could not support that figure. The screen PNGs and Stitch HTML still show ₹2,46,000 and ₹46,000 until they are regenerated. Outstanding dues: ₹3,42,000 (₹2,10,000 / ₹82,000 / ₹34,000 / ₹16,000 by age). Bank reconciliation: 142 of 148 matched.
 
 ## Fixes applied (5 Dec 2026)
 

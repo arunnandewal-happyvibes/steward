@@ -91,7 +91,7 @@ export function PresidentHome() {
               <p className="mt-3 text-sm text-muted">Saved for {society.name.split(" ")[0]} this year</p>
               <p className="num font-serif text-[40px] leading-[48px] text-brass-text">{formatINR(savingsTotal)}</p>
               <p className="mt-2 max-w-xl text-[13px] text-muted">
-                Late-filing penalties and TDS interest avoided, a duplicate vendor payment caught and an electricity tariff corrected. Each item links to its evidence.
+                Late-filing penalties, TDS interest and late-return fees avoided, a duplicate vendor payment caught and an electricity tariff corrected. Each item links to its evidence.
               </p>
               <TextLink href="/savings" className="mt-3">View proof and audit trail</TextLink>
             </div>
