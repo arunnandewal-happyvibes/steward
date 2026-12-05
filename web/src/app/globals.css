@@ -45,6 +45,18 @@
   }
 }
 
+/* Height of the mobile bottom navigation, including the home-indicator inset on phones. */
+:root {
+  --nav-h: calc(4rem + env(safe-area-inset-bottom, 0px));
+}
+
 @utility num {
   font-variant-numeric: tabular-nums;
+}
+
+/* Bottom sheets on phones: keep buttons clear of the home indicator in the installed app. */
+@media (max-width: 639px) {
+  [role="dialog"].rounded-t-2xl {
+    padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+  }
 }

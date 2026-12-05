@@ -12,9 +12,9 @@ export function CollectionsTabs() {
   const path = usePathname();
   const { pending } = useReconciliation();
   const tabs = [
-    { href: "/collections", label: "Bank reconciliation", active: path === "/collections" },
-    { href: "/collections/unmatched", label: "Unmatched entries", count: pending.length, active: path === "/collections/unmatched" },
-    { href: "/collections/dues", label: "Dues and ageing", active: path.startsWith("/collections/dues") },
+    { href: "/collections", label: "Bank reconciliation", short: "Reconciliation", active: path === "/collections" },
+    { href: "/collections/unmatched", label: "Unmatched entries", short: "Unmatched", count: pending.length, active: path === "/collections/unmatched" },
+    { href: "/collections/dues", label: "Dues and ageing", short: "Dues", active: path.startsWith("/collections/dues") },
   ];
   return (
     <nav aria-label="Collections" className="-mx-4 mb-6 overflow-x-auto border-b border-mist px-4 sm:mx-0 sm:px-0">
@@ -25,11 +25,12 @@ export function CollectionsTabs() {
               href={t.href}
               aria-current={t.active ? "page" : undefined}
               className={cx(
-                "-mb-px flex items-center gap-2 border-b-2 px-3 py-2.5 text-sm font-semibold",
+                "-mb-px flex items-center gap-2 whitespace-nowrap border-b-2 px-2.5 py-2.5 text-sm font-semibold sm:px-3",
                 t.active ? "border-forest text-forest" : "border-transparent text-muted hover:text-charcoal",
               )}
             >
-              {t.label}
+              <span className="sm:hidden">{t.short}</span>
+              <span className="hidden sm:inline">{t.label}</span>
               {t.count ? <span className="num rounded-full bg-brass-tint px-1.5 text-[11px] text-brass-text">{t.count}</span> : null}
             </Link>
           </li>

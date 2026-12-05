@@ -52,7 +52,7 @@ export default function FlatLedgerPage() {
         <span className="text-charcoal">Flat {f.flat}</span>
       </nav>
       <PageTitle
-        title={`Flat ledger: ${f.flat}`}
+        title={`Flat ledger: ${f.flat.replace("-", "\u2011")}`}
         sub={<span className="num">{f.resident} · {f.owner ? `Tenant (owner ${f.owner})` : "Owner"} · {f.sqft.toLocaleString("en-IN")} sq ft · {formatINR(f.monthly)} a month</span>}
         action={
           <>

@@ -5,6 +5,7 @@
  * can always be traced to the records below (architecture.md 3.1, 3.3).
  */
 import { Paise, paise, rupees, sumPaise } from "./format";
+import { monthlyFor, savedFormula, societyTotals } from "./billing";
 
 /** The prototype's fixed "today", so days-left counts stay stable while we iterate. */
 export const TODAY = "2026-12-05";
@@ -170,10 +171,11 @@ export const filings: Filing[] = [
 
 // ---------------------------------------------------------------- billing run
 
-export const billingFormula = { perSqFt: paise(350), fixedLevy: rupees(1_500), lateFeeAnnualPct: 18, graceDays: 15 };
+/** The formula in force. Changes are proposed and approved on the formula setup screen and apply from the next cycle. */
+export const billingFormula = savedFormula;
 
 /** Monthly maintenance for a flat: ₹3.50 per sq ft plus a ₹1,500 fixed levy (hybrid formula). */
-export const maintenanceFor = (sqft: number): Paise => paise(sqft * billingFormula.perSqFt + billingFormula.fixedLevy);
+export const maintenanceFor = (sqft: number): Paise => monthlyFor(savedFormula, sqft);
 
 export type BillingFlat = {
   flat: string;
@@ -192,7 +194,8 @@ export const billingRun = {
   month: "December 2026",
   due: "2026-12-20",
   status: "draft" as const,
-  base: rupees(34_56_000),
+  /** Monthly maintenance for all 320 flats under the formula in force (computed from the flat mix). */
+  base: societyTotals(savedFormula).total,
   arrears: rupees(3_18_500),
   arrearsFlats: 28,
   lateFees: rupees(42_350),

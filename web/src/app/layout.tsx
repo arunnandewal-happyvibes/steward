@@ -9,10 +9,14 @@ const newsreader = Newsreader({ subsets: ["latin"], variable: "--font-newsreader
 export const metadata: Metadata = {
   title: "Steward",
   description: "Committee workspace for Lakeview Residency (prototype with sample data)",
-  icons: { icon: "/logo-mark.svg" },
+  applicationName: "Steward",
+  icons: { icon: "/logo-mark.svg", apple: "/apple-touch-icon.png" },
+  appleWebApp: { capable: true, title: "Steward", statusBarStyle: "default" },
+  formatDetection: { telephone: false },
 };
 
-export const viewport: Viewport = { themeColor: "#1E4D3A", width: "device-width", initialScale: 1 };
+// viewportFit "cover" lets the installed app use the full screen; safe-area insets in globals.css keep content clear of notches.
+export const viewport: Viewport = { themeColor: "#1E4D3A", width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

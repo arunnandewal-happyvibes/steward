@@ -141,9 +141,9 @@ export function StepUpModal({ approval, onClose }: { approval: ApprovalView | nu
             </p>
 
             <div className="mt-5 rounded-lg bg-panel p-4">
-              <div className="flex items-start justify-between gap-3">
+              <div className="flex flex-wrap items-start justify-between gap-2">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-muted">Amount</p>
-                <Chip tone="pending">{approverStatus(live)}</Chip>
+                <Chip tone="pending" className="whitespace-normal!">{approverStatus(live)}</Chip>
               </div>
               <p className="num mt-1 font-serif text-[40px] leading-[48px]">{formatINR(live.amount)}</p>
               <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
@@ -184,9 +184,9 @@ export function StepUpModal({ approval, onClose }: { approval: ApprovalView | nu
               {checkingDevice ? "Checking this device…" : "Use device passkey or biometric"}
             </Button>
 
-            <div className="mt-5 grid grid-cols-[1fr_2fr] gap-3">
-              <Button variant="secondary" onClick={onClose}>Cancel</Button>
-              <Button icon={Lock} disabled={code.length < 6 || checkingDevice} onClick={confirm}>
+            <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-[1fr_2fr]">
+              <Button variant="secondary" className="order-2 sm:order-1" onClick={onClose}>Cancel</Button>
+              <Button icon={Lock} className="order-1 sm:order-2" disabled={code.length < 6 || checkingDevice} onClick={confirm}>
                 Confirm and approve <Money value={live.amount} />
               </Button>
             </div>

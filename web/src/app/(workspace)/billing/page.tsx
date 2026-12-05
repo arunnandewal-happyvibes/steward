@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Check, CircleCheck, Eye, FileText, Lock, Search, Send, TriangleAlert, X } from "lucide-react";
+import { BillingTabs } from "@/components/billing-tabs";
 import { Button, Card, CardHeader, Chip, Money, PageTitle, cx } from "@/components/ui";
 import { formatDate, formatINR, paise } from "@/lib/format";
 import { billingFormula, billingRun, billingTotal, maintenanceFor, people, society, type BillingFlat } from "@/lib/sample-data";
@@ -67,6 +68,7 @@ export default function BillingRunPage() {
         sub={`${society.flats} flats · due ${formatDate(billingRun.due)} · ${billingFormula.graceDays}-day grace period`}
         action={billingPublished ? <Chip tone="approved" icon={Lock}>Published and locked</Chip> : <Chip tone="draft">Draft · not yet sent</Chip>}
       />
+      <BillingTabs />
 
       <div className="mb-6 flex items-start gap-3 rounded-lg border border-mist bg-forest-tint p-4 text-sm">
         <CircleCheck aria-hidden className="mt-0.5 size-5 shrink-0 text-forest" />
@@ -124,7 +126,7 @@ export default function BillingRunPage() {
         {!flats.length && <p className="p-6 text-sm text-muted">No sample flat matches “{q}”.</p>}
       </Card>
 
-      <div className="sticky bottom-16 z-20 mt-6 rounded-lg border border-mist bg-white p-4 lg:bottom-4">
+      <div className="sticky bottom-[calc(var(--nav-h)+0.5rem)] z-20 mt-6 rounded-lg border border-mist bg-white p-4 lg:bottom-4">
         {billingPublished ? (
           <p className="flex items-center gap-2 text-sm text-forest"><Lock aria-hidden className="size-4" /> Published to {society.flats} flats. This run is locked; corrections are made as adjustments in the next run.</p>
         ) : (

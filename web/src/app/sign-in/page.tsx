@@ -36,7 +36,7 @@ export default function SignInPage() {
   };
 
   return (
-    <main className="grid min-h-screen lg:grid-cols-12">
+    <main className="grid min-h-screen pb-[env(safe-area-inset-bottom)] pt-[env(safe-area-inset-top)] lg:grid-cols-12 lg:p-0">
       <section className="hidden flex-col justify-between bg-forest p-12 text-white lg:col-span-5 lg:flex">
         <div>
           <div className="flex items-center gap-3">

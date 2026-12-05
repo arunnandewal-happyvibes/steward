@@ -18,7 +18,17 @@ npm --prefix web install
 npm --prefix web run dev
 ```
 
-Then open http://localhost:3000. Any email and any 6 digits sign you in. Switch between Treasurer, President and Secretary from the menu at top right; "Reset sample data" in the same menu undoes approvals and the billing publish. Built so far, at desktop and mobile width: sign-in, step-up check, the three role homes, savings and proof report, compliance calendar, billing run review, and Collections (bank reconciliation, unmatched bank credits, dues and ageing, flat ledger). Dues totals are computed from per-flat ledgers, so confirming a bank match updates the flat's ledger, the dues list and the home screen together. Other sidebar items show a "not built yet" page.
+Then open http://localhost:3000. Any email and any 6 digits sign you in. Switch between Treasurer, President and Secretary from the menu at top right; "Reset sample data" in the same menu undoes approvals and the billing publish. Built so far, at desktop and mobile width: sign-in, step-up check, the three role homes, savings and proof report, compliance calendar, billing run review, billing formula setup, and Collections (bank reconciliation, unmatched bank credits, dues and ageing, flat ledger). Dues totals are computed from per-flat ledgers, so confirming a bank match updates the flat's ledger, the dues list and the home screen together. A billing formula change is a proposal: the Treasurer proposes, a second office-bearer approves with a step-up check, and it applies from the next unissued bill. Other sidebar items show a "not built yet" page.
+
+### Try it on a phone or as an installed app
+
+Every screen is laid out for phone (360 px and up), tablet and laptop widths.
+
+- **On a phone:** start the dev server so other devices can reach it, with `npm --prefix web run dev -- -H 0.0.0.0`, then open `http://<your-laptop's-LAN-IP>:3000` on a phone on the same Wi-Fi.
+- **Install as an app on a laptop:** in Chrome or Edge, open http://localhost:3000 and choose Install from the address bar. Steward opens in its own window.
+- **Install as an app on a phone:** browsers only offer Install or Add to Home Screen over HTTPS (localhost is the only exception), so a phone on the LAN gets the browser view. To try the installed version on a phone, serve the prototype over HTTPS (for example, a preview deployment). Then use Add to Home Screen on iPhone (Safari, Share menu) or Install app on Android (Chrome menu).
+
+Being installable is a property of the prototype. It does not settle how mobile ships in production; that is still an open item in `context.md`.
 
 ## Who it is for
 

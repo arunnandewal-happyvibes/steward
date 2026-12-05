@@ -7,6 +7,7 @@
  */
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { unmatchedCredits, CYCLE_CREDITS, type LedgerHead } from "./bank";
+import { type Formula } from "./billing";
 import { buildFlat, duesSeeds, seedNotes, summarise, type AppliedPayment } from "./dues";
 import { sumPaise } from "./format";
 import { approvalSeeds, approversRequired, needsStepUp, people, Role, seedActivity, TODAY, type ApprovalSeed } from "./sample-data";
@@ -16,6 +17,13 @@ export type Activity = { who: string; what: string; when: string };
 export type DuesAction = { kind: "reminder" | "notice" | "escalated"; by: string; at: string };
 export type Resolution = { target: { type: "flat"; flat: string } | { type: "head"; head: LedgerHead }; by: string; at: string };
 export type Note = { who: string; date: string; text: string };
+export type FormulaProposal = {
+  formula: Formula;
+  reason: string;
+  proposedBy: Role;
+  proposedAt: string;
+  approvedBy?: { role: Role; at: string };
+};
 
 type State = {
   role: Role;
@@ -26,6 +34,7 @@ type State = {
   resolutions: Record<string, Resolution>;
   followUps: Record<string, string>;
   notes: Record<string, Note[]>;
+  formulaProposal: FormulaProposal | null;
 };
 
 const initialState = (): State => ({
@@ -39,6 +48,7 @@ const initialState = (): State => ({
   resolutions: {},
   followUps: {},
   notes: seedNotes,
+  formulaProposal: null,
 });
 
 const KEY = "steward-prototype-v1";
@@ -61,6 +71,9 @@ type Ctx = State & {
   resolve: (id: string, target: Resolution["target"]) => void;
   followUp: (id: string, what: string) => void;
   addNote: (flat: string, text: string) => void;
+  proposeFormula: (formula: Formula, reason: string) => void;
+  approveFormula: () => void;
+  withdrawFormula: () => void;
   reset: () => void;
 };
 
@@ -169,11 +182,44 @@ export function ProtoProvider({ children }: { children: React.ReactNode }) {
     });
   }, []);
 
+  const proposeFormula = useCallback((formula: Formula, reason: string) => {
+    setState((s) => {
+      if (s.role !== "treasurer" || s.formulaProposal) return s;
+      const at = now();
+      return {
+        ...s,
+        formulaProposal: { formula, reason: reason.trim(), proposedBy: s.role, proposedAt: at },
+        activity: [{ who: people[s.role].name, what: "proposed a change to the billing formula, awaiting a second office-bearer", when: at }, ...s.activity],
+      };
+    });
+  }, []);
+
+  const approveFormula = useCallback(() => {
+    setState((s) => {
+      const p = s.formulaProposal;
+      // Separation of duties: the proposer cannot approve their own change.
+      if (!p || p.approvedBy || p.proposedBy === s.role) return s;
+      const at = now();
+      return {
+        ...s,
+        formulaProposal: { ...p, approvedBy: { role: s.role, at } },
+        activity: [{ who: people[s.role].name, what: "approved the billing formula change with a step-up check, from the January 2027 bill", when: at }, ...s.activity],
+      };
+    });
+  }, []);
+
+  const withdrawFormula = useCallback(() => {
+    setState((s) => {
+      if (!s.formulaProposal || s.formulaProposal.approvedBy || s.formulaProposal.proposedBy !== s.role) return s;
+      return { ...s, formulaProposal: null, activity: [{ who: people[s.role].name, what: "withdrew the proposed billing formula change", when: now() }, ...s.activity] };
+    });
+  }, []);
+
   const reset = useCallback(() => setState(initialState()), []);
 
   const value = useMemo(
-    () => ({ ...state, setRole, approve, publishBilling, duesAction, resolve, followUp, addNote, reset }),
-    [state, setRole, approve, publishBilling, duesAction, resolve, followUp, addNote, reset],
+    () => ({ ...state, setRole, approve, publishBilling, duesAction, resolve, followUp, addNote, proposeFormula, approveFormula, withdrawFormula, reset }),
+    [state, setRole, approve, publishBilling, duesAction, resolve, followUp, addNote, proposeFormula, approveFormula, withdrawFormula, reset],
   );
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
 }

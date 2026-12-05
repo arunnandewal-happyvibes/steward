@@ -141,7 +141,7 @@ function RoleMenu() {
 function Header() {
   const { role } = useProto();
   return (
-    <header className="sticky top-0 z-30 border-b border-mist bg-white">
+    <header className="sticky top-0 z-30 border-b border-mist bg-white pt-[env(safe-area-inset-top)]">
       <div className="flex h-16 items-center gap-3 px-4 sm:px-6 lg:px-8">
         <img src="/logo-mark.svg" alt="Steward" className="size-9 rounded-lg lg:hidden" />
         <div className="min-w-0 flex-1 lg:flex-none">
@@ -188,7 +188,7 @@ function BottomNav() {
     <>
       {moreOpen && (
         <div className="fixed inset-0 z-40 bg-charcoal/40 lg:hidden" onClick={() => setMoreOpen(false)}>
-          <div role="dialog" aria-label="More sections" className="absolute inset-x-0 bottom-16 rounded-t-2xl border-t border-mist bg-white p-4 pb-6" onClick={(e) => e.stopPropagation()}>
+          <div role="dialog" aria-label="More sections" className="absolute inset-x-0 bottom-[var(--nav-h)] rounded-t-2xl border-t border-mist bg-white p-4 pb-6" onClick={(e) => e.stopPropagation()}>
             <div className="mb-3 flex items-center justify-between">
               <p className="font-serif text-lg">All sections</p>
               <button type="button" aria-label="Close" onClick={() => setMoreOpen(false)} className="rounded-lg p-2 hover:bg-panel"><X className="size-5" /></button>
@@ -204,7 +204,7 @@ function BottomNav() {
           </div>
         </div>
       )}
-      <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-40 grid h-16 grid-cols-5 border-t border-mist bg-white pb-[env(safe-area-inset-bottom)] lg:hidden">
+      <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-40 grid h-[var(--nav-h)] grid-cols-5 border-t border-mist bg-white pb-[env(safe-area-inset-bottom)] lg:hidden">
         {tabs.map(({ href, label, icon: Icon, badge }) => {
           const active = isActive(href);
           return (
@@ -234,7 +234,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <Sidebar />
       <div className="lg:pl-64">
         <Header />
-        <main className="mx-auto w-full max-w-[1400px] px-4 pb-28 pt-6 sm:px-6 lg:px-8 lg:pb-12 lg:pt-8">{children}</main>
+        <main className="mx-auto w-full max-w-[1400px] px-4 pb-[calc(var(--nav-h)+3rem)] pt-6 sm:px-6 lg:px-8 lg:pb-12 lg:pt-8">{children}</main>
       </div>
       <BottomNav />
     </div>
