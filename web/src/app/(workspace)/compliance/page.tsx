@@ -1,10 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { CalendarDays, ChevronDown, Download, List, Plus } from "lucide-react";
-import { Avatar, Button, Card, Chip, Money, PageTitle, PrototypeNote, cx } from "@/components/ui";
-import { daysBetween, formatDate } from "@/lib/format";
-import { filings, society, TODAY, type Filing } from "@/lib/sample-data";
+import Link from "next/link";
+import { CalendarDays, ChevronRight, Download, List } from "lucide-react";
+import { ComplianceTabs, DueChip, FILING_STATUS } from "@/components/tax";
+import { Avatar, Button, Card, Money, PageTitle, PrototypeNote, cx } from "@/components/ui";
+import { formatDate } from "@/lib/format";
+import { society } from "@/lib/sample-data";
+import { useFilings, type FilingView } from "@/lib/store";
 
 const KINDS = [
   { id: "all", label: "All filings" },
@@ -14,58 +17,35 @@ const KINDS = [
   { id: "society", label: "Society returns" },
 ] as const;
 
-function DueChip({ f }: { f: Filing }) {
-  if (f.status === "filed") return <Chip tone="approved">Filed {f.filedOn ? formatDate(f.filedOn) : ""}</Chip>;
-  const left = daysBetween(TODAY, f.due);
-  if (left < 0) return <Chip tone="overdue">Overdue by {-left} days</Chip>;
-  if (left <= 3) return <Chip tone="pending">Due in {left} days</Chip>;
-  return <Chip tone="draft">Due in {left} days</Chip>;
-}
-
-const statusText: Record<Filing["status"], string> = { pending: "Awaiting sign-off", draft: "Draft prepared", filed: "Filed and verified" };
-
-function FilingRow({ f }: { f: Filing }) {
-  const [open, setOpen] = useState(false);
+function FilingRow({ f }: { f: FilingView }) {
   const initials = f.owner.replace("CA ", "").split(" ").map((p) => p[0]).join("").slice(0, 2);
   return (
     <li className={cx("border-l-4 bg-white", f.status === "filed" ? "border-l-forest" : f.status === "pending" ? "border-l-brass" : "border-l-mist")}>
-      <div className="grid grid-cols-1 gap-3 px-5 py-4 sm:grid-cols-[1fr_auto] sm:px-6">
+      <Link href={`/compliance/filings/${f.id}`} className="grid grid-cols-1 gap-3 px-5 py-4 hover:bg-panel/50 sm:grid-cols-[1fr_auto] sm:px-6">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2 text-xs">
             <DueChip f={f} />
             <span className="text-muted">{f.form}</span>
           </div>
           <p className="mt-1.5 font-semibold">{f.name}</p>
-          <p className="num text-[13px] text-muted">Statutory due date {formatDate(f.due)} · {f.note}</p>
+          <p className="num text-[13px] text-muted">Due {formatDate(f.due)} · {f.status === "filed" && f.proof ? f.proof : f.note}</p>
           <div className="mt-2 flex items-center gap-2 text-xs text-muted">
             <Avatar initials={initials} />
-            <span><span className="font-semibold text-charcoal">{f.owner}</span> · {statusText[f.status]}</span>
+            <span><span className="font-semibold text-charcoal">{f.owner}</span> · {FILING_STATUS[f.status]}</span>
           </div>
         </div>
-        <div className="flex flex-row items-center justify-between gap-3 sm:flex-col sm:items-end">
-          {f.amount !== undefined ? <Money value={f.amount} className="font-serif text-xl" /> : <span className="text-sm text-muted">Return</span>}
-          <Button variant={f.status === "pending" ? "primary" : "secondary"} size="sm" icon={ChevronDown} onClick={() => setOpen((o) => !o)} aria-expanded={open}>
-            {f.status === "filed" ? "View proof" : f.action ?? "Details"}
-          </Button>
+        <div className="flex flex-row items-center justify-between gap-3 sm:flex-col sm:items-end sm:justify-center">
+          {f.amount !== undefined ? <Money value={f.amount} className="font-serif text-xl" /> : <span className="text-sm text-muted">No payment</span>}
+          <span className="inline-flex items-center gap-1 text-[13px] font-semibold text-forest">
+            {f.status === "pending" ? "Review and sign off" : f.status === "filed" ? "View proof" : "Open"} <ChevronRight aria-hidden className="size-4" />
+          </span>
         </div>
-      </div>
-      {open && (
-        <div className="mx-5 mb-4 rounded-lg bg-panel p-4 text-[13px] sm:mx-6">
-          {f.status === "filed" ? (
-            <p>Proof on file: <strong>{f.proof}</strong>. Filed on {formatDate(f.filedOn!)}, before the {formatDate(f.due)} deadline. Stored in the vault and linked to this filing.</p>
-          ) : (
-            <>
-              <p><strong>Steps:</strong> Steward accountant prepares, then CA review, then committee sign-off where payment is involved, then filing and proof upload.</p>
-              <p className="mt-1">Current step: {f.status === "pending" ? "committee sign-off on the payment" : "CA review of the draft"}. Tax figures stay drafts until the CA approves them.</p>
-            </>
-          )}
-        </div>
-      )}
+      </Link>
     </li>
   );
 }
 
-function MonthView({ items }: { items: Filing[] }) {
+function MonthView({ items }: { items: FilingView[] }) {
   const first = new Date(Date.UTC(2026, 11, 1)).getUTCDay(); // December 2026
   const offset = (first + 6) % 7; // Monday-first grid
   const days = Array.from({ length: 31 }, (_, i) => i + 1);
@@ -85,7 +65,7 @@ function MonthView({ items }: { items: Filing[] }) {
             <div key={d} className={cx("min-h-16 rounded-md border p-1 text-left sm:min-h-20 sm:p-1.5", today ? "border-forest" : "border-mist", due.length ? "bg-white" : "bg-panel/50")}>
               <span className={cx("num text-xs", today && "font-semibold text-forest")}>{d}</span>
               {due.map((f) => (
-                <p key={f.id} className={cx("mt-0.5 truncate rounded px-1 text-[10px] font-semibold sm:text-[11px]", f.status === "pending" ? "bg-brass-tint text-brass-text" : "bg-mist text-charcoal")} title={f.name}>{f.name.split(",")[0]}</p>
+                <Link href={`/compliance/filings/${f.id}`} key={f.id} className={cx("mt-0.5 block truncate rounded px-1 text-[10px] font-semibold sm:text-[11px]", f.status === "pending" ? "bg-brass-tint text-brass-text" : "bg-mist text-charcoal")} title={f.name}>{f.name.split(",")[0]}</Link>
               ))}
             </div>
           );
@@ -96,11 +76,13 @@ function MonthView({ items }: { items: Filing[] }) {
 }
 
 export default function CompliancePage() {
+  const filings = useFilings();
   const [kind, setKind] = useState<string>("all");
   const [view, setView] = useState<"list" | "month">("list");
   const items = filings.filter((f) => kind === "all" || f.kind === kind).sort((a, b) => Number(a.status === "filed") - Number(b.status === "filed") || a.due.localeCompare(b.due));
   const filed = filings.filter((f) => f.status === "filed").length;
   const drafts = filings.filter((f) => f.status === "draft").length;
+  const late = filings.filter((f) => f.status === "filed" && f.filedOn && f.filedOn > f.due).length;
 
   return (
     <>
@@ -109,12 +91,10 @@ export default function CompliancePage() {
         title="Compliance calendar"
         sub="Every TDS, GST, payroll and society filing, with its owner, due date and proof."
         action={
-          <>
-            <Button variant="secondary" icon={Download} onClick={() => window.print()}>Export register</Button>
-            <Button icon={Plus} disabled title="Comes with the tax and filings workspace">Record filing</Button>
-          </>
+<Button variant="secondary" icon={Download} onClick={() => window.print()}>Export register</Button>
         }
       />
+      <ComplianceTabs />
       <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
         <Card className="p-5">
           <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-muted">Filed and verified</p>
@@ -125,8 +105,8 @@ export default function CompliancePage() {
           <p className="num font-serif text-[32px]">{drafts} <span className="font-sans text-sm text-muted">drafts</span></p>
         </Card>
         <Card className="p-5">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-muted">Late filings this year</p>
-          <p className="num font-serif text-[32px] text-forest">0 <span className="font-sans text-sm text-muted">no penalties paid</span></p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-muted">Late filings shown here</p>
+          <p className="num font-serif text-[32px] text-forest">{late} <span className="font-sans text-sm text-muted">{late ? "filed after the due date" : "every filing on time"}</span></p>
         </Card>
       </div>
 

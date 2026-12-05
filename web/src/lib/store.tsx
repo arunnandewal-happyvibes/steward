@@ -10,7 +10,7 @@ import { unmatchedCredits, CYCLE_CREDITS, type LedgerHead } from "./bank";
 import { type Formula } from "./billing";
 import { buildFlat, duesSeeds, seedNotes, summarise, type AppliedPayment } from "./dues";
 import { sumPaise } from "./format";
-import { approvalSeeds, approversRequired, needsStepUp, people, Role, seedActivity, TODAY, type ApprovalSeed } from "./sample-data";
+import { approvalSeeds, approversRequired, filings, needsStepUp, people, Role, seedActivity, TODAY, type ApprovalSeed, type Filing } from "./sample-data";
 import { bankChangeSeeds, vendorById } from "./vendors";
 
 export type ApprovalRecord = { role: Role; method: "one-tap" | "step-up"; at: string };
@@ -21,6 +21,7 @@ export type Note = { who: string; date: string; text: string };
 export type Signoff = { role: Role; at: string };
 export type Query = { who: string; at: string; text: string };
 export type CaptureInput = Pick<ApprovalSeed, "vendorId" | "item" | "detail" | "amount" | "invoice" | "invoiceDate" | "due" | "budgetHead"> & { varianceReason?: string };
+export type FilingAction = { approvedBy?: Signoff; filed?: { on: string; proof: string } };
 export type FormulaProposal = {
   formula: Formula;
   reason: string;
@@ -43,6 +44,9 @@ type State = {
   queries: Record<string, Query[]>;
   bankChangeApprovals: Record<string, Signoff>;
   vendorApprovals: Record<string, Signoff>;
+  filingActions: Record<string, FilingAction>;
+  /** Closed accounting periods ("2026-11") and who closed them. */
+  closedPeriods: Record<string, Signoff>;
 };
 
 const initialState = (): State => ({
@@ -61,6 +65,8 @@ const initialState = (): State => ({
   queries: {},
   bankChangeApprovals: {},
   vendorApprovals: {},
+  filingActions: {},
+  closedPeriods: {},
 });
 
 const KEY = "steward-prototype-v1";
@@ -90,6 +96,9 @@ type Ctx = State & {
   raiseQuery: (id: string, text: string) => void;
   approveBankChange: (vendorId: string) => void;
   approveVendor: (vendorId: string) => void;
+  approveFilingPayment: (id: string) => void;
+  simulateFiling: (id: string) => void;
+  closePeriod: (period: string, label: string) => void;
   reset: () => void;
 };
 
@@ -302,11 +311,50 @@ export function ProtoProvider({ children }: { children: React.ReactNode }) {
     });
   }, []);
 
+  const approveFilingPayment = useCallback((id: string) => {
+    setState((s) => {
+      const f = filings.find((x) => x.id === id);
+      if (!f || f.status !== "pending" || s.filingActions[id]?.approvedBy) return s;
+      const at = now();
+      return {
+        ...s,
+        filingActions: { ...s.filingActions, [id]: { ...s.filingActions[id], approvedBy: { role: s.role, at } } },
+        activity: [{ who: people[s.role].name, what: `approved payment of ${f.name}${f.amount ? ` (${fmt(f.amount)})` : ""}`, when: at }, ...s.activity],
+      };
+    });
+  }, []);
+
+  /** Prototype only: stands in for the Steward team paying, filing and uploading the proof. */
+  const simulateFiling = useCallback((id: string) => {
+    setState((s) => {
+      const f = filings.find((x) => x.id === id);
+      if (!f || !s.filingActions[id]?.approvedBy || s.filingActions[id]?.filed) return s;
+      const proof = f.kind === "tds" ? "Challan 281 counterfoil (sample)" : f.kind === "payroll" ? "EPFO and ESIC payment receipts (sample)" : "Acknowledgement (sample)";
+      return {
+        ...s,
+        filingActions: { ...s.filingActions, [id]: { ...s.filingActions[id], filed: { on: TODAY, proof } } },
+        activity: [{ who: "Kavya", what: `paid ${f.name} and filed the proof in the vault`, when: now() }, ...s.activity],
+      };
+    });
+  }, []);
+
+  const closePeriod = useCallback((period: string, label: string) => {
+    setState((s) => {
+      if (s.role !== "treasurer" || s.closedPeriods[period]) return s;
+      const at = now();
+      return {
+        ...s,
+        closedPeriods: { ...s.closedPeriods, [period]: { role: s.role, at } },
+        activity: [{ who: people[s.role].name, what: `approved the ${label} report with a step-up check and closed the period`, when: at }, ...s.activity],
+      };
+    });
+  }, []);
+
   const reset = useCallback(() => setState(initialState()), []);
 
   const value = useMemo(
-    () => ({ ...state, setRole, approve, publishBilling, duesAction, resolve, followUp, addNote, proposeFormula, approveFormula, withdrawFormula, captureBill, raiseQuery, approveBankChange, approveVendor, reset }),
-    [state, setRole, approve, publishBilling, duesAction, resolve, followUp, addNote, proposeFormula, approveFormula, withdrawFormula, captureBill, raiseQuery, approveBankChange, approveVendor, reset],
+    () => ({ ...state, setRole, approve, publishBilling, duesAction, resolve, followUp, addNote, proposeFormula, approveFormula, withdrawFormula, captureBill, raiseQuery, approveBankChange, approveVendor, approveFilingPayment, simulateFiling, closePeriod, reset }),
+    [state, setRole, approve, publishBilling, duesAction, resolve, followUp, addNote, proposeFormula, approveFormula, withdrawFormula, captureBill, raiseQuery, approveBankChange, approveVendor, approveFilingPayment, simulateFiling, closePeriod, reset],
   );
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
 }
@@ -400,5 +448,22 @@ export function useVendorState() {
       vendorApproval: (id: string) => vendorApprovals[id],
     }),
     [bankChangeApprovals, vendorApprovals],
+  );
+}
+
+export type FilingView = Filing & { approvedBy?: Signoff };
+
+/** Filings with sign-offs and filings made in this browser applied. */
+export function useFilings(): FilingView[] {
+  const { filingActions } = useProto();
+  return useMemo(
+    () =>
+      filings.map((f) => {
+        const a = filingActions[f.id];
+        if (!a) return f;
+        if (a.filed) return { ...f, status: "filed" as const, filedOn: a.filed.on, proof: a.filed.proof, approvedBy: a.approvedBy };
+        return { ...f, status: "approved" as const, approvedBy: a.approvedBy };
+      }),
+    [filingActions],
   );
 }

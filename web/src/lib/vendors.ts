@@ -173,3 +173,19 @@ export function tdsLabel(v: Vendor): string {
 
 /** Contracts ending within this many days are flagged for renewal. */
 export const CONTRACT_WARN_DAYS = 60;
+
+// ---------------------------------------------------------------- TDS register (draft rates)
+
+export type TdsLine = Payment & { vendor: Vendor; section: string | null; rateBp: number; taxable: Paise; tds: Paise };
+
+/** Every vendor payment this year with the TDS deducted on it. Deducted on payment; rates are drafts. */
+export const tdsRegister: TdsLine[] = payments
+  .map((p) => {
+    const v = vendorById(p.vendorId)!;
+    return { ...p, vendor: v, section: v.tds.section, rateBp: v.tds.section ? v.tds.rateBp : 0, taxable: paise(p.amount - gstWithin(p.amount, v.gstRate)), tds: proposedTds(v, p.amount) };
+  })
+  .sort((a, b) => a.paidOn.localeCompare(b.paidOn));
+
+/** TDS deducted on payments made in a month ("2026-11"). Deposited by the 7th of the next month. */
+export const tdsLinesIn = (ym: string) => tdsRegister.filter((l) => l.paidOn.startsWith(ym) && l.tds > 0);
+export const tdsDeductedIn = (ym: string): Paise => sumPaise(tdsLinesIn(ym).map((l) => l.tds));

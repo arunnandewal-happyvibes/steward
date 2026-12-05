@@ -7,10 +7,10 @@ import {
 } from "lucide-react";
 import { dayMonth, formatDate, formatINR, percent } from "@/lib/format";
 import {
-  agmPackReadiness, circulations, filings, handover, helpdesk, meetings, people, registers,
+  agmPackReadiness, circulations, handover, helpdesk, meetings, people, registers,
   savingsItems, savingsTotal, society, stewardTeam, TODAY,
 } from "@/lib/sample-data";
-import { useApprovals, useDues, useProto, useReconciliation, type ApprovalView } from "@/lib/store";
+import { useApprovals, useDues, useFilings, useProto, useReconciliation, type ApprovalView } from "@/lib/store";
 import { cycleDemand } from "@/lib/dues";
 import { ApprovalAction, approverStatus, PendingApprovalsCard, StepUpModal } from "./approvals";
 import { ActivityCard, CollectionsCard, DeadlinesCard, ReconciliationCard, SavingsHero } from "./home-blocks";
@@ -72,6 +72,7 @@ export function PresidentHome() {
   const reconciliation = useReconciliation();
   const [stepUp, setStepUp] = useState<ApprovalView | null>(null);
   const decisions = pending.filter((a) => a.stepUp).sort((a, b) => a.due.localeCompare(b.due));
+  const filings = useFilings();
   const overdueFilings = filings.filter((f) => f.status !== "filed" && f.due < TODAY).length;
 
   return (

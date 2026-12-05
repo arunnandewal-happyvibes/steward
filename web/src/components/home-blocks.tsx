@@ -4,10 +4,10 @@ import Link from "next/link";
 import { TriangleAlert } from "lucide-react";
 import { daysBetween, formatDate, formatINR, percent } from "@/lib/format";
 import {
-  filings, savingsItems, savingsReview, savingsTotal, society, TODAY,
+  savingsItems, savingsReview, savingsTotal, society, TODAY,
 } from "@/lib/sample-data";
 import { cycleDemand } from "@/lib/dues";
-import { useDues, useProto, useReconciliation } from "@/lib/store";
+import { useDues, useFilings, useProto, useReconciliation } from "@/lib/store";
 import { Avatar, Card, CardHeader, Chip, Money, ProgressBar, Stat, TextLink, cx } from "./ui";
 
 export function SavingsHero({ compact }: { compact?: boolean }) {
@@ -70,11 +70,13 @@ export function CollectionsCard() {
 const filingChip = (status: string, daysLeft: number) => {
   if (status === "filed") return <Chip tone="approved">Filed</Chip>;
   if (daysLeft < 0) return <Chip tone="overdue">Overdue</Chip>;
-  if (status === "pending") return <Chip tone="pending">Pending</Chip>;
+  if (status === "pending") return <Chip tone="pending">Needs sign-off</Chip>;
+  if (status === "approved") return <Chip tone="info">Approved to pay</Chip>;
   return <Chip tone="draft">Draft</Chip>;
 };
 
 export function DeadlinesCard({ count = 5 }: { count?: number }) {
+  const filings = useFilings();
   const upcoming = filings.filter((f) => f.status !== "filed").sort((a, b) => a.due.localeCompare(b.due)).slice(0, count);
   return (
     <Card>
@@ -85,7 +87,7 @@ export function DeadlinesCard({ count = 5 }: { count?: number }) {
           return (
             <li key={f.id} className="flex items-center justify-between gap-3 px-5 py-3.5 sm:px-6">
               <div className="min-w-0">
-                <p className="font-medium">{f.name}</p>
+                <Link href={`/compliance/filings/${f.id}`} className="font-medium hover:text-forest hover:underline">{f.name}</Link>
                 <p className="num text-xs text-muted">
                   {formatDate(f.due)} · {left === 0 ? "due today" : `${left} days left`} · {f.owner}
                 </p>

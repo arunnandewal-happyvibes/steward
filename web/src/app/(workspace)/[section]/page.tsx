@@ -2,7 +2,6 @@ import { notFound } from "next/navigation";
 import { Card, LinkButton } from "@/components/ui";
 
 const SECTIONS: Record<string, { title: string; what: string; group: string }> = {
-  "month-end": { title: "Month-end and audit", what: "Month-end close, the committee report and the annual audit pack (workflows 5 and 6).", group: "E. Tax and close" },
   helpdesk: { title: "Helpdesk", what: "Tickets, SLA timers, escalations and the monthly SLA report (workflow 8).", group: "F. Helpdesk" },
   agm: { title: "AGM and meetings", what: "Meeting planner, AGM pack, attendance and voting, minutes (workflow 9).", group: "G. AGM and meetings" },
   vault: { title: "Vault and handover", what: "Document vault, statutory registers, handover centre and access transfer (workflow 10).", group: "H. Continuity" },

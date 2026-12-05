@@ -6,6 +6,7 @@
  */
 import { Paise, paise, rupees, sumPaise } from "./format";
 import { monthlyFor, savedFormula, societyTotals } from "./billing";
+import { tdsDeductedIn } from "./vendors";
 
 /** The prototype's fixed "today", so days-left counts stay stable while we iterate. */
 export const TODAY = "2026-12-05";
@@ -150,7 +151,7 @@ export const approversRequired = (amount: Paise) => (needsStepUp(amount) ? 2 : 1
 
 // ---------------------------------------------------------------- compliance
 
-export type FilingStatus = "pending" | "draft" | "filed";
+export type FilingStatus = "pending" | "draft" | "approved" | "filed";
 export type Filing = {
   id: string;
   name: string;
@@ -166,14 +167,18 @@ export type Filing = {
   kind: "tds" | "gst" | "payroll" | "society";
 };
 
+/** TDS deposits are computed from the TDS register (vendor payments in that month), never typed in. */
 export const filings: Filing[] = [
-  { id: "f-tds-nov", name: "TDS payment, Nov 2026", form: "Sec 194C / 194J", due: "2026-12-07", owner: "Kavya", amount: rupees(38_400), status: "pending", note: "Challan 281 generated, OLTAS linked", action: "Review challan", kind: "tds" },
-  { id: "f-gstr1-nov", name: "GSTR-1, Nov 2026", form: "Form GSTR-1", due: "2026-12-11", owner: "CA Suresh Rao", amount: rupees(1_14_200), status: "draft", note: "12 maintenance invoices mapped", action: "Review invoices", kind: "gst" },
+  { id: "f-tds-nov", name: "TDS payment, Nov 2026", form: "Challan 281, section 194C", due: "2026-12-07", owner: "Kavya", amount: tdsDeductedIn("2026-11"), status: "pending", note: "Deducted from November vendor payments. Challan ready", action: "Review challan", kind: "tds" },
+  { id: "f-gstr1-nov", name: "GSTR-1, Nov 2026", form: "Form GSTR-1", due: "2026-12-11", owner: "CA Suresh Rao", status: "draft", note: "Statement of November supplies. No payment with this return", action: "Review draft", kind: "gst" },
   { id: "f-epf-nov", name: "EPF and ESIC, Nov 2026", form: "Electronic challan (ECR)", due: "2026-12-15", owner: "Kavya", amount: rupees(42_500), status: "pending", note: "Attendance verified for 14 staff", action: "View ECR", kind: "payroll" },
   { id: "f-pt-nov", name: "Professional tax, Nov 2026", form: "Karnataka PT", due: "2026-12-20", owner: "Kavya", amount: rupees(2_800), status: "draft", note: "14 staff, deducted from November payroll", kind: "payroll" },
-  { id: "f-gstr3b-nov", name: "GSTR-3B, Nov 2026", form: "Form GSTR-3B", due: "2026-12-20", owner: "CA Suresh Rao", amount: rupees(1_68_900), status: "draft", note: "Drafts automatically after GSTR-1 is approved", kind: "gst" },
-  { id: "f-tds-q3", name: "TDS return, Q3", form: "Form 24Q / 26Q", due: "2027-01-31", owner: "CA Suresh Rao", status: "draft", note: "Collects Oct to Dec deductions", kind: "tds" },
-  { id: "f-tds-oct", name: "TDS payment, Oct 2026", form: "Sec 194C", due: "2026-11-07", owner: "Kavya", amount: rupees(46_200), status: "filed", filedOn: "2026-11-06", proof: "Challan BSR 0210452", note: "Acknowledged by SBI Koramangala", kind: "tds" },
+  { id: "f-gstr3b-nov", name: "GSTR-3B, Nov 2026", form: "Form GSTR-3B", due: "2026-12-20", owner: "CA Suresh Rao", status: "draft", note: "Prepared after GSTR-1. The amount payable is set at CA review", kind: "gst" },
+  { id: "f-tds-q3", name: "TDS return, Q3", form: "Form 26Q", due: "2027-01-31", owner: "CA Suresh Rao", status: "draft", note: "Collects October to December deductions", kind: "tds" },
+  { id: "f-gstr3b-oct", name: "GSTR-3B, Oct 2026", form: "Form GSTR-3B", due: "2026-11-20", owner: "CA Suresh Rao", status: "filed", filedOn: "2026-11-19", proof: "GSTN acknowledgement (sample)", note: "Filed with the CA's working papers", kind: "gst" },
+  { id: "f-gstr1-oct", name: "GSTR-1, Oct 2026", form: "Form GSTR-1", due: "2026-11-11", owner: "CA Suresh Rao", status: "filed", filedOn: "2026-11-10", proof: "GSTN acknowledgement (sample)", note: "Statement of October supplies", kind: "gst" },
+  { id: "f-tds-oct", name: "TDS payment, Oct 2026", form: "Challan 281, section 194C", due: "2026-11-07", owner: "Kavya", amount: tdsDeductedIn("2026-10"), status: "filed", filedOn: "2026-11-06", proof: "Challan BSR 0210452 (sample)", note: "Deducted from October vendor payments", kind: "tds" },
+  { id: "f-tds-q2", name: "TDS return, Q2", form: "Form 26Q", due: "2026-10-31", owner: "CA Suresh Rao", status: "filed", filedOn: "2026-10-29", proof: "26Q provisional receipt (sample)", note: "July to September deductions. Form 16A issued to vendors", kind: "tds" },
   { id: "f-registrar", name: "Registrar annual return", form: "Form O and Form P", due: "2026-09-30", owner: "Rahul Deshpande", amount: rupees(2_500), status: "filed", filedOn: "2026-09-30", proof: "Registrar acknowledgement", note: "Karnataka Societies Act, with AGM minutes and audited balance sheet", kind: "society" },
 ];
 
