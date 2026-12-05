@@ -19,6 +19,7 @@ Read these two files in full before any product, design or architecture work:
 
 ## Where things live
 
-- Design system: `design/DESIGN.md`. Screens: `design/screens/desktop/NN-name/` (`code.html`, `screen.png`).
+- Design system: `design/DESIGN.md`. Screens: `design/screens/desktop/NN-name/` and `design/screens/mobile/NN-name/` (`code.html`, `screen.png`). Same `NN` means the same screen on both. Coverage and known issues: `design/screens/README.md`.
+- Build for both desktop and mobile width. Approvals and step-up work on mobile too.
 - Research: `docs/research/`. Decision records: `docs/decisions/` (use `0000-template.md`).
 - Brand assets: `brand/`.

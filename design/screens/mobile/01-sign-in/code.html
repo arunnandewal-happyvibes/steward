@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_blank" name="shell-type"/><title>Steward - Governance &amp; Stewardship</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,400;500;600&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-primary": "#ffffff", "error": "#ba1a1a", "background": "#f8faf6", "on-error": "#ffffff", "on-secondary": "#ffffff", "on-tertiary": "#ffffff", "on-surface": "#191c1a", "surface-dim": "#d9dad7", "secondary-fixed-dim": "#eac173", "on-primary-fixed": "#002115", "error-container": "#ffdad6", "tertiary-fixed-dim": "#ffb4a6", "inverse-primary": "#a0d1b8", "tertiary-container": "#812315", "surface-container-lowest": "#ffffff", "on-primary-container": "#8cbda4", "secondary-container": "#ffd484", "surface-variant": "#e1e3df", "on-secondary-fixed": "#261900", "surface-bright": "#f8faf6", "on-tertiary-fixed": "#3f0300", "surface-container": "#edeeeb", "on-surface-variant": "#414944", "secondary-fixed": "#ffdea4", "primary-container": "#1e4d3a", "outline": "#717973", "surface-tint": "#396753", "surface-container-high": "#e7e9e5", "primary-fixed": "#bbeed3", "on-tertiary-container": "#ff9683", "outline-variant": "#c0c9c2", "on-background": "#191c1a", "on-secondary-fixed-variant": "#5d4200", "tertiary": "#610b02", "on-tertiary-fixed-variant": "#832516", "on-error-container": "#93000a", "primary-fixed-dim": "#a0d1b8", "surface": "#f8faf6", "inverse-surface": "#2e312f", "on-primary-fixed-variant": "#204f3c", "primary": "#013625", "secondary": "#785915", "surface-container-highest": "#e1e3df", "surface-container-low": "#f3f4f0", "tertiary-fixed": "#ffdad4", "inverse-on-surface": "#f0f1ed", "on-secondary-container": "#795a16" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-md": "1rem", "margin": "2rem", "space-xs": "0.25rem", "space-lg": "1.5rem", "gutter": "1.5rem", "space-sm": "0.5rem", "space-xl": "2rem" }, fontFamily: { "label-sm": ["Manrope"], "title-md": ["Manrope"], "body-md": ["Manrope"], "headline-md": ["Newsreader"], "title-lg": ["Manrope"], "display-lg-mobile": ["Newsreader"], "label-lg": ["Manrope"], "body-sm": ["Manrope"], "display-lg": ["Newsreader"], "headline-lg": ["Newsreader"], "headline-sm": ["Newsreader"], "label-md": ["Manrope"], "body-lg": ["Manrope"] }, fontSize: { "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.03em", fontWeight: "600" }], "title-md": ["16px", { lineHeight: "24px", fontWeight: "600" }], "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }], "headline-md": ["24px", { lineHeight: "32px", letterSpacing: "-0.01em", fontWeight: "500" }], "title-lg": ["18px", { lineHeight: "26px", fontWeight: "600" }], "display-lg-mobile": ["32px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "500" }], "label-lg": ["14px", { lineHeight: "20px", letterSpacing: "0.01em", fontWeight: "600" }], "body-sm": ["13px", { lineHeight: "18px", fontWeight: "400" }], "display-lg": ["40px", { lineHeight: "48px", letterSpacing: "-0.02em", fontWeight: "500" }], "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.015em", fontWeight: "500" }], "headline-sm": ["20px", { lineHeight: "28px", fontWeight: "500" }], "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.02em", fontWeight: "600" }], "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }] } } } };</script><style>@layer base{html,body{width:100%;margin:0;padding:0;min-height:100%;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}*{font-style:normal!important;}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-body-md text-on-surface flex flex-col min-h-full antialiased pt-safe pb-safe"><main class="flex flex-col relative w-full bg-surface min-h-screen"><div class="flex flex-col w-full px-space-md pb-space-xl">
+<!-- Status Bar Simulation -->
+<div class="flex justify-between items-center py-2 px-1 text-on-surface-variant font-label-sm text-label-sm select-none">
+<span class="tracking-tight font-medium">9:41</span>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px]">signal_cellular_alt</span>
+<span class="material-symbols-outlined text-[15px]">wifi</span>
+<span class="material-symbols-outlined text-[15px]">battery_full</span>
+</div>
+</div>
+<!-- Top Branding Keystone & Civic Affiliation -->
+<header class="flex flex-col items-center text-center mt-3 mb-5">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-primary-container text-on-primary font-label-md text-label-md uppercase tracking-wider mb-2">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+<span>Steward</span>
+</div>
+<p class="text-on-surface-variant font-label-sm text-label-sm tracking-wide">
+      Lakeview Residency · Bengaluru · Managing Committee Portal
+    </p>
+</header>
+<!-- Editorial Main Heading -->
+<section class="text-center mb-6">
+<h1 class="font-headline-md text-headline-md text-on-surface leading-tight mb-2">
+      Stewardship for Lakeview Residency
+    </h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-xs mx-auto leading-relaxed">
+      A calm, auditable ledger for society treasurers, secretaries, and presidents overseeing shared finances.
+    </p>
+</section>
+<!-- 3 Governance Value Pillars -->
+<section class="flex flex-col gap-2.5 mb-6">
+<div class="flex items-start gap-3 p-3 rounded-lg bg-surface-container-lowest shadow-sm">
+<div class="flex-shrink-0 w-8 h-8 rounded bg-surface-container flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span>
+</div>
+<div class="flex flex-col min-w-0">
+<h2 class="font-title-md text-[13.5px] leading-tight text-on-surface mb-0.5">Proof of every rupee saved</h2>
+<p class="font-body-sm text-[12px] leading-relaxed text-on-surface-variant">
+          Every vendor quote, negotiation, and approval logged with full audit trails.
+        </p>
+</div>
+</div>
+<div class="flex items-start gap-3 p-3 rounded-lg bg-surface-container-lowest shadow-sm">
+<div class="flex-shrink-0 w-8 h-8 rounded bg-surface-container flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+</div>
+<div class="flex flex-col min-w-0">
+<h2 class="font-title-md text-[13.5px] leading-tight text-on-surface mb-0.5">One-tap approvals on trusted devices</h2>
+<p class="font-body-sm text-[12px] leading-relaxed text-on-surface-variant">
+          Streamlined sign-offs for routine maintenance without compromising security.
+        </p>
+</div>
+</div>
+<div class="flex items-start gap-3 p-3 rounded-lg bg-surface-container-lowest shadow-sm">
+<div class="flex-shrink-0 w-8 h-8 rounded bg-surface-container flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[18px]">history_edu</span>
+</div>
+<div class="flex flex-col min-w-0">
+<h2 class="font-title-md text-[13.5px] leading-tight text-on-surface mb-0.5">Complete continuity across committees</h2>
+<p class="font-body-sm text-[12px] leading-relaxed text-on-surface-variant">
+          Seamless handovers of contracts, AMC schedules, and resident records.
+        </p>
+</div>
+</div>
+</section>
+<!-- Interactive Sign In / Verification Card -->
+<section class="p-5 rounded-xl bg-surface-container-lowest shadow-md flex flex-col gap-4">
+<!-- Stepper & Hierarchy Badge -->
+<div class="flex items-center justify-between">
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-[10px] tracking-wider uppercase">
+        STEP 2 OF 2 · VERIFY IDENTITY
+      </span>
+<span class="inline-flex items-center gap-1 font-label-sm text-[11px] text-secondary font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+        Committee Access
+      </span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface leading-snug">
+        Sign in to your committee workspace
+      </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+        Enter the passkey sent to your official officer registry address.
+      </p>
+</div>
+<!-- Email Field -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface" for="committee-id">Email or phone number</label>
+<button class="font-label-sm text-label-sm text-primary-container underline hover:opacity-80 transition-opacity" type="button">
+          Use phone instead
+        </button>
+</div>
+<div class="relative flex items-center">
+<input class="w-full h-11 px-3 bg-surface-container-low rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:ring-1 focus:ring-primary-container" id="committee-id" readonly="" type="text" value="arun.menon@lakeviewresidency.in"/>
+<span class="material-symbols-outlined absolute right-3 text-[18px] text-primary-container" style="font-variation-settings: 'FILL' 1;">
+          check_circle
+        </span>
+</div>
+</div>
+<!-- 6-Digit OTP Verification Field -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface">6-digit verification code</span>
+<span class="font-label-sm text-label-sm text-secondary font-medium" id="countdown-timer">
+          Resend OTP (0:24)
+        </span>
+</div>
+<div class="grid grid-cols-6 gap-2" id="otp-container">
+<input class="otp-cell w-full h-12 text-center rounded-lg bg-surface-container-low font-headline-sm text-headline-sm text-on-surface focus:outline-none focus:ring-1 focus:ring-primary-container" maxlength="1" type="text" value="4"/>
+<input class="otp-cell w-full h-12 text-center rounded-lg bg-surface-container-low font-headline-sm text-headline-sm text-on-surface focus:outline-none focus:ring-1 focus:ring-primary-container" maxlength="1" type="text" value="8"/>
+<input class="otp-cell w-full h-12 text-center rounded-lg bg-surface-container-low font-headline-sm text-headline-sm text-on-surface focus:outline-none focus:ring-1 focus:ring-primary-container" maxlength="1" type="text" value="2"/>
+<input class="otp-cell w-full h-12 text-center rounded-lg bg-surface-container-low font-headline-sm text-headline-sm text-on-surface focus:outline-none focus:ring-1 focus:ring-primary-container" maxlength="1" type="text" value="9"/>
+<input class="otp-cell w-full h-12 text-center rounded-lg bg-surface-container-low font-headline-sm text-headline-sm text-on-surface focus:outline-none focus:ring-1 focus:ring-primary-container" maxlength="1" type="text" value="1"/>
+<input class="otp-cell w-full h-12 text-center rounded-lg bg-surface-container-low font-headline-sm text-headline-sm text-on-surface focus:outline-none focus:ring-1 focus:ring-primary-container" maxlength="1" type="text" value="6"/>
+</div>
+</div>
+<!-- Trusted Device Preference -->
+<label class="flex items-start gap-2.5 cursor-pointer select-none pt-1">
+<input checked="" class="mt-0.5 w-4 h-4 rounded text-primary-container accent-primary-container cursor-pointer" type="checkbox"/>
+<span class="font-body-sm text-[12.5px] leading-snug text-on-surface-variant">
+        Trust this device for 30 days (enables one-tap approvals for routine items)
+      </span>
+</label>
+<!-- Sign In CTA Button -->
+<button class="w-full h-12 mt-1 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-sm active:scale-[0.99] transition-transform duration-100" id="submit-auth-btn" type="button">
+<span>Verify and sign in</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</section>
+<!-- Audit & Multi-Factor Security Notice -->
+<footer class="mt-4 px-2 text-center">
+<div class="flex items-center justify-center gap-1.5 text-on-surface-variant mb-1">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+<span class="font-label-sm text-[11px] tracking-wide uppercase font-semibold">Bank-grade Security</span>
+</div>
+<p class="font-body-sm text-[11.5px] leading-relaxed text-outline max-w-xs mx-auto">
+      Protected by multi-factor authentication. High-value payments always require a fresh step-up check.
+    </p>
+</footer>
+</div>
+<script>
+  (function initSignInInteractions() {
+    // Basic OTP autofocus and key movement for delightful tactile feel
+    const inputs = document.querySelectorAll('#otp-container input');
+    inputs.forEach((input, idx) => {
+      input.addEventListener('keyup', (e) => {
+        if (e.key >= '0' && e.key <= '9') {
+          if (idx < inputs.length - 1) inputs[idx + 1].focus();
+        } else if (e.key === 'Backspace') {
+          if (idx > 0 && !input.value) inputs[idx - 1].focus();
+        }
+      });
+    });
+
+    // Countdown mock
+    const timerEl = document.getElementById('countdown-timer');
+    let timeLeft = 24;
+    const interval = setInterval(() => {
+      timeLeft--;
+      if (timeLeft <= 0) {
+        clearInterval(interval);
+        timerEl.textContent = 'Resend OTP';
+        timerEl.classList.add('cursor-pointer', 'underline');
+      } else {
+        const sec = timeLeft < 10 ? '0' + timeLeft : timeLeft;
+        timerEl.textContent = 'Resend OTP (0:' + sec + ')';
+      }
+    }, 1000);
+
+    // Microinteraction feedback on submit button
+    const btn = document.getElementById('submit-auth-btn');
+    if (btn) {
+      btn.addEventListener('click', () => {
+        const originalContent = btn.innerHTML;
+        btn.innerHTML = '<span class="material-symbols-outlined animate-spin text-[18px]">progress_activity</span><span>Verifying ledger...</span>';
+        setTimeout(() => {
+          btn.innerHTML = '<span class="material-symbols-outlined text-[18px]">check</span><span>Authenticated</span>';
+          btn.classList.remove('bg-primary-container');
+          btn.classList.add('bg-primary');
+        }, 900);
+      });
+    }
+  })();
+</script></main></body></html>

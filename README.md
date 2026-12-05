@@ -4,7 +4,7 @@
 
 Steward is an all-in-one management product for gated communities in India, starting in Bengaluru. It pairs simple software with a trained team (accountant, CA reviewer, on-site manager) so a volunteer managing committee gets clean books, on-time tax filings, tracked resident issues and a clean handover when the committee changes.
 
-> Status: **pre-build.** Product context, architecture principles, research and the first 13 desktop screen designs are in this repo. No technology stack has been chosen yet; that is a deliberate, separate decision (see [architecture.md](architecture.md)).
+> Status: **pre-build.** Product context, architecture principles, research, 13 desktop screen designs and 8 mobile screen designs are in this repo. No technology stack has been chosen yet; that is a deliberate, separate decision (see [architecture.md](architecture.md)).
 
 ## Who it is for
 
@@ -48,7 +48,8 @@ CLAUDE.md           Working agreements for Claude Code sessions.
 brand/              Logo draft and go-to-market flyer.
 design/
   DESIGN.md         Design system (tokens, type, components).
-  screens/desktop/  Google Stitch exports: code.html + screen.png per screen.
+  screens/desktop/  Google Stitch exports at 1440px: code.html + screen.png per screen.
+  screens/mobile/   Mobile-width exports of the same screens (same numbering).
 docs/
   research/         Competitor analysis, persona, user journey.
   decisions/        Architecture decision records (ADRs).
@@ -56,7 +57,7 @@ docs/
 
 ## Viewing the screens
 
-Each folder in [design/screens/desktop](design/screens/desktop) has a static `screen.png` and a `code.html` you can open directly in a browser (it loads Tailwind and Google Fonts from CDNs). See [design/screens/README.md](design/screens/README.md) for coverage against the 34-screen inventory and known issues.
+Each folder in [design/screens/desktop](design/screens/desktop) and [design/screens/mobile](design/screens/mobile) has a static `screen.png` and a `code.html` you can open directly in a browser (it loads Tailwind and Google Fonts from CDNs). See [design/screens/README.md](design/screens/README.md) for coverage against the 34-screen inventory and known issues.
 
 ## Open items
 

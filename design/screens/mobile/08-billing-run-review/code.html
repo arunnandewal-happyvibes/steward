@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "secondary": "#785915", "surface-container": "#edeeeb", "on-surface-variant": "#414944", "surface-container-high": "#e7e9e5", "surface-variant": "#e1e3df", "inverse-surface": "#2e312f", "on-error-container": "#93000a", "primary-fixed-dim": "#a0d1b8", "on-secondary-fixed": "#261900", "error-container": "#ffdad6", "surface-container-low": "#f3f4f0", "secondary-fixed-dim": "#eac173", "surface": "#f8faf6", "on-primary-fixed": "#002115", "surface-dim": "#d9dad7", "outline-variant": "#c0c9c2", "secondary-fixed": "#ffdea4", "tertiary-fixed": "#ffdad4", "surface-container-highest": "#e1e3df", "on-tertiary-fixed-variant": "#832516", "on-tertiary-fixed": "#3f0300", "tertiary-fixed-dim": "#ffb4a6", "tertiary-container": "#812315", "primary": "#013625", "secondary-container": "#ffd484", "on-primary-container": "#8cbda4", "on-primary": "#ffffff", "on-secondary-fixed-variant": "#5d4200", "surface-tint": "#396753", "primary-container": "#1e4d3a", "on-background": "#191c1a", "on-secondary-container": "#795a16", "surface-container-lowest": "#ffffff", "on-tertiary-container": "#ff9683", "primary-fixed": "#bbeed3", "inverse-primary": "#a0d1b8", "on-error": "#ffffff", "background": "#f8faf6", "on-secondary": "#ffffff", "on-primary-fixed-variant": "#204f3c", "tertiary": "#610b02", "inverse-on-surface": "#f0f1ed", "surface-bright": "#f8faf6", "outline": "#717973", "on-tertiary": "#ffffff", "error": "#ba1a1a", "on-surface": "#191c1a" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-sm": "0.5rem", "space-xs": "0.25rem", "space-md": "1rem", "space-xl": "2rem", "margin": "2rem", "space-lg": "1.5rem", "gutter": "1.5rem" }, fontFamily: { "headline-md": ["Newsreader"], "title-lg": ["Manrope"], "body-lg": ["Manrope"], "display-lg": ["Newsreader"], "label-sm": ["Manrope"], "headline-lg": ["Newsreader"], "label-md": ["Manrope"], "body-md": ["Manrope"], "headline-sm": ["Newsreader"], "label-lg": ["Manrope"], "body-sm": ["Manrope"], "display-lg-mobile": ["Newsreader"], "title-md": ["Manrope"] }, fontSize: { "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "500" }], "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "600" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "500" }], "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "600" }], "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "500" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "500" }], "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }], "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }], "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "500" }], "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }] } } } };</script><style>@layer base{html,body{width:100%;margin:0;padding:0;background-color:#f8faf6;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-on-surface antialiased min-h-screen flex flex-col"><header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-4 flex items-center justify-between gap-2"><div class="flex items-center gap-2 min-w-0 flex-1"><div class="w-9 h-9 rounded bg-surface-container-low flex items-center justify-center text-primary-container shrink-0"><span class="material-symbols-outlined text-[20px]">apartment</span></div><div class="flex flex-col min-w-0"><button class="flex items-center gap-1 text-left min-h-[24px]" type="button"><span class="font-title-md text-title-md text-on-surface truncate">Lakeview Residency</span><span class="material-symbols-outlined text-[18px] text-outline shrink-0">arrow_drop_down</span></button><div class="flex items-center gap-1.5"><span class="inline-flex items-center px-1.5 py-0.5 rounded bg-surface-container-high text-primary-container font-label-sm text-label-sm uppercase tracking-wide">Secretary</span></div></div></div><div class="flex items-center gap-1 shrink-0"><button aria-label="Notifications" class="w-11 h-11 flex items-center justify-center rounded text-on-surface-variant hover:text-on-surface relative" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-secondary ring-2 ring-surface"></span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-24 bg-surface min-h-screen"><div class="flex flex-col w-full pb-32">
+<!-- Contextual Breadcrumb & Audit Strip -->
+<section class="px-4 pt-3 pb-2">
+<div class="flex items-center gap-1.5 text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+<span class="truncate">Billing &amp; Assessments</span>
+<span>·</span>
+<span>Dec 2026</span>
+<span>·</span>
+<span class="text-secondary font-semibold">#BR-2026-12</span>
+</div>
+<div class="flex items-center justify-between mt-1">
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight">Billing Run Review</h1>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm uppercase tracking-wide">
+<span class="material-symbols-outlined text-[14px] text-secondary">hourglass_top</span>
+        Draft Stage
+      </span>
+</div>
+</section>
+<!-- Pre-dispatch Audit Verification Badge -->
+<section class="px-4 py-2">
+<div class="p-3.5 rounded bg-surface-container-low flex items-start gap-3">
+<div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex items-center justify-between gap-2">
+<span class="font-label-md text-label-md text-primary font-semibold truncate">Ledger Audit Complete</span>
+<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-surface-container-highest text-primary font-label-sm text-label-sm font-semibold">100% Matched</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 leading-snug">
+          Reconciled by Kavya (Steward Senior Accountant) on 05 Dec 2026, 11:30 AM IST. All prior credits cleared.
+        </p>
+</div>
+</div>
+</section>
+<!-- Summary Metrics 2x2 Grid -->
+<section class="px-4 py-2">
+<div class="grid grid-cols-2 gap-2.5">
+<!-- Total to be Billed -->
+<div class="p-3.5 rounded bg-surface-container-lowest flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Total Billing</span>
+<span class="material-symbols-outlined text-[16px] text-secondary">payments</span>
+</div>
+<div class="mt-2">
+<div class="font-headline-md text-headline-md text-primary tracking-tight tabular-nums">¥38,42,850</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">320 units assessable</div>
+</div>
+</div>
+<!-- Regular Maintenance -->
+<div class="p-3.5 rounded bg-surface-container-lowest flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Base Maintenance</span>
+<span class="material-symbols-outlined text-[16px] text-outline">domain</span>
+</div>
+<div class="mt-2">
+<div class="font-headline-md text-headline-md text-on-surface tracking-tight tabular-nums">¥34,56,000</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">avg ¥10,800 / flat</div>
+</div>
+</div>
+<!-- Carried Arrears -->
+<div class="p-3.5 rounded bg-surface-container-lowest flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Carried Arrears</span>
+<span class="material-symbols-outlined text-[16px] text-tertiary">history_toggle_off</span>
+</div>
+<div class="mt-2">
+<div class="font-headline-md text-headline-md text-tertiary tracking-tight tabular-nums">¥3,18,500</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">28 flats affected</div>
+</div>
+</div>
+<!-- Automated Late Fees -->
+<div class="p-3.5 rounded bg-surface-container-lowest flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Automated Late Fees</span>
+<span class="material-symbols-outlined text-[16px] text-secondary">trending_up</span>
+</div>
+<div class="mt-2">
+<div class="font-headline-md text-headline-md text-secondary tracking-tight tabular-nums">¥42,350</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">18% p.a. pro-rata</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Assessment Rules Bento / Breakdown -->
+<section class="px-4 py-2">
+<div class="p-4 rounded bg-surface-container-lowest">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">rule_settings</span>
+<h2 class="font-title-md text-title-md text-on-surface">Applied Assessment Rules</h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Dec 2026 Policy</span>
+</div>
+<div class="space-y-2.5">
+<div class="p-2.5 rounded bg-surface-container-low flex items-start gap-3">
+<span class="material-symbols-outlined text-[18px] text-primary-container shrink-0 mt-0.5">calculate</span>
+<div class="min-w-0 flex-1">
+<div class="font-label-md text-label-md text-on-surface font-semibold">Hybrid Maintenance Formula</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+              ¥3.50/sq ft carpet area + ¥1,500 fixed common amenities levy per flat.
+            </p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<div class="p-2.5 rounded bg-surface-container-low flex items-start gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-secondary shrink-0 mt-0.5">event_upcoming</span>
+<div class="min-w-0">
+<div class="font-label-md text-label-md text-on-surface font-semibold">15 Days Grace</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Due date: 20 Dec 2026</p>
+</div>
+</div>
+<div class="p-2.5 rounded bg-surface-container-low flex items-start gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-primary-container shrink-0 mt-0.5">forward_to_inbox</span>
+<div class="min-w-0">
+<div class="font-label-md text-label-md text-on-surface font-semibold">Multi-Channel</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">WhatsApp PDF + Email</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Pre-Publication Exceptions Alert Card -->
+<section class="px-4 py-2">
+<div class="p-4 rounded bg-surface-container-lowest">
+<div class="flex items-center gap-2 mb-2">
+<div class="w-6 h-6 rounded bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed">
+<span class="material-symbols-outlined text-[16px]">priority_high</span>
+</div>
+<h2 class="font-title-md text-title-md text-on-surface">Exceptions &amp; Variances</h2>
+</div>
+<div class="space-y-2 mt-2">
+<div class="p-3 rounded bg-surface-container-low flex items-start justify-between gap-3">
+<div class="flex items-start gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-[18px] text-secondary shrink-0 mt-0.5">update</span>
+<div>
+<div class="font-label-md text-label-md text-on-surface font-semibold">12 Flats with Rate Changes</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+                Includes 4 newly occupied penthouses in Tower D transitioned from builder handover rate.
+              </p>
+</div>
+</div>
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-secondary text-on-secondary font-label-sm text-label-sm shrink-0">Updated</span>
+</div>
+<div class="p-3 rounded bg-surface-container-low flex items-start justify-between gap-3">
+<div class="flex items-start gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-[18px] text-primary shrink-0 mt-0.5">price_check</span>
+<div>
+<div class="font-label-md text-label-md text-on-surface font-semibold">3 Dispute Credits Approved</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+                Total ¥14,200 offset authorized by Arun Menon (President) for clubhouse water ingress rework.
+              </p>
+</div>
+</div>
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-primary-container text-on-primary font-label-sm text-label-sm shrink-0">Credited</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Flat Preview Ledger List -->
+<section class="px-4 py-2">
+<div class="flex items-center justify-between mb-2">
+<div>
+<h2 class="font-title-lg text-title-lg text-primary">Unit Assessment Ledger</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Reviewing sample records before batch generation</p>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Showing 4 of 320</span>
+</div>
+<!-- Search / Filter Input -->
+<div class="relative w-full my-2.5">
+<span class="material-symbols-outlined absolute left-3 top-3 text-[20px] text-outline pointer-events-none">search</span>
+<input class="w-full h-11 pl-10 pr-9 rounded bg-surface-container-lowest text-on-surface font-body-md text-body-md placeholder:text-outline-variant focus:outline-none focus:ring-1 focus:ring-primary" id="unitSearchInput" placeholder="Filter by flat number, resident, or status..." type="text"/>
+<button aria-label="Clear search" class="hidden absolute right-2.5 top-2.5 w-6 h-6 items-center justify-center text-outline hover:text-on-surface" id="clearSearchBtn" type="button">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+<!-- Unit Cards Stack -->
+<div class="space-y-3" id="unitCardList">
+<!-- Unit 1: Flat A-101 -->
+<article class="unit-card p-4 rounded bg-surface-container-lowest" data-resident="Rajiv Chawla" data-status="verified" data-unit="A-101">
+<div class="flex items-start justify-between gap-2">
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-title-md text-title-md text-primary font-semibold">Flat A-101</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-primary text-on-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[12px]">check</span>
+                Verified
+              </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface mt-0.5">Rajiv Chawla · <span class="text-on-surface-variant">1,850 sq ft</span></p>
+</div>
+<div class="text-right">
+<span class="font-label-sm text-label-sm text-on-surface-variant block uppercase tracking-wider">Total Payable</span>
+<span class="font-headline-sm text-headline-sm text-primary tabular-nums font-semibold">¥7,975</span>
+</div>
+</div>
+<div class="mt-3 pt-3 border-t border-surface-container-high grid grid-cols-3 gap-2 text-left">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Maintenance</span>
+<span class="font-body-sm text-body-sm text-on-surface tabular-nums font-medium">¥7,975</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Arrears</span>
+<span class="font-body-sm text-body-sm text-on-surface tabular-nums">¥0</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Late Charges</span>
+<span class="font-body-sm text-body-sm text-on-surface tabular-nums">¥0</span>
+</div>
+</div>
+<div class="mt-3 flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">VAN: ICIC0000004-A101</span>
+<button class="preview-pdf-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container-low text-primary font-label-md text-label-md font-semibold hover:bg-surface-container" type="button">
+<span class="material-symbols-outlined text-[16px]">picture_as_pdf</span>
+            Preview PDF
+          </button>
+</div>
+</article>
+<!-- Unit 2: Flat B-402 (With Arrears & Late Fee) -->
+<article class="unit-card p-4 rounded bg-surface-container-lowest" data-resident="Sunita Rao" data-status="arrears" data-unit="B-402">
+<div class="flex items-start justify-between gap-2">
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-title-md text-title-md text-primary font-semibold">Flat B-402</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-tertiary-container text-on-tertiary-container font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[12px]">warning</span>
+                Arrears Attached
+              </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface mt-0.5">Sunita Rao · <span class="text-on-surface-variant">2,400 sq ft</span></p>
+</div>
+<div class="text-right">
+<span class="font-label-sm text-label-sm text-on-surface-variant block uppercase tracking-wider">Total Payable</span>
+<span class="font-headline-sm text-headline-sm text-tertiary tabular-nums font-semibold">¥30,294</span>
+</div>
+</div>
+<div class="mt-3 pt-3 border-t border-surface-container-high grid grid-cols-3 gap-2 text-left">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Base Maint</span>
+<span class="font-body-sm text-body-sm text-on-surface tabular-nums font-medium">¥9,900</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-tertiary block font-medium">Carried Arrears</span>
+<span class="font-body-sm text-body-sm text-tertiary tabular-nums font-medium">¥19,800</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-secondary block font-medium">Late Fee (18%)</span>
+<span class="font-body-sm text-body-sm text-secondary tabular-nums font-medium">¥594</span>
+</div>
+</div>
+<div class="mt-3 flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">2 prior billing cycles unpaid</span>
+<button class="breakdown-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-secondary-fixed text-on-secondary-fixed font-label-md text-label-md font-semibold hover:opacity-90" type="button">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+            Review Breakdown
+          </button>
+</div>
+</article>
+<!-- Unit 3: Flat C-804 -->
+<article class="unit-card p-4 rounded bg-surface-container-lowest" data-resident="Deepa Nair" data-status="verified" data-unit="C-804">
+<div class="flex items-start justify-between gap-2">
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-title-md text-title-md text-primary font-semibold">Flat C-804</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-primary text-on-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[12px]">check</span>
+                Verified
+              </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface mt-0.5">Deepa Nair <span class="px-1.5 py-0.2 rounded bg-surface-container text-on-surface-variant font-label-sm text-[10px] uppercase">Tenant</span> · <span class="text-on-surface-variant">1,450 sq ft</span></p>
+</div>
+<div class="text-right">
+<span class="font-label-sm text-label-sm text-on-surface-variant block uppercase tracking-wider">Total Payable</span>
+<span class="font-headline-sm text-headline-sm text-primary tabular-nums font-semibold">¥6,575</span>
+</div>
+</div>
+<div class="mt-3 pt-3 border-t border-surface-container-high grid grid-cols-3 gap-2 text-left">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Maintenance</span>
+<span class="font-body-sm text-body-sm text-on-surface tabular-nums font-medium">¥6,575</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Owner Copy</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">K. G. Nair</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Channel</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">WhatsApp</span>
+</div>
+</div>
+<div class="mt-3 flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">VAN: ICIC0000004-C804</span>
+<button class="preview-pdf-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container-low text-primary font-label-md text-label-md font-semibold hover:bg-surface-container" type="button">
+<span class="material-symbols-outlined text-[16px]">picture_as_pdf</span>
+            Preview PDF
+          </button>
+</div>
+</article>
+<!-- Unit 4: Flat D-1201 (Penthouse Rate Updated) -->
+<article class="unit-card p-4 rounded bg-surface-container-lowest" data-resident="Vikram Mehta" data-status="updated" data-unit="D-1201">
+<div class="flex items-start justify-between gap-2">
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-title-md text-title-md text-primary font-semibold">Flat D-1201</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-secondary text-on-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[12px]">sync_alt</span>
+                Rate Updated
+              </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface mt-0.5">Vikram Mehta · <span class="text-on-surface-variant">3,800 sq ft Penthouse</span></p>
+</div>
+<div class="text-right">
+<span class="font-label-sm text-label-sm text-on-surface-variant block uppercase tracking-wider">Total Payable</span>
+<span class="font-headline-sm text-headline-sm text-primary tabular-nums font-semibold">¥14,800</span>
+</div>
+</div>
+<div class="mt-3 pt-3 border-t border-surface-container-high grid grid-cols-3 gap-2 text-left">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Base Maint</span>
+<span class="font-body-sm text-body-sm text-on-surface tabular-nums font-medium">¥13,300</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Amenity Levy</span>
+<span class="font-body-sm text-body-sm text-on-surface tabular-nums">¥1,500</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Variance</span>
+<span class="font-body-sm text-body-sm text-secondary font-medium tabular-nums">+¥2,100</span>
+</div>
+</div>
+<div class="mt-3 flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">First billing under Society Bylaws</span>
+<button class="preview-pdf-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container-low text-primary font-label-md text-label-md font-semibold hover:bg-surface-container" type="button">
+<span class="material-symbols-outlined text-[16px]">picture_as_pdf</span>
+            Preview PDF
+          </button>
+</div>
+</article>
+</div>
+<!-- Empty State for Search Filter -->
+<div class="hidden py-8 px-4 text-center rounded bg-surface-container-lowest my-2" id="noResultsState">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center mx-auto text-outline">
+<span class="material-symbols-outlined text-[24px]">search_off</span>
+</div>
+<p class="font-title-md text-title-md text-on-surface mt-2">No Matching Units Found</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Try searching with flat number (e.g. "B-402") or resident name.</p>
+</div>
+</section>
+<!-- Sticky Bottom Dispatch Action Bar -->
+<div class="fixed bottom-16 left-0 right-0 z-40 bg-surface/95 backdrop-blur-md px-4 py-3 border-t border-surface-container-high max-w-screen-md mx-auto">
+<div class="flex flex-col gap-1.5">
+<button class="w-full h-12 rounded bg-primary text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 font-semibold active:opacity-95 shadow-[0_2px_6px_rgba(1,54,37,0.18)]" id="publishBatchBtn" type="button">
+<span class="material-symbols-outlined text-[20px]">send_and_archive</span>
+<span>Publish &amp; Distribute to 320 Flats</span>
+</button>
+<div class="flex items-center justify-center gap-1.5 text-center">
+<span class="material-symbols-outlined text-[14px] text-secondary">lock</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">
+          Generates 320 GST-compliant invoices via WhatsApp &amp; Email with dedicated Razorpay VAN details.
+        </p>
+</div>
+</div>
+</div>
+<!-- Interactive Modal / Slideover Preview Backdrop -->
+<div class="hidden fixed inset-0 z-50 bg-inverse-surface/40 flex items-end justify-center p-0 transition-opacity" id="modalBackdrop">
+<div class="w-full max-w-lg bg-surface-container-lowest rounded-t-xl p-5 pb-8 max-h-[751px] overflow-y-auto">
+<div class="w-10 h-1 bg-surface-container-highest rounded-full mx-auto mb-3"></div>
+<div class="flex items-start justify-between pb-3 border-b border-surface-container-high">
+<div>
+<span class="font-label-sm text-label-sm text-secondary uppercase font-semibold">Ledger Breakdown</span>
+<h3 class="font-headline-sm text-headline-sm text-primary" id="modalFlatTitle">Flat B-402 · Sunita Rao</h3>
+</div>
+<button class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface" id="closeModalBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<div class="py-3 space-y-2.5 font-body-sm text-body-sm">
+<div class="flex justify-between py-1 border-b border-surface-container">
+<span class="text-on-surface-variant">Carpet Area:</span>
+<span class="font-semibold text-on-surface">2,400 sq ft</span>
+</div>
+<div class="flex justify-between py-1 border-b border-surface-container">
+<span class="text-on-surface-variant">Base Rate (¥3.50/sq ft):</span>
+<span class="tabular-nums text-on-surface">¥8,400</span>
+</div>
+<div class="flex justify-between py-1 border-b border-surface-container">
+<span class="text-on-surface-variant">Common Amenity Levy:</span>
+<span class="tabular-nums text-on-surface">¥1,500</span>
+</div>
+<div class="flex justify-between py-1 border-b border-surface-container text-tertiary">
+<span>Unpaid Oct 2026 Assessment:</span>
+<span class="tabular-nums font-semibold">¥9,900</span>
+</div>
+<div class="flex justify-between py-1 border-b border-surface-container text-tertiary">
+<span>Unpaid Nov 2026 Assessment:</span>
+<span class="tabular-nums font-semibold">¥9,900</span>
+</div>
+<div class="flex justify-between py-1 border-b border-surface-container text-secondary">
+<span>Late Payment Fee (18% p.a.):</span>
+<span class="tabular-nums font-semibold">¥594</span>
+</div>
+<div class="flex justify-between py-2 text-title-md font-title-md text-primary font-semibold">
+<span>Total Demand:</span>
+<span class="tabular-nums">¥30,294</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex gap-2">
+<button class="flex-1 h-11 rounded bg-surface-container text-on-surface font-label-md text-label-md font-semibold" id="modalDismissBtn" type="button">
+          Close
+        </button>
+<button class="flex-1 h-11 rounded bg-primary text-on-primary font-label-md text-label-md font-semibold flex items-center justify-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[16px]">sim_card_download</span>
+          Download PDF
+        </button>
+</div>
+</div>
+</div>
+<!-- Notification Toast Container -->
+<div class="hidden fixed top-20 left-4 right-4 z-50 p-3 rounded bg-inverse-surface text-inverse-on-surface font-label-md text-label-md shadow-lg flex items-center gap-2.5 transition-all" id="toast">
+<span class="material-symbols-outlined text-[18px] text-primary-fixed">check_circle</span>
+<span class="flex-1" id="toastMsg">Billing run scheduled for distribution.</span>
+</div>
+</div>
+<script>
+  (function () {
+    const searchInput = document.getElementById('unitSearchInput');
+    const clearBtn = document.getElementById('clearSearchBtn');
+    const unitCards = document.querySelectorAll('.unit-card');
+    const noResults = document.getElementById('noResultsState');
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const modalDismissBtn = document.getElementById('modalDismissBtn');
+    const toast = document.getElementById('toast');
+    const toastMsg = document.getElementById('toastMsg');
+    const publishBtn = document.getElementById('publishBatchBtn');
+
+    function showToast(message) {
+      if (!toast || !toastMsg) return;
+      toastMsg.textContent = message;
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3500);
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', function (e) {
+        const query = e.target.value.toLowerCase().trim();
+        let matchCount = 0;
+
+        if (clearBtn) {
+          if (query.length > 0) {
+            clearBtn.classList.remove('hidden');
+            clearBtn.classList.add('flex');
+          } else {
+            clearBtn.classList.add('hidden');
+            clearBtn.classList.remove('flex');
+          }
+        }
+
+        unitCards.forEach(card => {
+          const unit = (card.getAttribute('data-unit') || '').toLowerCase();
+          const resident = (card.getAttribute('data-resident') || '').toLowerCase();
+          const status = (card.getAttribute('data-status') || '').toLowerCase();
+
+          if (unit.includes(query) || resident.includes(query) || status.includes(query)) {
+            card.style.display = '';
+            matchCount++;
+          } else {
+            card.style.display = 'none';
+          }
+        });
+
+        if (noResults) {
+          if (matchCount === 0) {
+            noResults.classList.remove('hidden');
+          } else {
+            noResults.classList.add('hidden');
+          }
+        }
+      });
+    }
+
+    if (clearBtn && searchInput) {
+      clearBtn.addEventListener('click', function () {
+        searchInput.value = '';
+        searchInput.dispatchEvent(new Event('input'));
+        searchInput.focus();
+      });
+    }
+
+    // Modal behavior for Arrears breakdown
+    const breakdownButtons = document.querySelectorAll('.breakdown-btn');
+    breakdownButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (modalBackdrop) modalBackdrop.classList.remove('hidden');
+      });
+    });
+
+    const pdfButtons = document.querySelectorAll('.preview-pdf-btn');
+    pdfButtons.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const card = e.target.closest('.unit-card');
+        const unit = card ? card.getAttribute('data-unit') : 'Unit';
+        showToast(`Generating draft PDF preview for ${unit}...`);
+      });
+    });
+
+    function hideModal() {
+      if (modalBackdrop) modalBackdrop.classList.add('hidden');
+    }
+
+    if (closeModalBtn) closeModalBtn.addEventListener('click', hideModal);
+    if (modalDismissBtn) modalDismissBtn.addEventListener('click', hideModal);
+    if (modalBackdrop) {
+      modalBackdrop.addEventListener('click', (e) => {
+        if (e.target === modalBackdrop) hideModal();
+      });
+    }
+
+    if (publishBtn) {
+      publishBtn.addEventListener('click', () => {
+        publishBtn.disabled = true;
+        publishBtn.innerHTML = `
+          <span class="material-symbols-outlined text-[20px] animate-spin">progress_activity</span>
+          <span>Initiating Dispatch Protocol...</span>
+        `;
+        setTimeout(() => {
+          publishBtn.innerHTML = `
+            <span class="material-symbols-outlined text-[20px]">done_all</span>
+            <span>Queued: 320 Notices Generating</span>
+          `;
+          showToast('320 Invoices queued for WhatsApp & Email distribution via Steward VAN gateway.');
+        }, 1200);
+      });
+    }
+  })();
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-1px_8px_rgba(0,0,0,0.04)]" data-active-classes="text-primary-container font-label-md"><div class="flex justify-around items-center h-16 px-2"><a class="flex flex-col items-center justify-center w-16 h-12 text-on-surface-variant transition-colors" data-path="home" href="#"><span class="material-symbols-outlined text-[22px]">dashboard</span><span class="font-label-sm text-label-sm mt-0.5">Home</span></a><a class="flex flex-col items-center justify-center w-16 h-12 text-on-surface-variant transition-colors relative" data-path="approvals" href="#"><div class="relative"><span class="material-symbols-outlined text-[22px]">rule</span><span class="absolute -top-1 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-primary-container text-on-primary font-label-sm text-[10px] leading-none flex items-center justify-center">7</span></div><span class="font-label-sm text-label-sm mt-0.5">Approvals</span></a><a aria-current="page" class="flex flex-col items-center justify-center w-16 h-12 transition-colors text-primary-container font-label-md" data-path="billing" href="#"><span class="material-symbols-outlined text-[22px]">account_balance_wallet</span><span class="font-label-sm text-label-sm mt-0.5">Billing</span></a><a class="flex flex-col items-center justify-center w-16 h-12 text-on-surface-variant transition-colors" data-path="vault" href="#"><span class="material-symbols-outlined text-[22px]">folder_supervised</span><span class="font-label-sm text-label-sm mt-0.5">Vault</span></a><a class="flex flex-col items-center justify-center w-16 h-12 text-on-surface-variant transition-colors" data-path="more" href="#"><span class="material-symbols-outlined text-[22px]">menu</span><span class="font-label-sm text-label-sm mt-0.5">More</span></a></div></nav></body></html>

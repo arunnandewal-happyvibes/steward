@@ -2,7 +2,7 @@
 
 This file carries everything decided so far in the planning conversation, so work in Claude Code starts from the same position. Read it fully before making product, design or architecture decisions. If a request contradicts something here, raise it before acting.
 
-Last updated: 29 November 2026.
+Last updated: 5 December 2026 (mobile screens added, section 8).
 
 ---
 
@@ -97,7 +97,11 @@ A full Google Stitch prompt for these screens was produced and is the design ref
 - **G. AGM and meetings (4):** planner, AGM pack builder, live attendance and voting, minutes draft.
 - **H. Continuity (5):** vault, statutory registers, handover centre, incoming-committee onboarding, roles and access transfer.
 
-Decisions on the design brief: dashboard is Treasurer-first with role-based lighter views for President and Secretary. Approvals are desktop web only for now (a mobile-width approval page can be added later). Sample society used in designs: Lakeview Residency, 320 flats, fictional.
+Decisions on the design brief: dashboard is Treasurer-first with role-based lighter views for President and Secretary. Sample society used in designs: Lakeview Residency, 320 flats, fictional.
+
+**Mobile layouts (added 5 Dec 2026).** The founder added mobile layouts to build from, so the committee workspace is now designed for both desktop (1440px) and mobile width. This supersedes the earlier decision that approvals are desktop web only: the mobile designs include one-tap approvals and the step-up check on the phone. Mobile uses a bottom navigation bar (Home, Approvals with a pending count, Billing, Vault, More) in place of the desktop sidebar. Mobile layouts exist for screens 1 to 8 (groups A and B, plus billing run review); the other 26 are desktop-only so far, or not yet designed. Whether mobile ships as responsive web or a native app is not decided; it affects the stack choice and is listed under open items.
+
+Design files: `design/screens/desktop/` (13 screens) and `design/screens/mobile/` (8 screens). Coverage and known issues are tracked in `design/screens/README.md`.
 
 ## 9. Assumptions and open items
 
@@ -108,6 +112,8 @@ Decisions on the design brief: dashboard is Treasurer-first with role-based ligh
 - Pricing and packaging (per flat per month, plus a service fee?).
 - How "savings" is measured: baseline (the society's prior filing and penalty history), definition of "avoided", and how much evidence each claim needs. Savings claims must be defensible, not estimated.
 - Whether resident and Steward-team surfaces are built in v2.
+- Mobile delivery: responsive web, an installable web app, or a native app. Passkeys, biometrics and push notifications for approvals behave differently in each.
+- One consistent sample savings breakdown for all designs (the mobile screens currently show three different breakdowns of the same ₹2,46,000).
 - Operating model for the trained manpower: hiring, training, supervision and quality control (outside the software, but it shapes the roles in the product).
 - Legal and regulatory review of handling society money, financial data and member personal data, including applicable data-protection obligations.
 
