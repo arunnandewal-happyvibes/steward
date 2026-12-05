@@ -2,7 +2,6 @@ import { notFound } from "next/navigation";
 import { Card, LinkButton } from "@/components/ui";
 
 const SECTIONS: Record<string, { title: string; what: string; group: string }> = {
-  collections: { title: "Collections", what: "Daily bank reconciliation, receipts and the unmatched-entries list (workflow 2).", group: "C. Billing and collections" },
   vendors: { title: "Vendors", what: "Vendor list, profiles, contracts and new bill capture (workflow 3).", group: "D. Approvals and vendors" },
   "month-end": { title: "Month-end and audit", what: "Month-end close, the committee report and the annual audit pack (workflows 5 and 6).", group: "E. Tax and close" },
   helpdesk: { title: "Helpdesk", what: "Tickets, SLA timers, escalations and the monthly SLA report (workflow 8).", group: "F. Helpdesk" },

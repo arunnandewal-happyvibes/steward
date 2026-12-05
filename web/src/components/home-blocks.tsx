@@ -4,9 +4,10 @@ import Link from "next/link";
 import { TriangleAlert } from "lucide-react";
 import { daysBetween, formatDate, formatINR, percent } from "@/lib/format";
 import {
-  collections, filings, outstandingTotal, reconciliation, savingsItems, savingsReview, savingsTotal, society, TODAY,
+  filings, savingsItems, savingsReview, savingsTotal, society, TODAY,
 } from "@/lib/sample-data";
-import { useProto } from "@/lib/store";
+import { cycleDemand } from "@/lib/dues";
+import { useDues, useProto, useReconciliation } from "@/lib/store";
 import { Avatar, Card, CardHeader, Chip, Money, ProgressBar, Stat, TextLink, cx } from "./ui";
 
 export function SavingsHero({ compact }: { compact?: boolean }) {
@@ -32,32 +33,33 @@ export function SavingsHero({ compact }: { compact?: boolean }) {
 }
 
 export function CollectionsCard() {
-  const pct = percent(collections.collected, collections.billed);
+  const dues = useDues();
+  const pct = percent(dues.collected, cycleDemand);
   return (
     <Card>
-      <CardHeader title={`${collections.month} collections`} action={<Chip tone="info">{pct}% collected</Chip>} />
+      <CardHeader title="November 2026 collections" action={<Chip tone="info">{pct}% collected</Chip>} />
       <div className="p-5 sm:p-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <p>
-            <Money value={collections.collected} className="font-serif text-[28px]" />{" "}
-            <span className="text-sm text-muted">of {formatINR(collections.billed)} billed</span>
+            <Money value={dues.collected} className="font-serif text-[28px]" />{" "}
+            <span className="text-sm text-muted">of {formatINR(cycleDemand)} due</span>
           </p>
-          <p className="num text-sm text-muted">{collections.flatsPaid} of {society.flats} flats paid</p>
+          <p className="num text-sm text-muted">{dues.flatsPaid} of {society.flats} flats paid</p>
         </div>
         <div className="mt-3"><ProgressBar value={pct} label="Collected this month" /></div>
         <div className="mt-6 flex items-center justify-between">
           <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-muted">Dues by age</p>
-          <p className="num text-xs text-muted">{formatINR(outstandingTotal)} outstanding</p>
+          <Link href="/collections/dues" className="num text-xs font-semibold text-forest hover:text-forest-deep">{formatINR(dues.total)} outstanding →</Link>
         </div>
         <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
-          {collections.ageing.map((a) => (
-            <div key={a.bucket} className={cx("rounded-lg p-3", a.tone === "overdue" ? "bg-brick-tint" : "bg-panel")}>
-              <p className="text-xs text-muted">{a.bucket}</p>
-              <Money value={a.amount} className={cx("font-semibold", a.tone === "overdue" ? "text-brick" : a.tone === "watch" ? "text-brass-text" : "")} />
+          {dues.buckets.map((a) => (
+            <Link key={a.id} href={`/collections/dues?bucket=${a.id}`} className={cx("rounded-lg p-3 hover:ring-1 hover:ring-mist", a.id === "90+" ? "bg-brick-tint" : "bg-panel")}>
+              <p className="text-xs text-muted">{a.label}</p>
+              <Money value={a.amount} className={cx("font-semibold", a.id === "90+" ? "text-brick" : a.id === "61-90" ? "text-brass-text" : "")} />
               <p className="text-[11px] text-muted">
-                {a.flats} {a.flats === 1 ? "flat" : "flats"}{"note" in a && a.note ? ` (${a.note})` : ""}
+                {a.flats} {a.flats === 1 ? "flat" : "flats"}{a.flats > 0 && a.flats <= 2 ? ` (${a.names.join(", ")})` : ""}
               </p>
-            </div>
+            </Link>
           ))}
         </div>
       </div>
@@ -98,8 +100,9 @@ export function DeadlinesCard({ count = 5 }: { count?: number }) {
 }
 
 export function ReconciliationCard() {
+  const reconciliation = useReconciliation();
   const pct = percent(reconciliation.matched, reconciliation.total);
-  const unmatched = reconciliation.total - reconciliation.matched;
+  const unmatched = reconciliation.pending.length;
   return (
     <Card className="p-5 sm:p-6">
       <div className="flex items-center justify-between">
@@ -110,9 +113,13 @@ export function ReconciliationCard() {
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[13px]">
         <p className="num text-muted">
           {reconciliation.matched} of {reconciliation.total} entries matched ·{" "}
-          <span className="inline-flex items-center gap-1 font-semibold text-brass-text"><TriangleAlert aria-hidden className="size-3.5" />{unmatched} unmatched</span>
+          {unmatched > 0 ? (
+            <span className="inline-flex items-center gap-1 font-semibold text-brass-text"><TriangleAlert aria-hidden className="size-3.5" />{unmatched} unmatched</span>
+          ) : (
+            <span className="font-semibold text-forest">all matched</span>
+          )}
         </p>
-        <TextLink href="/collections">Review unmatched</TextLink>
+        <TextLink href={unmatched > 0 ? "/collections/unmatched" : "/collections"}>{unmatched > 0 ? "Review unmatched" : "View reconciliation"}</TextLink>
       </div>
     </Card>
   );

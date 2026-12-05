@@ -137,23 +137,7 @@ export const approvalSeeds: ApprovalSeed[] = [
 export const needsStepUp = (amount: Paise) => amount > STEP_UP_LIMIT;
 export const approversRequired = (amount: Paise) => (needsStepUp(amount) ? 2 : 1);
 
-// ---------------------------------------------------------------- collections
-
-export const collections = {
-  month: "December 2026",
-  billed: rupees(38_00_000),
-  collected: rupees(34_58_000),
-  flatsPaid: 292,
-  ageing: [
-    { bucket: "0–30 days", amount: rupees(2_10_000), flats: 18, tone: "normal" as const },
-    { bucket: "31–60 days", amount: rupees(82_000), flats: 6, tone: "normal" as const },
-    { bucket: "61–90 days", amount: rupees(34_000), flats: 3, tone: "watch" as const },
-    { bucket: "90+ days", amount: rupees(16_000), flats: 1, tone: "overdue" as const, note: "B-702" },
-  ],
-};
-export const outstandingTotal = sumPaise(collections.ageing.map((a) => a.amount));
-
-export const reconciliation = { matched: 142, total: 148 };
+// Collections, dues and ageing: see dues.ts and bank.ts. Totals there are computed from per-flat ledgers.
 
 // ---------------------------------------------------------------- compliance
 

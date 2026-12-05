@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Check, CircleCheck, Eye, FileText, Lock, Search, Send, TriangleAlert, X } from "lucide-react";
 import { Button, Card, CardHeader, Chip, Money, PageTitle, cx } from "@/components/ui";
 import { formatDate, formatINR, paise } from "@/lib/format";
@@ -35,7 +36,10 @@ function FlatCard({ f }: { f: BillingFlat }) {
         <div><dt className={cx("text-xs", f.lateFee ? "text-brass-text" : "text-muted")}>Late fee ({billingFormula.lateFeeAnnualPct}% a year)</dt><dd className={f.lateFee ? "text-brass-text" : ""}><Money value={f.lateFee} /></dd></div>
       </dl>
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-        <p className="text-xs text-muted">{f.note ? `${f.note} · ` : ""}Sent by {f.channel}</p>
+        <p className="text-xs text-muted">
+          {f.note ? `${f.note} · ` : ""}Sent by {f.channel}
+          {f.arrears > 0 && <> · <Link href={`/collections/dues/${f.flat}`} className="font-semibold text-forest hover:underline">View ledger</Link></>}
+        </p>
         <Button variant="secondary" size="sm" icon={Eye} onClick={() => setOpen((o) => !o)} aria-expanded={open}>{open ? "Hide breakdown" : "Breakdown"}</Button>
       </div>
       {open && (

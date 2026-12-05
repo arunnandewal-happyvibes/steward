@@ -18,7 +18,7 @@ npm --prefix web install
 npm --prefix web run dev
 ```
 
-Then open http://localhost:3000. Any email and any 6 digits sign you in. Switch between Treasurer, President and Secretary from the menu at top right; "Reset sample data" in the same menu undoes approvals and the billing publish. Built so far: sign-in, step-up check, the three role homes, savings and proof report, compliance calendar and billing run review, at desktop and mobile width. Other sidebar items show a "not built yet" page.
+Then open http://localhost:3000. Any email and any 6 digits sign you in. Switch between Treasurer, President and Secretary from the menu at top right; "Reset sample data" in the same menu undoes approvals and the billing publish. Built so far, at desktop and mobile width: sign-in, step-up check, the three role homes, savings and proof report, compliance calendar, billing run review, and Collections (bank reconciliation, unmatched bank credits, dues and ageing, flat ledger). Dues totals are computed from per-flat ledgers, so confirming a bank match updates the flat's ledger, the dues list and the home screen together. Other sidebar items show a "not built yet" page.
 
 ## Who it is for
 

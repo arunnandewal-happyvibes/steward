@@ -7,10 +7,11 @@ import {
 } from "lucide-react";
 import { dayMonth, formatDate, formatINR, percent } from "@/lib/format";
 import {
-  agmPackReadiness, circulations, collections, filings, handover, helpdesk, meetings, people, reconciliation, registers,
+  agmPackReadiness, circulations, filings, handover, helpdesk, meetings, people, registers,
   savingsItems, savingsTotal, society, stewardTeam, TODAY,
 } from "@/lib/sample-data";
-import { useApprovals, useProto, type ApprovalView } from "@/lib/store";
+import { useApprovals, useDues, useProto, useReconciliation, type ApprovalView } from "@/lib/store";
+import { cycleDemand } from "@/lib/dues";
 import { ApprovalAction, approverStatus, PendingApprovalsCard, StepUpModal } from "./approvals";
 import { ActivityCard, CollectionsCard, DeadlinesCard, ReconciliationCard, SavingsHero } from "./home-blocks";
 import { Avatar, Button, Card, CardHeader, Chip, LinkButton, Money, PageTitle, ProgressBar, TextLink, cx } from "./ui";
@@ -67,6 +68,8 @@ function SavingsTrend() {
 
 export function PresidentHome() {
   const { pending } = useApprovals();
+  const collections = useDues();
+  const reconciliation = useReconciliation();
   const [stepUp, setStepUp] = useState<ApprovalView | null>(null);
   const decisions = pending.filter((a) => a.stepUp).sort((a, b) => a.due.localeCompare(b.due));
   const overdueFilings = filings.filter((f) => f.status !== "filed" && f.due < TODAY).length;
@@ -108,7 +111,7 @@ export function PresidentHome() {
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
           <Card>
-            <CardHeader eyebrow="Society health" title={`${percent(collections.collected, collections.billed)}% collected`} />
+            <CardHeader eyebrow="Society health" title={`${percent(collections.collected, cycleDemand)}% collected`} />
             <div className="space-y-4 p-5 sm:p-6">
               <p className="num text-sm text-muted">{collections.flatsPaid} of {society.flats} flats paid this month</p>
               <div>

@@ -6,16 +6,26 @@
  * In the real product every one of these actions is checked and recorded on the server.
  */
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { approvalSeeds, approversRequired, needsStepUp, people, Role, seedActivity, type ApprovalSeed } from "./sample-data";
+import { unmatchedCredits, CYCLE_CREDITS, type LedgerHead } from "./bank";
+import { buildFlat, duesSeeds, seedNotes, summarise, type AppliedPayment } from "./dues";
+import { sumPaise } from "./format";
+import { approvalSeeds, approversRequired, needsStepUp, people, Role, seedActivity, TODAY, type ApprovalSeed } from "./sample-data";
 
 export type ApprovalRecord = { role: Role; method: "one-tap" | "step-up"; at: string };
 export type Activity = { who: string; what: string; when: string };
+export type DuesAction = { kind: "reminder" | "notice" | "escalated"; by: string; at: string };
+export type Resolution = { target: { type: "flat"; flat: string } | { type: "head"; head: LedgerHead }; by: string; at: string };
+export type Note = { who: string; date: string; text: string };
 
 type State = {
   role: Role;
   approvals: Record<string, ApprovalRecord[]>;
   activity: Activity[];
   billingPublished: boolean;
+  duesActions: Record<string, DuesAction>;
+  resolutions: Record<string, Resolution>;
+  followUps: Record<string, string>;
+  notes: Record<string, Note[]>;
 };
 
 const initialState = (): State => ({
@@ -25,6 +35,10 @@ const initialState = (): State => ({
   ),
   activity: seedActivity,
   billingPublished: false,
+  duesActions: {},
+  resolutions: {},
+  followUps: {},
+  notes: seedNotes,
 });
 
 const KEY = "steward-prototype-v1";
@@ -32,7 +46,8 @@ const KEY = "steward-prototype-v1";
 function load(): State | null {
   try {
     const raw = window.localStorage.getItem(KEY);
-    return raw ? (JSON.parse(raw) as State) : null;
+    // Merge over a fresh state so data saved by an older prototype version still loads.
+    return raw ? { ...initialState(), ...(JSON.parse(raw) as Partial<State>) } : null;
   } catch {
     return null;
   }
@@ -42,8 +57,15 @@ type Ctx = State & {
   setRole: (r: Role) => void;
   approve: (id: string, method: ApprovalRecord["method"]) => void;
   publishBilling: () => void;
+  duesAction: (flats: string[], kind: DuesAction["kind"]) => void;
+  resolve: (id: string, target: Resolution["target"]) => void;
+  followUp: (id: string, what: string) => void;
+  addNote: (flat: string, text: string) => void;
   reset: () => void;
 };
+
+const now = () => `Today, ${new Date().toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" })}`;
+const fmt = (p: number) => `₹${new Intl.NumberFormat("en-IN").format(p / 100)}`;
 
 const StoreContext = createContext<Ctx | null>(null);
 
@@ -96,9 +118,63 @@ export function ProtoProvider({ children }: { children: React.ReactNode }) {
     }));
   }, []);
 
+  const duesAction = useCallback((flats: string[], kind: DuesAction["kind"]) => {
+    if (!flats.length) return;
+    setState((s) => {
+      const who = people[s.role].name;
+      const at = now();
+      const list = flats.length === 1 ? `flat ${flats[0]}` : `${flats.length} flats`;
+      const what = kind === "reminder" ? `sent a payment reminder to ${list}` : kind === "notice" ? `queued a formal notice for ${list}, for the Secretary's signature` : `escalated ${list} to the Secretary`;
+      return {
+        ...s,
+        duesActions: { ...s.duesActions, ...Object.fromEntries(flats.map((f) => [f, { kind, by: who, at }])) },
+        activity: [{ who, what, when: at }, ...s.activity],
+      };
+    });
+  }, []);
+
+  const resolve = useCallback((id: string, target: Resolution["target"]) => {
+    setState((s) => {
+      const entry = unmatchedCredits.find((u) => u.id === id);
+      if (!entry || s.resolutions[id]) return s;
+      const who = people[s.role].name;
+      const at = now();
+      const where = target.type === "flat" ? `flat ${target.flat}` : target.head;
+      return {
+        ...s,
+        resolutions: { ...s.resolutions, [id]: { target, by: who, at } },
+        activity: [{ who, what: `assigned a ${fmt(entry.amount)} bank credit to ${where}`, when: at }, ...s.activity],
+      };
+    });
+  }, []);
+
+  const followUp = useCallback((id: string, what: string) => {
+    setState((s) => ({
+      ...s,
+      followUps: { ...s.followUps, [id]: `${what} · ${people[s.role].name}, ${now().replace("Today, ", "today ")}` },
+      activity: [{ who: people[s.role].name, what: what.charAt(0).toLowerCase() + what.slice(1), when: now() }, ...s.activity],
+    }));
+  }, []);
+
+  const addNote = useCallback((flat: string, text: string) => {
+    const clean = text.trim();
+    if (!clean) return;
+    setState((s) => {
+      const who = `${people[s.role].name} (${people[s.role].role})`;
+      return {
+        ...s,
+        notes: { ...s.notes, [flat]: [{ who, date: TODAY, text: clean }, ...(s.notes[flat] ?? [])] },
+        activity: [{ who: people[s.role].name, what: `added a committee note on flat ${flat}`, when: now() }, ...s.activity],
+      };
+    });
+  }, []);
+
   const reset = useCallback(() => setState(initialState()), []);
 
-  const value = useMemo(() => ({ ...state, setRole, approve, publishBilling, reset }), [state, setRole, approve, publishBilling, reset]);
+  const value = useMemo(
+    () => ({ ...state, setRole, approve, publishBilling, duesAction, resolve, followUp, addNote, reset }),
+    [state, setRole, approve, publishBilling, duesAction, resolve, followUp, addNote, reset],
+  );
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
 }
 
@@ -135,4 +211,38 @@ export function useApprovals(): { all: ApprovalView[]; pending: ApprovalView[]; 
     const pending = all.filter((a) => !a.complete);
     return { all, pending, waitingOnMe: pending.filter((a) => !a.approvedByMe) };
   }, [approvals, role]);
+}
+
+/** Payments applied to flats from confirmed bank matches. */
+function appliedPayments(resolutions: Record<string, Resolution>): AppliedPayment[] {
+  return Object.entries(resolutions).flatMap(([id, r]) => {
+    const entry = unmatchedCredits.find((u) => u.id === id);
+    if (!entry || r.target.type !== "flat") return [];
+    return [{ flat: r.target.flat, amount: entry.amount, date: entry.date, ref: entry.narration.split("/").slice(0, 3).join("/"), mode: entry.mode }];
+  });
+}
+
+/** Every overdue flat's ledger and the society totals, including bank matches confirmed in this browser. */
+export function useDues() {
+  const { resolutions } = useProto();
+  return useMemo(() => {
+    const applied = appliedPayments(resolutions);
+    const flats = duesSeeds.map((seed) => buildFlat(seed, applied.filter((p) => p.flat === seed.flat)));
+    return { flats, ...summarise(flats) };
+  }, [resolutions]);
+}
+
+export function useReconciliation() {
+  const { resolutions } = useProto();
+  return useMemo(() => {
+    const pending = unmatchedCredits.filter((u) => !resolutions[u.id]);
+    const resolved = unmatchedCredits.filter((u) => resolutions[u.id]).map((u) => ({ ...u, resolution: resolutions[u.id] }));
+    return {
+      pending,
+      resolved,
+      total: CYCLE_CREDITS,
+      matched: CYCLE_CREDITS - pending.length,
+      pendingAmount: sumPaise(pending.map((u) => u.amount)),
+    };
+  }, [resolutions]);
 }
