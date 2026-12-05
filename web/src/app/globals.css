@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+/*
+ * Steward design tokens: the single source for colour and type (architecture.md 3.19).
+ * Values follow the brand rules in context.md section 6.
+ */
+@theme inline {
+  --color-forest: #1e4d3a;        /* primary actions, navigation, approved */
+  --color-forest-deep: #013625;   /* hover and active shade of forest */
+  --color-forest-tint: #dcebe2;   /* light approved / positive fill */
+  --color-ivory: #f7f5ef;         /* page background */
+  --color-brass: #b8934a;         /* savings highlights, pending outlines */
+  --color-brass-text: #8a6420;    /* brass text on ivory or white (AA) */
+  --color-brass-tint: #f5ebd6;    /* light brass fill */
+  --color-charcoal: #1c1f1d;      /* primary text */
+  --color-muted: #4f5752;         /* secondary text (AA on ivory and white) */
+  --color-mist: #e4e8e1;          /* 1px borders, dividers, draft chips */
+  --color-panel: #f1efe8;         /* quiet inner panels */
+  --color-brick: #a23b2a;         /* overdue and errors only */
+  --color-brick-tint: #f6e1dd;    /* light error fill */
+
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, serif;
+}
+
+@layer base {
+  html,
+  body {
+    background: var(--color-ivory);
+    color: var(--color-charcoal);
+  }
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Brand rule: upright type only, everywhere. */
+  *,
+  *::before,
+  *::after {
+    font-style: normal !important;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 2px;
+  }
+}
+
+@utility num {
+  font-variant-numeric: tabular-nums;
+}

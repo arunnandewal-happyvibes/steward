@@ -1,0 +1,273 @@
+/**
+ * Sample data for the clickable prototype. Lakeview Residency is fictional.
+ * Cast, figures and financial year follow design/screens/README.md.
+ * Totals are computed from their parts, never typed in, so a figure on screen
+ * can always be traced to the records below (architecture.md 3.1, 3.3).
+ */
+import { Paise, paise, rupees, sumPaise } from "./format";
+
+/** The prototype's fixed "today", so days-left counts stay stable while we iterate. */
+export const TODAY = "2026-12-05";
+
+export type Role = "treasurer" | "president" | "secretary";
+
+export const society = {
+  name: "Lakeview Residency",
+  city: "Bengaluru",
+  flats: 320,
+  fy: "FY 2026-27",
+  bankAccount: "HDFC Main Society A/c",
+};
+
+export const people = {
+  treasurer: { name: "Arun Menon", role: "Treasurer", initials: "AM" },
+  president: { name: "Meera Iyer", role: "President", initials: "MI" },
+  secretary: { name: "Rahul Deshpande", role: "Secretary", initials: "RD" },
+  ca: { name: "CA Suresh Rao", role: "CA reviewer", initials: "SR" },
+  accountant: { name: "Kavya", role: "Steward accountant", initials: "KV" },
+  manager: { name: "Imran", role: "On-site manager", initials: "IM" },
+} as const;
+
+/** Placeholder: the founder has not set the step-up and second-approver limit yet. */
+export const STEP_UP_LIMIT: Paise = rupees(50_000);
+
+// ---------------------------------------------------------------- savings
+
+export type SavingsItem = {
+  id: string;
+  label: string;
+  shortLabel: string;
+  category: string;
+  amount: Paise;
+  date: string;
+  title: string;
+  whatHappened: string;
+  howCaught: string;
+  evidence: string;
+  status: string;
+};
+
+export const savingsItems: SavingsItem[] = [
+  {
+    id: "late-filing",
+    label: "Late-filing penalties avoided",
+    shortLabel: "Late filing",
+    category: "GST compliance",
+    amount: rupees(84_000),
+    date: "2026-10-18",
+    title: "GSTR-3B late fee and interest avoided",
+    whatHappened: "Input tax credit mismatch found across 4 vendor GST invoices just before the monthly filing deadline of the 20th.",
+    howCaught: "GSTR-2B was reconciled against the purchase register 48 hours early, so the vendors corrected their uploads in time.",
+    evidence: "GSTN acknowledgement #GST-2983719, filed 18 Oct 2026",
+    status: "Filed on time",
+  },
+  {
+    id: "tds-interest",
+    label: "TDS interest avoided",
+    shortLabel: "TDS interest",
+    category: "Statutory TDS",
+    amount: rupees(46_000),
+    date: "2026-11-06",
+    title: "TDS on October contractor bills paid before the 7 Nov due date",
+    whatHappened: "High-value contractor payments were made on 05 Nov. TDS under section 194C was due by 07 Nov.",
+    howCaught: "The compliance calendar flagged it; CA Suresh Rao reviewed and Kavya paid challan 281 on 06 Nov.",
+    evidence: "Challan BSR 0291083, Form 26Q receipt",
+    status: "Paid on time",
+  },
+  {
+    id: "duplicate",
+    label: "Duplicate vendor payments caught",
+    shortLabel: "Duplicate payments",
+    category: "Duplicate invoicing",
+    amount: rupees(58_000),
+    date: "2026-12-02",
+    title: "Duplicate invoice from Otis Lift AMC (Q3)",
+    whatHappened: "Invoice #OT-9821 for ₹58,000 was uploaded again after it had already been processed in the October batch.",
+    howCaught: "Kavya matched the GSTIN and PO-2026-881 against paid bills and stopped it before it reached an approver.",
+    evidence: "Invoice trail #OT-9821, vendor credit note",
+    status: "Stopped before payment",
+  },
+  {
+    id: "tariff",
+    label: "Electricity tariff corrected",
+    shortLabel: "Electricity tariff",
+    category: "Utility tariff",
+    amount: rupees(58_000),
+    date: "2026-08-12",
+    title: "BESCOM common-area tariff corrected from LT-4 to LT-2",
+    whatHappened: "Common-area supply with solar net metering was billed on the commercial LT-4 slab instead of the residential slab.",
+    howCaught: "Imran and the CA reviewed unit costs and filed a tariff revision with the single-line diagram. BESCOM issued a refund credit.",
+    evidence: "BESCOM reference #E8-BESCOM-REV-441, refund credit",
+    status: "Refund credited",
+  },
+];
+
+export const savingsTotal: Paise = sumPaise(savingsItems.map((s) => s.amount));
+export const savingsReview = { reviewer: "CA Suresh Rao", firm: "Suresh Rao & Associates", date: "2026-12-01" };
+
+// ---------------------------------------------------------------- approvals
+
+export type ApprovalSeed = {
+  id: string;
+  vendor: string;
+  item: string;
+  detail: string;
+  amount: Paise;
+  due: string;
+  budgetHead: string;
+  invoice: string;
+  check: string;
+  requestedBy: string;
+  reviewedBy: string;
+  /** Office-bearers who approved before the prototype session started. */
+  priorApprovals: Role[];
+};
+
+export const approvalSeeds: ApprovalSeed[] = [
+  { id: "ap-secureguard", vendor: "SecureGuard Services", item: "November security staff", detail: "16 guards and a supervisor", amount: rupees(1_18_000), due: "2026-12-12", budgetHead: "Security", invoice: "INV-8921", check: "Attendance verified", requestedBy: "Kavya", reviewedBy: "Kavya (Steward accountant)", priorApprovals: ["president"] },
+  { id: "ap-greenleaf", vendor: "GreenLeaf Landscaping", item: "Monthly garden care", detail: "Lawn trimming and hedge work", amount: rupees(42_500), due: "2026-12-14", budgetHead: "Gardening", invoice: "GL-104", check: "Contract rate OK", requestedBy: "Kavya", reviewedBy: "Kavya (Steward accountant)", priorApprovals: [] },
+  { id: "ap-aquapure", vendor: "Aqua Pure STP Solutions", item: "STP maintenance", detail: "Chemicals and monthly service", amount: rupees(36_000), due: "2026-12-15", budgetHead: "STP and water", invoice: "AP-2211", check: "Lab report OK", requestedBy: "Imran", reviewedBy: "Kavya (Steward accountant)", priorApprovals: [] },
+  { id: "ap-otis", vendor: "Otis Elevator India", item: "Lift AMC renewal, Q3", detail: "Comprehensive maintenance, Towers A, B and C", amount: rupees(1_45_000), due: "2026-12-18", budgetHead: "Lift and elevator", invoice: "OT-9904", check: "Contract rate OK", requestedBy: "Kavya", reviewedBy: "Kavya (Steward accountant)", priorApprovals: [] },
+  { id: "ap-hydrotech", vendor: "HydroTech Membranes", item: "STP membrane replacement", detail: "Stage-2 ultrafiltration unit", amount: rupees(84_500), due: "2026-12-20", budgetHead: "Capital expense", invoice: "HT-0412", check: "3 quotes compared", requestedBy: "Imran", reviewedBy: "Kavya (Steward accountant)", priorApprovals: ["treasurer"] },
+  { id: "ap-cleancrest", vendor: "CleanCrest Housekeeping", item: "November housekeeping", detail: "12 staff, common areas", amount: rupees(46_800), due: "2026-12-17", budgetHead: "Housekeeping", invoice: "CC-1130", check: "Attendance verified", requestedBy: "Kavya", reviewedBy: "Kavya (Steward accountant)", priorApprovals: [] },
+  { id: "ap-brightspark", vendor: "BrightSpark Electricals", item: "Basement lighting repair", detail: "Tower B2, 18 fittings", amount: rupees(18_400), due: "2026-12-16", budgetHead: "Repairs", invoice: "BS-077", check: "Ticket #T-2231 closed", requestedBy: "Imran", reviewedBy: "Kavya (Steward accountant)", priorApprovals: [] },
+];
+
+/** Bills above the limit need a fresh step-up check and a second office-bearer. */
+export const needsStepUp = (amount: Paise) => amount > STEP_UP_LIMIT;
+export const approversRequired = (amount: Paise) => (needsStepUp(amount) ? 2 : 1);
+
+// ---------------------------------------------------------------- collections
+
+export const collections = {
+  month: "December 2026",
+  billed: rupees(38_00_000),
+  collected: rupees(34_58_000),
+  flatsPaid: 292,
+  ageing: [
+    { bucket: "0–30 days", amount: rupees(2_10_000), flats: 18, tone: "normal" as const },
+    { bucket: "31–60 days", amount: rupees(82_000), flats: 6, tone: "normal" as const },
+    { bucket: "61–90 days", amount: rupees(34_000), flats: 3, tone: "watch" as const },
+    { bucket: "90+ days", amount: rupees(16_000), flats: 1, tone: "overdue" as const, note: "B-702" },
+  ],
+};
+export const outstandingTotal = sumPaise(collections.ageing.map((a) => a.amount));
+
+export const reconciliation = { matched: 142, total: 148 };
+
+// ---------------------------------------------------------------- compliance
+
+export type FilingStatus = "pending" | "draft" | "filed";
+export type Filing = {
+  id: string;
+  name: string;
+  form: string;
+  due: string;
+  owner: string;
+  amount?: Paise;
+  status: FilingStatus;
+  note: string;
+  action?: string;
+  filedOn?: string;
+  proof?: string;
+  kind: "tds" | "gst" | "payroll" | "society";
+};
+
+export const filings: Filing[] = [
+  { id: "f-tds-nov", name: "TDS payment, Nov 2026", form: "Sec 194C / 194J", due: "2026-12-07", owner: "Kavya", amount: rupees(38_400), status: "pending", note: "Challan 281 generated, OLTAS linked", action: "Review challan", kind: "tds" },
+  { id: "f-gstr1-nov", name: "GSTR-1, Nov 2026", form: "Form GSTR-1", due: "2026-12-11", owner: "CA Suresh Rao", amount: rupees(1_14_200), status: "draft", note: "12 maintenance invoices mapped", action: "Review invoices", kind: "gst" },
+  { id: "f-epf-nov", name: "EPF and ESIC, Nov 2026", form: "Electronic challan (ECR)", due: "2026-12-15", owner: "Kavya", amount: rupees(42_500), status: "pending", note: "Attendance verified for 14 staff", action: "View ECR", kind: "payroll" },
+  { id: "f-pt-nov", name: "Professional tax, Nov 2026", form: "Karnataka PT", due: "2026-12-20", owner: "Kavya", amount: rupees(2_800), status: "draft", note: "14 staff, deducted from November payroll", kind: "payroll" },
+  { id: "f-gstr3b-nov", name: "GSTR-3B, Nov 2026", form: "Form GSTR-3B", due: "2026-12-20", owner: "CA Suresh Rao", amount: rupees(1_68_900), status: "draft", note: "Drafts automatically after GSTR-1 is approved", kind: "gst" },
+  { id: "f-tds-q3", name: "TDS return, Q3", form: "Form 24Q / 26Q", due: "2027-01-31", owner: "CA Suresh Rao", status: "draft", note: "Collects Oct to Dec deductions", kind: "tds" },
+  { id: "f-tds-oct", name: "TDS payment, Oct 2026", form: "Sec 194C", due: "2026-11-07", owner: "Kavya", amount: rupees(46_200), status: "filed", filedOn: "2026-11-06", proof: "Challan BSR 0210452", note: "Acknowledged by SBI Koramangala", kind: "tds" },
+  { id: "f-registrar", name: "Registrar annual return", form: "Form O and Form P", due: "2026-09-30", owner: "Rahul Deshpande", amount: rupees(2_500), status: "filed", filedOn: "2026-09-30", proof: "Registrar acknowledgement", note: "Karnataka Societies Act, with AGM minutes and audited balance sheet", kind: "society" },
+];
+
+// ---------------------------------------------------------------- billing run
+
+export const billingFormula = { perSqFt: paise(350), fixedLevy: rupees(1_500), lateFeeAnnualPct: 18, graceDays: 15 };
+
+/** Monthly maintenance for a flat: ₹3.50 per sq ft plus a ₹1,500 fixed levy (hybrid formula). */
+export const maintenanceFor = (sqft: number): Paise => paise(sqft * billingFormula.perSqFt + billingFormula.fixedLevy);
+
+export type BillingFlat = {
+  flat: string;
+  resident: string;
+  sqft: number;
+  tenant?: boolean;
+  arrears: Paise;
+  lateFee: Paise;
+  flag: "verified" | "arrears" | "rate-updated";
+  note?: string;
+  channel: string;
+};
+
+export const billingRun = {
+  id: "BR-2026-12",
+  month: "December 2026",
+  due: "2026-12-20",
+  status: "draft" as const,
+  base: rupees(34_56_000),
+  arrears: rupees(3_18_500),
+  arrearsFlats: 28,
+  lateFees: rupees(42_350),
+  disputeCredits: rupees(14_200),
+  reconciledBy: "Kavya (Steward accountant)",
+  reconciledAt: "05 Dec 2026, 11:30 AM",
+  exceptions: [
+    { title: "12 flats with rate changes", body: "Includes 4 newly occupied penthouses in Tower D moving from the builder rate to the society rate.", tag: "Updated" },
+    { title: "3 dispute credits approved", body: "₹14,200 credited, authorised by Meera Iyer (President), for clubhouse water ingress rework.", tag: "Credited" },
+  ],
+  flats: [
+    { flat: "A-101", resident: "Rajiv Chawla", sqft: 1850, arrears: rupees(0), lateFee: rupees(0), flag: "verified", channel: "Email" },
+    { flat: "B-402", resident: "Sunita Rao", sqft: 2400, arrears: rupees(19_800), lateFee: rupees(594), flag: "arrears", note: "2 prior billing cycles unpaid", channel: "WhatsApp" },
+    { flat: "C-804", resident: "Deepa Nair", sqft: 1450, tenant: true, arrears: rupees(0), lateFee: rupees(0), flag: "verified", note: "Owner copy to K. G. Nair", channel: "WhatsApp" },
+    { flat: "D-1201", resident: "Vikram Mehta", sqft: 3800, arrears: rupees(0), lateFee: rupees(0), flag: "rate-updated", note: "First bill at the society rate", channel: "Email" },
+  ] as BillingFlat[],
+};
+export const billingTotal: Paise = paise(billingRun.base + billingRun.arrears + billingRun.lateFees - billingRun.disputeCredits);
+
+// ---------------------------------------------------------------- operations
+
+export const helpdesk = { open: 12, highPriority: 3, withinSla: 94, slaTarget: 90, firstResponseMins: 22, breached: { title: "Basement light, Tower B2", overBy: "4h over" }, categories: [ { name: "Plumbing", count: 5 }, { name: "Electrical", count: 4 }, { name: "Security", count: 3 } ] };
+
+export const meetings = [
+  { id: "m-q3", title: "Q3 managing committee review", date: "2026-12-18", time: "7:00 PM", place: "Clubhouse hall", status: "Agenda ready" },
+  { id: "m-agm", title: "Annual General Meeting", date: "2027-01-24", time: "10:00 AM", place: "Amphitheatre and online", status: "Notice drafted", key: true },
+];
+
+export const agmPackReadiness = 75;
+
+export const circulations = [
+  { title: "Water tank cleaning schedule", date: "2026-12-04" },
+  { title: "Basement EV charger policy update", date: "2026-11-28" },
+];
+
+export const registers = [
+  { name: "Member register", detail: "Updated 02 Dec 2026", status: "Current" },
+  { name: "Share register", detail: "320 active share certificates", status: "Current" },
+  { name: "AGM minutes", detail: "FY 2025-26 signed and archived", status: "Archived" },
+];
+
+export const handover = {
+  done: 9,
+  total: 11,
+  target: "March 2027",
+  pending: [
+    { title: "Update bank signatory mandate", owner: "Treasurer", due: "2027-01-15" },
+    { title: "Upload signed fire NOC renewal", owner: "Secretary", due: "2026-12-22" },
+  ],
+};
+
+export const stewardTeam = [
+  { ...people.accountant, focus: "Ledger and invoices", active: "12 min ago" },
+  { ...people.ca, focus: "Statutory compliance", active: "2 h ago" },
+  { ...people.manager, focus: "Facilities", active: "4 min ago" },
+];
+
+export const seedActivity = [
+  { who: "Kavya", what: "uploaded 42 vendor bills for Nov 2026", when: "Today, 10:15 AM" },
+  { who: "CA Suresh Rao", what: "prepared the GSTR-1 draft for review", when: "Yesterday, 6:40 PM" },
+  { who: "Imran", what: "marked the STP maintenance checklist complete", when: "Yesterday, 3:20 PM" },
+];

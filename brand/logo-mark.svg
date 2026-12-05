@@ -1,12 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Steward">
-  <!-- PLACEHOLDER keystone mark for design mocks. Replace with the final logo. -->
+  <!-- Steward mark: three buildings with a brass tick, in a rounded forest square. Vector redraw of brand/logo-draft.png. -->
   <rect width="64" height="64" rx="14" fill="#1E4D3A"/>
-  <path d="M10 46 A22 22 0 0 1 54 46 L45 46 A13 13 0 0 0 19 46 Z" fill="#B8934A"/>
-  <path d="M27.98 33.64 L36.02 33.64 L40.03 19.27 L23.97 19.27 Z" fill="#B8934A"/>
-  <g stroke="#1E4D3A" stroke-width="1.8" stroke-linecap="round">
-    <line x1="36.02" y1="33.64" x2="40.03" y2="19.27"/>
-    <line x1="27.98" y1="33.64" x2="23.97" y2="19.27"/>
-    <line x1="42.52" y1="38.36" x2="51.4" y2="31.9"/>
-    <line x1="21.48" y1="38.36" x2="12.6" y2="31.9"/>
+  <g transform="translate(32 30) scale(1.22) translate(-32 -29)">
+  <g fill="#F7F5EF">
+    <polygon points="13.5,22 24,19.5 24,42 13.5,42"/>
+    <polygon points="25,15.5 32,10 39,15.5 39,42 25,42"/>
+    <polygon points="40,19.5 50.5,22 50.5,42 40,42"/>
+    <path d="M8 47.5 Q32 38.5 56 47.5 Q32 41.8 8 47.5 Z"/>
+  </g>
+  <g fill="#1E4D3A">
+    <rect x="27.3" y="17.6" width="2.2" height="2.2"/><rect x="30.9" y="17.6" width="2.2" height="2.2"/><rect x="34.5" y="17.6" width="2.2" height="2.2"/>
+    <rect x="27.3" y="21.6" width="2.2" height="2.2"/><rect x="30.9" y="21.6" width="2.2" height="2.2"/><rect x="34.5" y="21.6" width="2.2" height="2.2"/>
+    <rect x="16" y="25" width="2" height="2"/><rect x="19.6" y="25" width="2" height="2"/>
+    <rect x="16" y="29" width="2" height="2"/><rect x="19.6" y="29" width="2" height="2"/>
+    <rect x="16" y="33" width="2" height="2"/><rect x="19.6" y="33" width="2" height="2"/>
+    <rect x="42.4" y="25" width="2" height="2"/><rect x="46" y="25" width="2" height="2"/>
+    <rect x="42.4" y="29" width="2" height="2"/><rect x="46" y="29" width="2" height="2"/>
+    <rect x="42.4" y="33" width="2" height="2"/><rect x="46" y="33" width="2" height="2"/>
+    <rect x="27.5" y="27" width="9" height="11" rx="0.8"/>
+  </g>
+  <polyline points="29.6,32.6 31.6,34.6 34.6,30.4" fill="none" stroke="#B8934A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 </svg>

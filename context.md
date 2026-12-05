@@ -64,7 +64,7 @@ Full research doc: https://claude.ai/artifact/Hc5yjiBMD2ixEQtEmQsT9q
 - **Colours:** forest `#1E4D3A`, ivory `#F7F5EF`, brass `#B8934A` (use `#8A6420` for brass text on ivory), charcoal `#1C1F1D`, mist `#E4E8E1`, brick `#A23B2A` (overdue and errors only), white.
 - **Type:** Newsreader for headings and large numbers, Manrope for body and UI. Formal, **upright type only, no italics anywhere**.
 - **Style:** calm, trustworthy, formal and warm. Flat design, 8px radius, 1px mist borders, no gradients, no stock photography.
-- **Logo:** keystone mark in a rounded square with the wordmark. The founder is producing logos and collateral himself.
+- **Logo:** three buildings with a brass tick above the "Steward" wordmark (confirmed by the founder on 5 Dec 2026; this replaces the earlier keystone idea). SVGs: `brand/logo-full.svg` (stacked) and `brand/logo-mark.svg` (mark in a rounded forest square). The founder produces collateral himself.
 - Status chips always carry a text label or icon, never colour alone.
 
 ## 7. The 10 workflows (approved by the founder)
@@ -113,7 +113,7 @@ Design files: `design/screens/desktop/` (13 screens) and `design/screens/mobile/
 - How "savings" is measured: baseline (the society's prior filing and penalty history), definition of "avoided", and how much evidence each claim needs. Savings claims must be defensible, not estimated.
 - Whether resident and Steward-team surfaces are built in v2.
 - Mobile delivery: responsive web, an installable web app, or a native app. Passkeys, biometrics and push notifications for approvals behave differently in each.
-- Final logo. Screens use `brand/logo-mark.svg`, a placeholder keystone mark, until the founder's mark is ready. (The sample cast, financial year and savings breakdown used in all designs are fixed in `design/screens/README.md`.)
+- The sample cast, financial year and savings breakdown used in all designs are fixed in `design/screens/README.md`.
 - Operating model for the trained manpower: hiring, training, supervision and quality control (outside the software, but it shapes the roles in the product).
 - Legal and regulatory review of handling society money, financial data and member personal data, including applicable data-protection obligations.
 

@@ -1,9 +1,12 @@
 # Brand assets
 
-| File | What it is | Status |
+| File | What it is | Use |
 |---|---|---|
-| `logo-mark.svg` | Keystone arch in a rounded forest square. Used by every screen mock in `design/screens/`. | **Placeholder.** Drawn to match the arch on the GTM flyer so mocks render. Replace with the founder's final mark; screens reference it at `brand/logo-mark.svg`, so swapping the file updates them all. |
-| `logo-draft.png` | Buildings with a tick, wordmark below. | Draft. Does not match the keystone mark described in `context.md` and has a stray "C" under the wordmark. |
-| `gtm-flyer.png` | Go-to-market flyer with the keystone arch. Contact details are placeholders. | Draft. |
+| `logo-full.svg` | Stacked logo: three buildings with a brass tick over the "Steward" wordmark, forest on transparent. | Sign-in, documents, light backgrounds. The wordmark is live text in Newsreader; convert it to outlines in a design tool before print or merchandise. |
+| `logo-mark.svg` | The buildings mark in ivory inside a rounded forest square. | App icon, favicon, sidebar and headers. Works on ivory and on forest. |
+| `logo-draft.png` | The founder's original raster logo. | Source for the SVG redraw. The stray "C" under the wordmark is not part of the logo. |
+| `gtm-flyer.png` | Go-to-market flyer. It still shows the earlier keystone arch, and its contact details are placeholders. | Draft; update to the buildings logo. |
+
+The SVGs are a hand redraw of `logo-draft.png` (5 Dec 2026). The app (`web/public/`) and the screen mocks (`design/screens/`) use these files, so replacing them updates everything.
 
 Brand rules live in [`context.md`](../context.md#6-brand).

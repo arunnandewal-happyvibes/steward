@@ -4,7 +4,21 @@
 
 Steward is an all-in-one management product for gated communities in India, starting in Bengaluru. It pairs simple software with a trained team (accountant, CA reviewer, on-site manager) so a volunteer managing committee gets clean books, on-time tax filings, tracked resident issues and a clean handover when the committee changes.
 
-> Status: **pre-build.** Product context, architecture principles, research, 13 desktop screen designs and 8 mobile screen designs are in this repo. No technology stack has been chosen yet; that is a deliberate, separate decision (see [architecture.md](architecture.md)).
+> Status: **clickable prototype.** Product context, architecture principles, research, 13 desktop and 8 mobile screen designs, and a clickable front-end prototype with sample data (`web/`) are in this repo. The prototype has no backend; the production stack is still a separate decision (see [architecture.md](architecture.md) and [ADR 0001](docs/decisions/0001-prototype-stack.md)).
+
+## Run the prototype
+
+Needs Node.js 20 or later.
+
+```bash
+npm --prefix web install
+```
+
+```bash
+npm --prefix web run dev
+```
+
+Then open http://localhost:3000. Any email and any 6 digits sign you in. Switch between Treasurer, President and Secretary from the menu at top right; "Reset sample data" in the same menu undoes approvals and the billing publish. Built so far: sign-in, step-up check, the three role homes, savings and proof report, compliance calendar and billing run review, at desktop and mobile width. Other sidebar items show a "not built yet" page.
 
 ## Who it is for
 
@@ -45,7 +59,8 @@ Full definitions are in [context.md](context.md#7-the-10-workflows-approved-by-t
 context.md          Product context and decisions so far. Read first.
 architecture.md     Architecture principles (no stack yet).
 CLAUDE.md           Working agreements for Claude Code sessions.
-brand/              Logo draft and go-to-market flyer.
+brand/              Logo (SVG), logo draft and go-to-market flyer.
+web/                Clickable prototype (Next.js, TypeScript, Tailwind, sample data only).
 design/
   DESIGN.md         Design system (tokens, type, components).
   screens/desktop/  Google Stitch exports at 1440px: code.html + screen.png per screen.

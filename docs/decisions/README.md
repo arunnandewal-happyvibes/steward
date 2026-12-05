@@ -19,4 +19,4 @@ Every significant decision gets a short record here (see [architecture.md](../..
 | 11 | Backup, recovery and availability objectives | Not started |
 | 12 | Data residency, retention and deletion policy | Not started |
 | 13 | Environment and release strategy | Not started |
-| 14 | Technology stack (scorecard against the principles) | Waiting on founder |
+| 14 | Technology stack (scorecard against the principles) | Prototype front end: [0001](0001-prototype-stack.md). Production stack waiting on founder |

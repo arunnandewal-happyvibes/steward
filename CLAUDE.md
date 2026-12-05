@@ -22,4 +22,5 @@ Read these two files in full before any product, design or architecture work:
 - Design system: `design/DESIGN.md`. Screens: `design/screens/desktop/NN-name/` and `design/screens/mobile/NN-name/` (`code.html`, `screen.png`). Same `NN` means the same screen on both. Coverage and known issues: `design/screens/README.md`.
 - Build for both desktop and mobile width. Approvals and step-up work on mobile too.
 - Research: `docs/research/`. Decision records: `docs/decisions/` (use `0000-template.md`).
-- Brand assets: `brand/`.
+- Brand assets: `brand/` (`logo-mark.svg`, `logo-full.svg`; copies in `web/public/`).
+- Clickable prototype: `web/` (Next.js, TypeScript, Tailwind, sample data in `web/src/lib/sample-data.ts`, no backend). Run with `npm --prefix web run dev`, open http://localhost:3000. Money helpers in `web/src/lib/format.ts`.
