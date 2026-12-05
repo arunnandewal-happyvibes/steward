@@ -113,7 +113,7 @@ Design files: `design/screens/desktop/` (13 screens) and `design/screens/mobile/
 - How "savings" is measured: baseline (the society's prior filing and penalty history), definition of "avoided", and how much evidence each claim needs. Savings claims must be defensible, not estimated.
 - Whether resident and Steward-team surfaces are built in v2.
 - Mobile delivery: responsive web, an installable web app, or a native app. Passkeys, biometrics and push notifications for approvals behave differently in each.
-- One consistent sample savings breakdown for all designs (the mobile screens currently show three different breakdowns of the same ₹2,46,000).
+- Final logo. Screens use `brand/logo-mark.svg`, a placeholder keystone mark, until the founder's mark is ready. (The sample cast, financial year and savings breakdown used in all designs are fixed in `design/screens/README.md`.)
 - Operating model for the trained manpower: hiring, training, supervision and quality control (outside the software, but it shapes the roles in the product).
 - Legal and regulatory review of handling society money, financial data and member personal data, including applicable data-protection obligations.
 

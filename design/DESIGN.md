@@ -1,38 +1,38 @@
 ---
 name: Steward
 colors:
-  surface: '#f8faf6'
+  surface: '#f7f5ef'
   surface-dim: '#d9dad7'
-  surface-bright: '#f8faf6'
+  surface-bright: '#f7f5ef'
   surface-container-lowest: '#ffffff'
   surface-container-low: '#f3f4f0'
   surface-container: '#edeeeb'
   surface-container-high: '#e7e9e5'
   surface-container-highest: '#e1e3df'
-  on-surface: '#191c1a'
+  on-surface: '#1c1f1d'
   on-surface-variant: '#414944'
   inverse-surface: '#2e312f'
   inverse-on-surface: '#f0f1ed'
   outline: '#717973'
-  outline-variant: '#c0c9c2'
+  outline-variant: '#e4e8e1'
   surface-tint: '#396753'
   primary: '#013625'
   on-primary: '#ffffff'
   primary-container: '#1e4d3a'
   on-primary-container: '#8cbda4'
   inverse-primary: '#a0d1b8'
-  secondary: '#785915'
+  secondary: '#8a6420'
   on-secondary: '#ffffff'
   secondary-container: '#ffd484'
   on-secondary-container: '#795a16'
-  tertiary: '#610b02'
+  tertiary: '#a23b2a'
   on-tertiary: '#ffffff'
-  tertiary-container: '#812315'
-  on-tertiary-container: '#ff9683'
-  error: '#ba1a1a'
+  tertiary-container: '#a23b2a'
+  on-tertiary-container: '#ffffff'
+  error: '#a23b2a'
   on-error: '#ffffff'
   error-container: '#ffdad6'
-  on-error-container: '#93000a'
+  on-error-container: '#a23b2a'
   primary-fixed: '#bbeed3'
   primary-fixed-dim: '#a0d1b8'
   on-primary-fixed: '#002115'
@@ -45,8 +45,8 @@ colors:
   tertiary-fixed-dim: '#ffb4a6'
   on-tertiary-fixed: '#3f0300'
   on-tertiary-fixed-variant: '#832516'
-  background: '#f8faf6'
-  on-background: '#191c1a'
+  background: '#f7f5ef'
+  on-background: '#1c1f1d'
   surface-variant: '#e1e3df'
 typography:
   display-lg:
@@ -137,6 +137,8 @@ spacing:
   space-lg: 1.5rem
   space-xl: 2rem
 ---
+
+> Token values were aligned with the brand in `context.md` on 5 Dec 2026 (ivory surface, charcoal text, mist borders, dark brass text, brick for errors and overdue). Font stacks in the screens add `system-ui, sans-serif` after Manrope and `Georgia, serif` after Newsreader. `primary` (`#013625`) is kept as the darker hover and active shade of forest `#1E4D3A` (`primary-container`).
 
 ## Brand & Style
 
