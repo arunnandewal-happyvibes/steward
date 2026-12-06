@@ -8,8 +8,9 @@ rm -rf .next out
 # .env.local holds the local Supabase settings for development. Next would also read it during this
 # production build, so set it aside; production settings come from .env.production (see docs/setup).
 if [ -f .env.local ]; then
+  WEB=$(pwd)
   mv .env.local .env.local.publishing
-  trap 'mv .env.local.publishing .env.local' EXIT
+  trap 'mv "$WEB/.env.local.publishing" "$WEB/.env.local"' EXIT
 fi
 npm run build:pages
 touch out/.nojekyll   # serve the _next folder as is
