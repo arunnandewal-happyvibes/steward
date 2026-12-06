@@ -2,15 +2,18 @@ import type { Metadata, Viewport } from "next";
 import { Manrope, Newsreader } from "next/font/google";
 import { ProtoProvider } from "@/lib/store";
 import "./globals.css";
+import { asset } from "@/lib/site";
 
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
 const newsreader = Newsreader({ subsets: ["latin"], variable: "--font-newsreader", style: ["normal"], display: "swap" });
 
 export const metadata: Metadata = {
   title: "Steward",
-  description: "Committee workspace for Amberwood Enclave (prototype with sample data)",
+  description: "Committee workspace for housing societies. Early access with sample data.",
+  // Shared by link only until the trademark check is done; search engines are asked not to list it.
+  robots: { index: false, follow: false },
   applicationName: "Steward",
-  icons: { icon: "/logo-mark.svg", apple: "/apple-touch-icon.png" },
+  icons: { icon: asset("/logo-mark.svg"), apple: asset("/apple-touch-icon.png") },
   appleWebApp: { capable: true, title: "Steward", statusBarStyle: "default" },
   formatDetection: { telephone: false },
 };

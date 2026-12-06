@@ -10,6 +10,7 @@ import {
 import { people, society, type Role } from "@/lib/sample-data";
 import { useApprovals, useProto } from "@/lib/store";
 import { cx } from "./ui";
+import { asset } from "@/lib/site";
 
 type NavItem = { href: string; label: string; icon: LucideIcon; badge?: "approvals" };
 
@@ -50,7 +51,7 @@ function Sidebar() {
   return (
     <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col bg-forest text-white lg:flex">
       <Link href="/home" className="flex items-center gap-3 px-6 py-6">
-        <img src="/logo-mark.svg" alt="" className="size-9 rounded-lg ring-1 ring-white/20" />
+        <img src={asset("/logo-mark.svg")} alt="" className="size-9 rounded-lg ring-1 ring-white/20" />
         <span className="font-serif text-[22px] font-medium tracking-tight">Steward</span>
       </Link>
       <nav aria-label="Main" className="flex-1 space-y-1 overflow-y-auto px-3 pb-6">
@@ -73,7 +74,7 @@ function Sidebar() {
           );
         })}
       </nav>
-      <p className="border-t border-white/10 px-6 py-4 text-[11px] leading-4 text-white/60">Prototype with sample data. Nothing here is sent anywhere.</p>
+      <p className="border-t border-white/10 px-6 py-4 text-[11px] leading-4 text-white/60">Early access with sample data. Nothing here is sent anywhere. <Link href="/policy" className="underline hover:text-white">Terms and privacy</Link></p>
     </aside>
   );
 }
@@ -131,6 +132,7 @@ function RoleMenu() {
           <button type="button" role="menuitem" onClick={() => { reset(); setOpen(false); }} className="flex w-full items-center gap-2 rounded-md px-2 py-2 text-left text-sm text-muted hover:bg-panel">
             <RotateCcw aria-hidden className="size-4" /> Reset sample data
           </button>
+          <Link href="/policy" role="menuitem" className="block rounded-md px-2 py-2 text-sm text-muted hover:bg-panel">Terms and privacy</Link>
           <Link href="/sign-in" role="menuitem" className="block rounded-md px-2 py-2 text-sm text-muted hover:bg-panel">Back to sign-in</Link>
         </div>
       )}
@@ -143,7 +145,7 @@ function Header() {
   return (
     <header className="sticky top-0 z-30 border-b border-mist bg-white pt-[env(safe-area-inset-top)]">
       <div className="flex h-16 items-center gap-3 px-4 sm:px-6 lg:px-8">
-        <img src="/logo-mark.svg" alt="Steward" className="size-9 rounded-lg lg:hidden" />
+        <img src={asset("/logo-mark.svg")} alt="Steward" className="size-9 rounded-lg lg:hidden" />
         <div className="min-w-0 flex-1 lg:flex-none">
           <button type="button" className="flex max-w-full items-center gap-1 text-left" title="Switch society (one society in the prototype)">
             <span className="truncate font-semibold">
@@ -201,6 +203,7 @@ function BottomNav() {
                 </Link>
               ))}
             </div>
+            <p className="mt-4 text-center text-xs text-muted">Early access with sample data · <Link href="/policy" className="font-semibold text-forest underline">Terms and privacy</Link></p>
           </div>
         </div>
       )}

@@ -29,8 +29,12 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+## Publish (early access)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The app is published as static files on GitHub Pages: https://arunnandewal-happyvibes.github.io/steward/
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+./scripts/publish-pages.sh
+```
+
+It runs `npm run build:pages` (static export under `/steward`) and pushes the result to the `gh-pages` branch. Run the phone and laptop checks before publishing. Early access uses sample data only; the Terms and privacy page (`/policy`) reads its registration list from `src/lib/compliance.ts`.

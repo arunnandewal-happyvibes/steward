@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { ArrowRight, FileCheck, Lock, ShieldCheck, Users } from "lucide-react";
 import { Button, PrototypeNote } from "@/components/ui";
 import { society } from "@/lib/sample-data";
+import { asset } from "@/lib/site";
+import Link from "next/link";
 
 const PROMISES = [
   { icon: FileCheck, title: "Proof of every rupee saved", body: "Penalties avoided and errors caught, each backed by a filing, challan or invoice trail." },
@@ -40,7 +42,7 @@ export default function SignInPage() {
       <section className="hidden flex-col justify-between bg-forest p-12 text-white lg:col-span-5 lg:flex">
         <div>
           <div className="flex items-center gap-3">
-            <img src="/logo-mark.svg" alt="" className="size-11 rounded-xl ring-1 ring-white/20" />
+            <img src={asset("/logo-mark.svg")} alt="" className="size-11 rounded-xl ring-1 ring-white/20" />
             <div>
               <p className="font-serif text-2xl">Steward</p>
               <p className="text-[11px] uppercase tracking-[0.08em] text-white/70">Committee workspace</p>
@@ -62,7 +64,7 @@ export default function SignInPage() {
       <section className="flex flex-col items-center justify-center px-4 py-10 sm:px-8 lg:col-span-7">
         <div className="w-full max-w-md">
           <div className="mb-8 text-center lg:hidden">
-            <img src="/logo-full.svg" alt="Steward" className="mx-auto h-32 w-auto" />
+            <img src={asset("/logo-full.svg")} alt="Steward" className="mx-auto h-32 w-auto" />
             <p className="mt-2 text-xs text-muted">{society.name} · {society.city} · Managing committee portal</p>
           </div>
 
@@ -130,7 +132,8 @@ export default function SignInPage() {
 
           <p className="mt-6 flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-[0.06em] text-muted"><Lock aria-hidden className="size-3.5" /> Multi-factor sign-in</p>
           <p className="mt-1 text-center text-xs text-muted">High-value payments always require a fresh step-up check.</p>
-          <div className="mt-6"><PrototypeNote>no real sign-in. Any 6 digits work; no code is sent.</PrototypeNote></div>
+          <div className="mt-6"><PrototypeNote>early access with a fictional society’s sample data. Any 6 digits work; no code is sent. Please don’t enter real details.</PrototypeNote></div>
+          <p className="mt-3 text-center text-xs"><Link href="/policy" className="font-semibold text-forest underline">Terms and privacy</Link> <span className="text-muted">· registrations in progress</span></p>
         </div>
       </section>
     </main>

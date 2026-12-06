@@ -5,13 +5,14 @@
  * the activity they produce. Kept in the browser only (localStorage, best effort).
  * In the real product every one of these actions is checked and recorded on the server.
  */
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { unmatchedCredits, CYCLE_CREDITS, type LedgerHead } from "./bank";
 import { type Formula } from "./billing";
 import { buildFlat, duesSeeds, seedNotes, summarise, type AppliedPayment } from "./dues";
 import { sumPaise } from "./format";
 import { approvalSeeds, approversRequired, filings, needsStepUp, people, Role, seedActivity, TODAY, type ApprovalSeed, type Filing } from "./sample-data";
 import { bankChangeSeeds, vendorById } from "./vendors";
+import { CAPTURE_SLOTS } from "./site";
 
 export type ApprovalRecord = { role: Role; method: "one-tap" | "step-up"; at: string };
 export type Activity = { who: string; what: string; when: string };
@@ -109,6 +110,8 @@ const StoreContext = createContext<Ctx | null>(null);
 
 export function ProtoProvider({ children }: { children: React.ReactNode }) {
   const [state, setState] = useState<State>(initialState);
+  const stateRef = useRef(state);
+  useEffect(() => { stateRef.current = state; }, [state]);
 
   useEffect(() => {
     const saved = load();
@@ -244,7 +247,10 @@ export function ProtoProvider({ children }: { children: React.ReactNode }) {
   const captureBill = useCallback((input: CaptureInput) => {
     const v = vendorById(input.vendorId);
     if (!v) return null;
-    const id = `cap-${Date.now().toString(36)}`;
+    // Sequential ids, so every captured bill has a page built ahead of time (see CAPTURE_SLOTS).
+    const n = stateRef.current.capturedBills.length + 1;
+    if (n > CAPTURE_SLOTS) return null;
+    const id = `cap-${n}`;
     setState((s) => {
       if (v.status === "new" && !s.vendorApprovals[v.id]) return s;
       const who = people[s.role];
