@@ -7,6 +7,7 @@ import { Bell, ChevronDown, Ellipsis, RotateCcw, Search, ShieldCheck, X } from "
 import { people, society, type Role } from "@/lib/sample-data";
 import { useApprovals, useProto } from "@/lib/store";
 import { useAuth } from "@/lib/auth";
+import { AUTH_ENABLED } from "@/lib/supabase";
 import { isAdmin } from "@/lib/admin";
 import { cx } from "./ui";
 import { asset } from "@/lib/site";
@@ -59,7 +60,7 @@ function Sidebar() {
           );
         })}
       </nav>
-      <p className="border-t border-white/10 px-6 py-4 text-[11px] leading-4 text-white/60">Early access with sample data. Nothing here is sent anywhere. <Link href="/policy" className="underline hover:text-white">Terms and privacy</Link></p>
+      <p className="border-t border-white/10 px-6 py-4 text-[11px] leading-4 text-white/60">{AUTH_ENABLED ? "Early access with a fictional society’s sample data. Your account and how you use Steward are recorded. " : "Early access with sample data. Nothing here is sent anywhere. "}<Link href="/policy" className="underline hover:text-white">Terms and privacy</Link></p>
     </aside>
   );
 }
