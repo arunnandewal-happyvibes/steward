@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Manrope, Newsreader } from "next/font/google";
+import { AuthProvider } from "@/lib/auth";
 import { ProtoProvider } from "@/lib/store";
+import { TelemetryTracker } from "@/lib/telemetry";
 import "./globals.css";
 import { asset } from "@/lib/site";
 
@@ -25,7 +27,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-IN" className={`${manrope.variable} ${newsreader.variable}`}>
       <body className="min-h-screen bg-ivory text-charcoal">
-        <ProtoProvider>{children}</ProtoProvider>
+        <AuthProvider>
+          <TelemetryTracker />
+          <ProtoProvider>{children}</ProtoProvider>
+        </AuthProvider>
       </body>
     </html>
   );

@@ -1,33 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import {
-  BadgeCheck, Bell, ChevronDown, Ellipsis, FileText, FolderLock, Headset, House, ListChecks, PiggyBank, ReceiptText,
-  RotateCcw, Search, Settings, ShieldCheck, Store, Users, Wallet, X, type LucideIcon,
-} from "lucide-react";
+import { Bell, ChevronDown, Ellipsis, RotateCcw, Search, ShieldCheck, X } from "lucide-react";
 import { people, society, type Role } from "@/lib/sample-data";
 import { useApprovals, useProto } from "@/lib/store";
+import { useAuth } from "@/lib/auth";
+import { isAdmin } from "@/lib/admin";
 import { cx } from "./ui";
 import { asset } from "@/lib/site";
 
-type NavItem = { href: string; label: string; icon: LucideIcon; badge?: "approvals" };
-
-export const NAV: NavItem[] = [
-  { href: "/home", label: "Home", icon: House },
-  { href: "/savings", label: "Savings", icon: PiggyBank },
-  { href: "/billing", label: "Billing", icon: ReceiptText },
-  { href: "/collections", label: "Collections", icon: Wallet },
-  { href: "/approvals", label: "Approvals", icon: ListChecks, badge: "approvals" },
-  { href: "/vendors", label: "Vendors", icon: Store },
-  { href: "/compliance", label: "Tax and Filings", icon: FileText },
-  { href: "/month-end", label: "Month-End and Audit", icon: BadgeCheck },
-  { href: "/helpdesk", label: "Helpdesk", icon: Headset },
-  { href: "/agm", label: "AGM and Meetings", icon: Users },
-  { href: "/vault", label: "Vault and Handover", icon: FolderLock },
-  { href: "/settings", label: "Settings", icon: Settings },
-];
+export { NAV } from "./nav";
+import { NAV } from "./nav";
 
 const MOBILE_TABS = ["/home", "/approvals", "/billing", "/vault"];
 
@@ -82,6 +67,12 @@ function Sidebar() {
 function RoleMenu() {
   const { role, setRole, reset } = useProto();
   const [open, setOpen] = useState(false);
+  const auth = useAuth();
+  const router = useRouter();
+  const [admin, setAdmin] = useState(false);
+  useEffect(() => {
+    if (auth.enabled && auth.profile) isAdmin().then(setAdmin).catch(() => setAdmin(false));
+  }, [auth.enabled, auth.profile]);
   const ref = useRef<HTMLDivElement>(null);
   const me = people[role];
 
@@ -133,7 +124,17 @@ function RoleMenu() {
             <RotateCcw aria-hidden className="size-4" /> Reset sample data
           </button>
           <Link href="/policy" role="menuitem" className="block rounded-md px-2 py-2 text-sm text-muted hover:bg-panel">Terms and privacy</Link>
-          <Link href="/sign-in" role="menuitem" className="block rounded-md px-2 py-2 text-sm text-muted hover:bg-panel">Back to sign-in</Link>
+          {auth.enabled && auth.profile ? (
+            <>
+              <div className="my-1 border-t border-mist" />
+              <p className="truncate px-2 pt-1 text-xs text-muted">Signed in as {auth.profile.email}</p>
+              <Link href="/account" role="menuitem" className="block rounded-md px-2 py-2 text-sm text-muted hover:bg-panel">Your account</Link>
+              {admin && <Link href="/admin" role="menuitem" className="block rounded-md px-2 py-2 text-sm text-muted hover:bg-panel">Admin: product telemetry</Link>}
+              <button type="button" role="menuitem" onClick={async () => { await auth.signOut(); setOpen(false); router.replace("/sign-in"); }} className="block w-full rounded-md px-2 py-2 text-left text-sm text-muted hover:bg-panel">Sign out</button>
+            </>
+          ) : (
+            <Link href="/sign-in" role="menuitem" className="block rounded-md px-2 py-2 text-sm text-muted hover:bg-panel">Back to sign-in</Link>
+          )}
         </div>
       )}
     </div>

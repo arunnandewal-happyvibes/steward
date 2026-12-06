@@ -5,6 +5,12 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 REMOTE=$(git -C .. remote get-url origin)
 rm -rf .next out
+# .env.local holds the local Supabase settings for development. Next would also read it during this
+# production build, so set it aside; production settings come from .env.production (see docs/setup).
+if [ -f .env.local ]; then
+  mv .env.local .env.local.publishing
+  trap 'mv .env.local.publishing .env.local' EXIT
+fi
 npm run build:pages
 touch out/.nojekyll   # serve the _next folder as is
 TMP=$(mktemp -d)

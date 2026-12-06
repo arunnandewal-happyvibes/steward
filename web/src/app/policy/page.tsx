@@ -5,6 +5,7 @@ import { Card, CardHeader, Chip } from "@/components/ui";
 import { COMPLIANCE_STATUS_LABEL, COMPLIANCE_UPDATED, complianceItems, type ComplianceItem, type ComplianceStatus } from "@/lib/compliance";
 import { formatDate } from "@/lib/format";
 import { asset } from "@/lib/site";
+import { AUTH_ENABLED } from "@/lib/supabase";
 
 export const metadata: Metadata = { title: "Terms and privacy · Steward early access" };
 
@@ -38,22 +39,41 @@ export default function PolicyPage() {
           <ul className="mt-3 list-disc space-y-2 pl-5">
             <li>Steward is in early access. It is not yet a registered company, and the registrations and documents a full launch needs are still in progress. They are listed below with their status, and this page is updated as each one is completed.</li>
             <li>You are trying the committee workspace with a fictional society, Amberwood Enclave. Every name, flat, vendor and amount is sample data.</li>
-            <li>There are no real accounts yet. Sign-in accepts any 6-digit code, and no code is sent.</li>
+            {AUTH_ENABLED ? (
+              <li>Your account is real. You sign in with Google or with a code sent to your email, and every account confirms its email once with a code.</li>
+            ) : (
+              <li>There are no real accounts yet. Sign-in accepts any 6-digit code, and no code is sent.</li>
+            )}
             <li>Tax rules, due dates and savings figures shown are drafts and examples. They are not tax, legal or financial advice, and a chartered accountant has not yet signed them off.</li>
           </ul>
         </Card>
 
         <Card className="border-brass p-5 sm:p-6">
           <h2 className="font-serif text-2xl">Please don’t enter real information</h2>
-          <p className="mt-2">Use only the sample data. Don’t type real names, phone numbers, email addresses, bank details, PAN or GST numbers, or your society’s real figures into any field.</p>
+          <p className="mt-2">{AUTH_ENABLED ? "Apart from your own email address to sign in, use" : "Use"} only the sample data. Don’t type real names, phone numbers, email addresses, bank details, PAN or GST numbers, or your society’s real figures into any field of the workspace.</p>
         </Card>
+
+        {AUTH_ENABLED && (
+          <Card className="p-5 sm:p-6">
+            <h2 className="font-serif text-2xl">What Steward records about you, and why</h2>
+            <ul className="mt-3 list-disc space-y-2 pl-5">
+              <li><strong className="font-semibold">Your account:</strong> your email address, and your name and profile photo if you sign in with Google. Used to identify you.</li>
+              <li><strong className="font-semibold">Your consent and verification:</strong> when you agreed to this notice and which version, and when you verified your email.</li>
+              <li><strong className="font-semibold">Each sign-in:</strong> the time and method; your device type, operating system, browser and screen size; your language and time zone; whether you used the installed app; your approximate country (and region or city where available), worked out from your network address; and the first part of that address. The full IP address isn’t stored. Used to show you your sign-in history and to spot sign-ins from a new device or country.</li>
+              <li><strong className="font-semibold">How you use Steward:</strong> which pages you open and which cards, links and buttons you click (by their label), with the time, linked to your account. Never anything you type into a field. Used by the Steward team to see which features work and which are least used. Only Steward admins can see it.</li>
+              <li><strong className="font-semibold">Not collected:</strong> precise GPS location, contacts, phone number, or anything else on your device.</li>
+              <li><strong className="font-semibold">Who handles it:</strong> Supabase stores accounts in its Mumbai (India) region and sends the codes. Google is involved only if you choose Google sign-in. A location service receives your network address to estimate the country.</li>
+              <li><strong className="font-semibold">How long:</strong> until you delete your account. You can see everything listed here, and delete your account, from “Your account” in the menu under your name.</li>
+            </ul>
+          </Card>
+        )}
 
         <Card className="p-5 sm:p-6">
           <h2 className="font-serif text-2xl">What happens to what you do here</h2>
           <ul className="mt-3 list-disc space-y-2 pl-5">
             <li>Everything you do (approvals, notes, captured bills) is saved only in this browser, on this device, so you can pick up where you left off. Steward does not receive it.</li>
             <li>To clear it, choose “Reset sample data” from the menu under your name, or clear this site’s data in your browser.</li>
-            <li>Steward uses no cookies, analytics or tracking, and the app makes no calls to other services. Fonts and images are served with the app.</li>
+            <li>{AUTH_ENABLED ? "Steward uses no cookies, third-party analytics or advertising trackers; its own usage records are described above. The only other service the app talks to is Supabase, for your account. Your sign-in is kept in this browser’s storage so you stay signed in." : "Steward uses no cookies, analytics or tracking, and the app makes no calls to other services."} Fonts and images are served with the app.</li>
             <li>The app is hosted on GitHub Pages. GitHub may record your IP address when it serves the pages, as described in the <a className="font-semibold text-forest underline" href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer" target="_blank">GitHub privacy statement</a>.</li>
           </ul>
         </Card>

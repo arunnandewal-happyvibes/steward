@@ -9,7 +9,7 @@ Every significant decision gets a short record here (see [architecture.md](../..
 | 1 | Tenant isolation model and how it is enforced and tested | Not started |
 | 2 | Ledger design: account structure, period close, reversal rules | Not started |
 | 3 | Rules layer: how a CA reviews, signs off and releases a rule version | Not started |
-| 4 | Authentication methods, device-trust model, recovery model | Not started |
+| 4 | Authentication methods, device-trust model, recovery model | Partly: accounts and sign-in in [0002](0002-accounts-backend.md); device trust, step-up and recovery open |
 | 5 | Step-up risk policy and approval chain model | Not started |
 | 6 | Audit event model and tamper evidence | Not started |
 | 7 | Document store: versioning, retention, scanning, export | Not started |

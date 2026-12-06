@@ -1,141 +1,193 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { useRouter } from "next/navigation";
-import { ArrowRight, FileCheck, Lock, ShieldCheck, Users } from "lucide-react";
-import { Button, PrototypeNote } from "@/components/ui";
-import { society } from "@/lib/sample-data";
-import { asset } from "@/lib/site";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { ArrowRight, Lock, Mail } from "lucide-react";
+import { AuthFrame, CodeInput, ErrorNote, GoogleMark } from "@/components/auth-ui";
+import { Button, PrototypeNote } from "@/components/ui";
+import { useAuth } from "@/lib/auth";
 
-const PROMISES = [
-  { icon: FileCheck, title: "Proof of every rupee saved", body: "Penalties avoided and errors caught, each backed by a filing, challan or invoice trail." },
-  { icon: ShieldCheck, title: "One-tap approvals on trusted devices", body: "Routine bills in one tap. High-value payments and bank changes always ask again." },
-  { icon: Users, title: "Continuity across committees", body: "Contracts, registers and open items hand over cleanly when office-bearers change." },
-];
+const EMPTY = Array<string>(6).fill("");
 
 export default function SignInPage() {
+  const { enabled } = useAuth();
+  return enabled ? <AccountSignIn /> : <SampleSignIn />;
+}
+
+/** Real sign-in: Google, or a 6-digit code emailed to the user. Entering the code also verifies the email. */
+function AccountSignIn() {
   const router = useRouter();
-  const [step, setStep] = useState<1 | 2>(1);
-  const [id, setId] = useState("arun.menon@amberwood.example");
-  const [digits, setDigits] = useState<string[]>(Array(6).fill(""));
-  const [trust, setTrust] = useState(true);
-  const inputs = useRef<(HTMLInputElement | null)[]>([]);
+  const { loading, session, verified, sendCode, verifyCode, signInWithGoogle, noteTermsAgreed } = useAuth();
+  const [step, setStep] = useState<"start" | "code">("start");
+  const [email, setEmail] = useState("");
+  const [agreed, setAgreed] = useState(false);
+  const [digits, setDigits] = useState(EMPTY);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [resendIn, setResendIn] = useState(0);
   const code = digits.join("");
 
-  const setDigit = (i: number, v: string) => {
-    const clean = v.replace(/\D/g, "");
-    if (clean.length > 1) {
-      const next = clean.slice(0, 6).split("");
-      setDigits([...next, ...Array(6 - next.length).fill("")]);
-      inputs.current[Math.min(5, next.length)]?.focus();
-      return;
+  // Already signed in: go straight on.
+  useEffect(() => {
+    if (!loading && session) router.replace(verified ? "/home" : "/verify");
+  }, [loading, session, verified, router]);
+
+  useEffect(() => {
+    if (resendIn <= 0) return;
+    const t = setTimeout(() => setResendIn((s) => s - 1), 1000);
+    return () => clearTimeout(t);
+  }, [resendIn]);
+
+  const send = async () => {
+    setError(null);
+    if (!agreed) return setError("Please agree to the Terms and privacy notice first.");
+    setBusy(true);
+    noteTermsAgreed();
+    const err = await sendCode(email);
+    setBusy(false);
+    if (err) return setError(err);
+    setDigits(EMPTY);
+    setStep("code");
+    setResendIn(60);
+  };
+
+  const verify = async () => {
+    setError(null);
+    setBusy(true);
+    const err = await verifyCode(email, code);
+    setBusy(false);
+    if (err) return setError(err);
+    router.replace("/home");
+  };
+
+  const google = async () => {
+    setError(null);
+    if (!agreed) return setError("Please agree to the Terms and privacy notice first.");
+    noteTermsAgreed();
+    setBusy(true);
+    const err = await signInWithGoogle();
+    if (err) {
+      setBusy(false);
+      setError(err);
     }
-    const next = [...digits];
-    next[i] = clean;
-    setDigits(next);
-    if (clean && i < 5) inputs.current[i + 1]?.focus();
   };
 
   return (
-    <main className="grid min-h-screen pb-[env(safe-area-inset-bottom)] pt-[env(safe-area-inset-top)] lg:grid-cols-12 lg:p-0">
-      <section className="hidden flex-col justify-between bg-forest p-12 text-white lg:col-span-5 lg:flex">
-        <div>
-          <div className="flex items-center gap-3">
-            <img src={asset("/logo-mark.svg")} alt="" className="size-11 rounded-xl ring-1 ring-white/20" />
-            <div>
-              <p className="font-serif text-2xl">Steward</p>
-              <p className="text-[11px] uppercase tracking-[0.08em] text-white/70">Committee workspace</p>
-            </div>
-          </div>
-          <h1 className="mt-14 max-w-md font-serif text-[40px] leading-[48px]">Your society, professionally stewarded.</h1>
-          <ul className="mt-10 space-y-6">
-            {PROMISES.map(({ icon: Icon, title, body }) => (
-              <li key={title} className="flex gap-4">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-white/10"><Icon aria-hidden className="size-5 text-brass" /></span>
-                <div><p className="font-semibold">{title}</p><p className="mt-0.5 text-sm text-white/75">{body}</p></div>
-              </li>
-            ))}
-          </ul>
+    <AuthFrame
+      footer={
+        <>
+          <p className="mt-6 flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-[0.06em] text-muted"><Lock aria-hidden className="size-3.5" /> Verified sign-in</p>
+          <p className="mt-1 text-center text-xs text-muted">Every account confirms its email with a one-time code.</p>
+          <div className="mt-6"><PrototypeNote>early access. Your account is real; the society inside is a fictional sample.</PrototypeNote></div>
+        </>
+      }
+    >
+      <div className="rounded-lg border border-mist bg-white p-6 sm:p-8">
+        <div className="flex items-center justify-between">
+          <span className="rounded bg-panel px-2 py-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-muted">{step === "start" ? "Step 1 of 2 · Sign in" : "Step 2 of 2 · Verify"}</span>
+          <span className="text-xs font-semibold text-brass-text">Early access</span>
         </div>
-        <p className="text-xs text-white/60">{society.name} · {society.city} · Managing committee portal</p>
-      </section>
+        <h2 className="mt-4 font-serif text-[28px] leading-9">{step === "start" ? "Sign in or create your account" : "Check your email"}</h2>
 
-      <section className="flex flex-col items-center justify-center px-4 py-10 sm:px-8 lg:col-span-7">
-        <div className="w-full max-w-md">
-          <div className="mb-8 text-center lg:hidden">
-            <img src={asset("/logo-full.svg")} alt="Steward" className="mx-auto h-32 w-auto" />
-            <p className="mt-2 text-xs text-muted">{society.name} · {society.city} · Managing committee portal</p>
+        {step === "start" ? (
+          <div className="mt-6 space-y-5">
+            <label className="flex items-start gap-3 text-sm">
+              <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} className="mt-0.5 size-[18px] shrink-0 accent-forest" />
+              <span>I have read and agree to the <Link href="/policy" className="font-semibold text-forest underline">Terms and privacy</Link> notice, including what Steward records when I sign in and use it.</span>
+            </label>
+            <button type="button" onClick={google} disabled={busy} className="flex h-11 w-full items-center justify-center gap-3 rounded-lg border border-mist bg-white text-sm font-semibold hover:bg-panel disabled:opacity-60">
+              <GoogleMark /> Continue with Google
+            </button>
+            <div className="flex items-center gap-3 text-xs text-muted"><span className="h-px flex-1 bg-mist" />or use your email<span className="h-px flex-1 bg-mist" /></div>
+            <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); send(); }}>
+              <label className="block">
+                <span className="text-sm font-semibold">Email address</span>
+                <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="email" placeholder="you@gmail.com" className="mt-2 h-11 w-full rounded-lg border border-mist bg-ivory px-3 focus:border-forest focus:outline-none" />
+              </label>
+              <Button type="submit" className="w-full" icon={Mail} disabled={busy || !email}>{busy ? "Sending…" : "Email me a code"}</Button>
+            </form>
+            {error && <ErrorNote>{error}</ErrorNote>}
           </div>
+        ) : (
+          <form className="mt-6 space-y-5" onSubmit={(e) => { e.preventDefault(); verify(); }}>
+            <p className="text-sm text-muted">
+              Enter the 6-digit code sent to <span className="font-semibold text-charcoal">{email}</span>. It expires in 10 minutes.{" "}
+              <button type="button" className="font-semibold text-forest underline" onClick={() => { setStep("start"); setError(null); }}>Change</button>
+            </p>
+            <fieldset>
+              <legend className="flex w-full justify-between text-sm font-semibold">
+                6-digit code
+                {resendIn > 0 ? (
+                  <span className="num font-normal text-muted">Resend in 0:{String(resendIn).padStart(2, "0")}</span>
+                ) : (
+                  <button type="button" onClick={send} className="font-semibold text-forest underline">Send a new code</button>
+                )}
+              </legend>
+              <CodeInput digits={digits} onChange={setDigits} disabled={busy} />
+            </fieldset>
+            <Button type="submit" className="w-full" icon={ArrowRight} disabled={busy || code.length < 6}>{busy ? "Checking…" : "Verify and continue"}</Button>
+            <p className="text-xs text-muted">Can’t find it? Check spam or promotions. Steward never asks for this code by phone or chat.</p>
+            {error && <ErrorNote>{error}</ErrorNote>}
+          </form>
+        )}
+      </div>
+    </AuthFrame>
+  );
+}
 
-          <div className="rounded-lg border border-mist bg-white p-6 sm:p-8">
-            <div className="flex items-center justify-between">
-              <span className="rounded bg-panel px-2 py-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-muted">Step {step} of 2 · {step === 1 ? "Identify" : "Verify"}</span>
-              <span className="text-xs font-semibold text-brass-text">Committee access</span>
-            </div>
-            <h2 className="mt-4 font-serif text-[28px] leading-9">Sign in to your committee workspace</h2>
+/** Sample sign-in, used when accounts aren't configured (local development without Supabase). */
+function SampleSignIn() {
+  const router = useRouter();
+  const [step, setStep] = useState<1 | 2>(1);
+  const [id, setId] = useState("arun.menon@amberwood.example");
+  const [digits, setDigits] = useState(EMPTY);
+  const [trust, setTrust] = useState(true);
+  const code = digits.join("");
 
-            {step === 1 ? (
-              <form
-                className="mt-6 space-y-5"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  setStep(2);
-                  setTimeout(() => inputs.current[0]?.focus(), 50);
-                }}
-              >
-                <label className="block">
-                  <span className="text-sm font-semibold">Email or phone number</span>
-                  <input value={id} onChange={(e) => setId(e.target.value)} required className="mt-2 h-11 w-full rounded-lg border border-mist bg-ivory px-3 focus:border-forest focus:outline-none" />
-                </label>
-                <Button type="submit" className="w-full" icon={ArrowRight}>Send code</Button>
-              </form>
-            ) : (
-              <form
-                className="mt-6 space-y-5"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  if (code.length === 6) router.push("/home");
-                }}
-              >
-                <p className="text-sm text-muted">
-                  Enter the 6-digit code sent to <span className="font-semibold text-charcoal">{id}</span>.{" "}
-                  <button type="button" className="font-semibold text-forest underline" onClick={() => setStep(1)}>Change</button>
-                </p>
-                <fieldset>
-                  <legend className="flex w-full justify-between text-sm font-semibold">6-digit code <span className="font-normal text-brass-text">Resend in 0:19</span></legend>
-                  <div className="mt-2 grid grid-cols-6 gap-2">
-                    {digits.map((d, i) => (
-                      <input
-                        key={i}
-                        ref={(el) => { inputs.current[i] = el; }}
-                        value={d}
-                        inputMode="numeric"
-                        autoComplete={i === 0 ? "one-time-code" : "off"}
-                        aria-label={`Digit ${i + 1}`}
-                        maxLength={6}
-                        onChange={(e) => setDigit(i, e.target.value)}
-                        onKeyDown={(e) => e.key === "Backspace" && !d && i > 0 && inputs.current[i - 1]?.focus()}
-                        className="num h-14 w-full rounded-lg border border-mist bg-ivory text-center font-serif text-2xl focus:border-forest focus:outline-none"
-                      />
-                    ))}
-                  </div>
-                </fieldset>
-                <label className="flex items-start gap-3 text-sm">
-                  <input type="checkbox" checked={trust} onChange={(e) => setTrust(e.target.checked)} className="mt-0.5 size-[18px] accent-forest" />
-                  <span>Trust this device for 30 days <span className="block text-xs text-muted">Enables one-tap approvals for routine bills. High-value items still ask again.</span></span>
-                </label>
-                <Button type="submit" className="w-full" icon={ArrowRight} disabled={code.length < 6}>Verify and sign in</Button>
-              </form>
-            )}
-          </div>
-
+  return (
+    <AuthFrame
+      footer={
+        <>
           <p className="mt-6 flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-[0.06em] text-muted"><Lock aria-hidden className="size-3.5" /> Multi-factor sign-in</p>
           <p className="mt-1 text-center text-xs text-muted">High-value payments always require a fresh step-up check.</p>
           <div className="mt-6"><PrototypeNote>early access with a fictional society’s sample data. Any 6 digits work; no code is sent. Please don’t enter real details.</PrototypeNote></div>
-          <p className="mt-3 text-center text-xs"><Link href="/policy" className="font-semibold text-forest underline">Terms and privacy</Link> <span className="text-muted">· registrations in progress</span></p>
+        </>
+      }
+    >
+      <div className="rounded-lg border border-mist bg-white p-6 sm:p-8">
+        <div className="flex items-center justify-between">
+          <span className="rounded bg-panel px-2 py-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-muted">Step {step} of 2 · {step === 1 ? "Identify" : "Verify"}</span>
+          <span className="text-xs font-semibold text-brass-text">Committee access</span>
         </div>
-      </section>
-    </main>
+        <h2 className="mt-4 font-serif text-[28px] leading-9">Sign in to your committee workspace</h2>
+
+        {step === 1 ? (
+          <form className="mt-6 space-y-5" onSubmit={(e) => { e.preventDefault(); setStep(2); }}>
+            <label className="block">
+              <span className="text-sm font-semibold">Email or phone number</span>
+              <input value={id} onChange={(e) => setId(e.target.value)} required className="mt-2 h-11 w-full rounded-lg border border-mist bg-ivory px-3 focus:border-forest focus:outline-none" />
+            </label>
+            <Button type="submit" className="w-full" icon={ArrowRight}>Send code</Button>
+          </form>
+        ) : (
+          <form className="mt-6 space-y-5" onSubmit={(e) => { e.preventDefault(); if (code.length === 6) router.push("/home"); }}>
+            <p className="text-sm text-muted">
+              Enter the 6-digit code sent to <span className="font-semibold text-charcoal">{id}</span>.{" "}
+              <button type="button" className="font-semibold text-forest underline" onClick={() => setStep(1)}>Change</button>
+            </p>
+            <fieldset>
+              <legend className="flex w-full justify-between text-sm font-semibold">6-digit code <span className="font-normal text-brass-text">Resend in 0:19</span></legend>
+              <CodeInput digits={digits} onChange={setDigits} />
+            </fieldset>
+            <label className="flex items-start gap-3 text-sm">
+              <input type="checkbox" checked={trust} onChange={(e) => setTrust(e.target.checked)} className="mt-0.5 size-[18px] accent-forest" />
+              <span>Trust this device for 30 days <span className="block text-xs text-muted">Enables one-tap approvals for routine bills. High-value items still ask again.</span></span>
+            </label>
+            <Button type="submit" className="w-full" icon={ArrowRight} disabled={code.length < 6}>Verify and sign in</Button>
+          </form>
+        )}
+      </div>
+    </AuthFrame>
   );
 }
