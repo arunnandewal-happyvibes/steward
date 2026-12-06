@@ -90,6 +90,6 @@ Trademark and domain check for "Steward", a CA partner for tax rules and filing 
 
 ## Caveats
 
-Competitor information comes from public pages and may be incomplete or out of date. Nothing here is tax or legal advice; a CA must confirm all tax treatment. The sample society "Lakeview Residency" and all names and figures in the designs are fictional.
+Competitor information comes from public pages and may be incomplete or out of date. Nothing here is tax or legal advice; a CA must confirm all tax treatment. The sample society "Amberwood Enclave" and all names and figures in the designs are fictional.
 
 © 2026 Steward. All rights reserved.

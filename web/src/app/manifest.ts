@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
     id: "/",
     name: "Steward · Committee workspace",
     short_name: "Steward",
-    description: "Committee workspace for Lakeview Residency (prototype with sample data)",
+    description: "Committee workspace for Amberwood Enclave (prototype with sample data)",
     start_url: "/",
     scope: "/",
     display: "standalone",

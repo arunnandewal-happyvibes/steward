@@ -1,7 +1,7 @@
 /**
  * Month-end close and the committee's one-page report (workflow 5), and the annual audit pack (workflow 6).
  * Receipts and payments are a cash summary for the month. Vendor payments and TDS come from the
- * payment records; the other lines are sample figures for Lakeview Residency.
+ * payment records; the other lines are sample figures for Amberwood Enclave.
  */
 import { unmatchedCredits } from "./bank";
 import { Paise, rupees, sumPaise } from "./format";

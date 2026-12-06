@@ -1,5 +1,5 @@
 /**
- * Sample data for the clickable prototype. Lakeview Residency is fictional.
+ * Sample data for the clickable prototype. Amberwood Enclave is fictional.
  * Cast, figures and financial year follow design/screens/README.md.
  * Totals are computed from their parts, never typed in, so a figure on screen
  * can always be traced to the records below (architecture.md 3.1, 3.3).
@@ -15,7 +15,7 @@ export const TODAY = "2026-12-05";
 export type Role = "treasurer" | "president" | "secretary";
 
 export const society = {
-  name: "Lakeview Residency",
+  name: "Amberwood Enclave",
   city: "Bengaluru",
   flats: 320,
   fy: "FY 2026-27",
@@ -89,10 +89,10 @@ export const savingsItems: SavingsItem[] = [
     category: "Duplicate invoicing",
     amount: rupees(58_000),
     date: "2026-12-02",
-    title: "Duplicate invoice from Otis Lift AMC (Q3)",
-    whatHappened: "Invoice #OT-9821 for ₹58,000 was uploaded again after it had already been processed in the October batch.",
+    title: "Duplicate invoice from Verticor Lifts AMC (Q3)",
+    whatHappened: "Invoice #VT-9821 for ₹58,000 was uploaded again after it had already been processed in the October batch.",
     howCaught: "Kavya matched the GSTIN and PO-2026-881 against paid bills and stopped it before it reached an approver.",
-    evidence: "Invoice trail #OT-9821, vendor credit note",
+    evidence: "Invoice trail #VT-9821, vendor credit note",
     status: "Stopped before payment",
   },
   {
@@ -143,7 +143,7 @@ export const approvalSeeds: ApprovalSeed[] = [
   { id: "ap-secureguard", vendorId: "secureguard", invoiceDate: "2026-12-01", capturedOn: "2026-12-02", vendor: "SecureGuard Services", item: "November security staff", detail: "16 guards and a supervisor", amount: rupees(1_18_000), due: "2026-12-12", budgetHead: "Security", invoice: "INV-8921", check: "Attendance verified", requestedBy: "Kavya", reviewedBy: "Kavya (Steward accountant)", priorApprovals: ["president"] },
   { id: "ap-greenleaf", vendorId: "greenleaf", invoiceDate: "2026-12-01", capturedOn: "2026-12-02", vendor: "GreenLeaf Landscaping", item: "Monthly garden care", detail: "Lawn trimming and hedge work", amount: rupees(42_500), due: "2026-12-14", budgetHead: "Gardening", invoice: "GL-104", check: "Contract rate OK", requestedBy: "Kavya", reviewedBy: "Kavya (Steward accountant)", priorApprovals: [] },
   { id: "ap-aquapure", vendorId: "aquapure", invoiceDate: "2026-12-02", capturedOn: "2026-12-03", vendor: "Aqua Pure STP Solutions", item: "STP maintenance", detail: "Chemicals and monthly service", amount: rupees(36_000), due: "2026-12-15", budgetHead: "STP and water", invoice: "AP-2211", check: "Lab report OK", requestedBy: "Imran", reviewedBy: "Kavya (Steward accountant)", priorApprovals: [] },
-  { id: "ap-otis", vendorId: "otis", invoiceDate: "2026-11-28", capturedOn: "2026-12-01", vendor: "Otis Elevator India", item: "Lift AMC renewal, Q3", detail: "Comprehensive maintenance, Towers A, B and C", amount: rupees(1_45_000), due: "2026-12-18", budgetHead: "Lift and elevator", invoice: "OT-9904", check: "Contract rate OK", requestedBy: "Kavya", reviewedBy: "Kavya (Steward accountant)", priorApprovals: [] },
+  { id: "ap-verticor", vendorId: "verticor", invoiceDate: "2026-11-28", capturedOn: "2026-12-01", vendor: "Verticor Lifts", item: "Lift AMC renewal, Q3", detail: "Comprehensive maintenance, Towers A, B and C", amount: rupees(1_45_000), due: "2026-12-18", budgetHead: "Lift and elevator", invoice: "VT-9904", check: "Contract rate OK", requestedBy: "Kavya", reviewedBy: "Kavya (Steward accountant)", priorApprovals: [] },
   { id: "ap-hydrotech", vendorId: "hydrotech", invoiceDate: "2026-11-30", capturedOn: "2026-12-01", vendor: "HydroTech Membranes", item: "STP membrane replacement", detail: "Stage-2 ultrafiltration unit", amount: rupees(84_500), due: "2026-12-20", budgetHead: "Capital expense", invoice: "HT-0412", check: "3 quotes compared", requestedBy: "Imran", reviewedBy: "Kavya (Steward accountant)", priorApprovals: ["treasurer"] },
   { id: "ap-cleancrest", vendorId: "cleancrest", invoiceDate: "2026-12-01", capturedOn: "2026-12-03", vendor: "CleanCrest Housekeeping", item: "November housekeeping", detail: "12 staff, common areas", amount: rupees(46_800), due: "2026-12-17", budgetHead: "Housekeeping", invoice: "CC-1130", check: "Attendance verified", requestedBy: "Kavya", reviewedBy: "Kavya (Steward accountant)", priorApprovals: [] },
   { id: "ap-brightspark", vendorId: "brightspark", invoiceDate: "2026-12-03", capturedOn: "2026-12-04", vendor: "BrightSpark Electricals", item: "Basement lighting repair", detail: "Tower B2, 18 fittings", amount: rupees(18_400), due: "2026-12-16", budgetHead: "Repairs", invoice: "BS-077", check: "Ticket #T-2231 closed", requestedBy: "Imran", reviewedBy: "Kavya (Steward accountant)", priorApprovals: [] },

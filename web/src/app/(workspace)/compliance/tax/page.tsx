@@ -152,7 +152,7 @@ function GstView() {
         <CardHeader eyebrow="Open question with CA Suresh Rao" title="Does GST apply to maintenance?" icon={CircleHelp} />
         <div className="p-5 sm:p-6">
           <p className="text-sm">
-            The draft rule: once the society’s annual turnover passes <Money value={GST_TURNOVER_LIMIT} />, a member whose maintenance is above <Money value={GST_MAINTENANCE_LIMIT} /> a month pays GST at 18% on the whole amount, not only the part above the limit. The CA must confirm this, and how it applies to Lakeview, before any bill carries GST.
+            The draft rule: once the society’s annual turnover passes <Money value={GST_TURNOVER_LIMIT} />, a member whose maintenance is above <Money value={GST_MAINTENANCE_LIMIT} /> a month pays GST at 18% on the whole amount, not only the part above the limit. The CA must confirm this, and how it applies to Amberwood, before any bill carries GST.
           </p>
           <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-3">
             <Stat label="Maintenance turnover" value={formatINR(a.annualTurnover)} sub="a year, from the billing formula" />

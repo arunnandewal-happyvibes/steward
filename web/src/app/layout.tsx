@@ -8,7 +8,7 @@ const newsreader = Newsreader({ subsets: ["latin"], variable: "--font-newsreader
 
 export const metadata: Metadata = {
   title: "Steward",
-  description: "Committee workspace for Lakeview Residency (prototype with sample data)",
+  description: "Committee workspace for Amberwood Enclave (prototype with sample data)",
   applicationName: "Steward",
   icons: { icon: "/logo-mark.svg", apple: "/apple-touch-icon.png" },
   appleWebApp: { capable: true, title: "Steward", statusBarStyle: "default" },

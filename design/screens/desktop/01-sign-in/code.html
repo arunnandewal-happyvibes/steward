@@ -9,12 +9,12 @@
 <img alt="Steward" class="w-9 h-9 rounded-lg" src="../../../../brand/logo-mark.svg"/>
 <div class="flex flex-col">
 <span class="font-title-lg text-title-lg tracking-tight text-on-primary">Steward</span>
-<span class="font-label-sm text-label-sm uppercase tracking-widest text-on-primary-container">Lakeview Residency · Bengaluru</span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-on-primary-container">Amberwood Enclave · Bengaluru</span>
 </div>
 </div>
 <div class="flex flex-col gap-4">
 <span class="font-label-md text-label-md uppercase tracking-widest text-on-primary-container">Managing Committee Portal</span>
-<h1 class="font-display-lg text-display-lg text-on-primary">Stewardship for Lakeview Residency</h1>
+<h1 class="font-display-lg text-display-lg text-on-primary">Stewardship for Amberwood Enclave</h1>
 <p class="font-body-lg text-body-lg text-on-primary/80 max-w-md">
             A calm, auditable ledger for society treasurers, secretaries, and presidents overseeing shared finances and vendor contracts.
           </p>
@@ -59,7 +59,7 @@
 <label class="font-label-md text-label-md text-on-surface" for="identifier-input">Email or phone number</label>
 <button class="font-label-sm text-label-sm text-primary-container hover:underline" id="toggle-identifier-btn" type="button">Use phone instead</button>
 </div>
-<input class="w-full h-[44px] px-3 bg-surface-container-lowest border border-surface-variant rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary-container" id="identifier-input" placeholder="arun.menon@lakeviewresidency.in or +91 98450 12345" type="text" value="arun.menon@lakeviewresidency.in"/>
+<input class="w-full h-[44px] px-3 bg-surface-container-lowest border border-surface-variant rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary-container" id="identifier-input" placeholder="arun.menon@amberwood.example or +91 98450 12345" type="text" value="arun.menon@amberwood.example"/>
 </div>
 <div class="flex flex-col gap-2">
 <div class="flex items-center justify-between">
@@ -106,7 +106,7 @@
       toggleBtn.addEventListener('click', function () {
         usingEmail = !usingEmail;
         if (usingEmail) {
-          identifierInput.value = 'arun.menon@lakeviewresidency.in';
+          identifierInput.value = 'arun.menon@amberwood.example';
           toggleBtn.textContent = 'Use phone instead';
         } else {
           identifierInput.value = '+91 98450 12345';

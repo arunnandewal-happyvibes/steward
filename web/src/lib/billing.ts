@@ -20,7 +20,7 @@ export type Formula = {
   lateFeeAnnualPct: number;
 };
 
-/** The formula in force for Lakeview Residency (sample). */
+/** The formula in force for Amberwood Enclave (sample). */
 export const savedFormula: Formula = {
   method: "hybrid",
   perSqFt: paise(350),
@@ -48,7 +48,7 @@ export function breakdownFor(f: Formula, sqft: number): Breakdown {
 
 export const monthlyFor = (f: Formula, sqft: number): Paise => breakdownFor(f, sqft).total;
 
-/** Lakeview's 320 flats by carpet area (sample). Used to total a formula across the society. */
+/** Amberwood's 320 flats by carpet area (sample). Used to total a formula across the society. */
 export const flatMix: { sqft: number; count: number }[] = [
   { sqft: 800, count: 14 }, { sqft: 1000, count: 10 }, { sqft: 1200, count: 13 }, { sqft: 1450, count: 6 },
   { sqft: 1850, count: 18 }, { sqft: 2000, count: 22 }, { sqft: 2100, count: 22 }, { sqft: 2400, count: 30 },

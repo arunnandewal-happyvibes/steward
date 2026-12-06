@@ -237,7 +237,7 @@ export default function VendorProfilePage() {
             <Card className="p-5 sm:p-6">
               <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-muted">Note</p>
               <p className="mt-1 text-sm">{v.note}</p>
-              {v.id === "otis" && <Link href="/savings" className="mt-2 inline-block text-[13px] font-semibold text-forest">Counted in the savings report →</Link>}
+              {v.id === "verticor" && <Link href="/savings" className="mt-2 inline-block text-[13px] font-semibold text-forest">Counted in the savings report →</Link>}
             </Card>
           )}
         </div>

@@ -1,6 +1,6 @@
 # Screens
 
-Google Stitch exports for the committee workspace. Each folder holds `screen.png` (rendered) and `code.html` (static, Tailwind via CDN). The same number means the same screen on desktop and mobile. Sample society: Lakeview Residency, 320 flats (fictional).
+Google Stitch exports for the committee workspace. Each folder holds `screen.png` (rendered) and `code.html` (static, Tailwind via CDN). The same number means the same screen on desktop and mobile. Sample society: Amberwood Enclave, 320 flats (fictional).
 
 - `desktop/`: 1440px web layout with a left sidebar.
 - `mobile/`: mobile-width layout with a bottom navigation bar (Home, Approvals, Billing, Vault, More). Added 5 Dec 2026.

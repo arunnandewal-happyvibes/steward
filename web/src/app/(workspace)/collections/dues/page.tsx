@@ -69,7 +69,7 @@ function exportCsv(rows: FlatDues[], actions: Record<string, DuesAction>) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = "lakeview-dues-ageing.csv";
+  a.download = "amberwood-dues-ageing.csv";
   a.click();
   URL.revokeObjectURL(url);
 }

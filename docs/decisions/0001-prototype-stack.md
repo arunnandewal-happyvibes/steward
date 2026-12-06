@@ -17,7 +17,7 @@ The founder wants to use the product on localhost and give feedback in small ste
 
 ## Decision
 
-Build a **clickable prototype** in `web/` with **Next.js 15 (App Router), TypeScript and Tailwind CSS 4**. Data is sample data held in the app (Lakeview Residency). There is no database, no real sign-in and no network calls to Steward services. Approvals change state in the browser only.
+Build a **clickable prototype** in `web/` with **Next.js 15 (App Router), TypeScript and Tailwind CSS 4**. Data is sample data held in the app (Amberwood Enclave). There is no database, no real sign-in and no network calls to Steward services. Approvals change state in the browser only.
 
 Rules the prototype keeps from day one, so they carry into the real build:
 

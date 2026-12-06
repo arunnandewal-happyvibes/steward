@@ -2,7 +2,7 @@
 
 This file carries everything decided so far in the planning conversation, so work in Claude Code starts from the same position. Read it fully before making product, design or architecture decisions. If a request contradicts something here, raise it before acting.
 
-Last updated: 5 December 2026 (mobile screens added, section 8).
+Last updated: 6 December 2026 (decision to build the real product, section 9; sample society renamed).
 
 ---
 
@@ -97,13 +97,15 @@ A full Google Stitch prompt for these screens was produced and is the design ref
 - **G. AGM and meetings (4):** planner, AGM pack builder, live attendance and voting, minutes draft.
 - **H. Continuity (5):** vault, statutory registers, handover centre, incoming-committee onboarding, roles and access transfer.
 
-Decisions on the design brief: dashboard is Treasurer-first with role-based lighter views for President and Secretary. Sample society used in designs: Lakeview Residency, 320 flats, fictional.
+Decisions on the design brief: dashboard is Treasurer-first with role-based lighter views for President and Secretary. Sample society used in designs: Amberwood Enclave, 320 flats, fictional.
 
 **Mobile layouts (added 5 Dec 2026).** The founder added mobile layouts to build from, so the committee workspace is now designed for both desktop (1440px) and mobile width. This supersedes the earlier decision that approvals are desktop web only: the mobile designs include one-tap approvals and the step-up check on the phone. Mobile uses a bottom navigation bar (Home, Approvals with a pending count, Billing, Vault, More) in place of the desktop sidebar. Mobile layouts exist for screens 1 to 8 (groups A and B, plus billing run review); the other 26 are desktop-only so far, or not yet designed. Whether mobile ships as responsive web or a native app is not decided; it affects the stack choice and is listed under open items.
 
 Design files: `design/screens/desktop/` (13 screens) and `design/screens/mobile/` (8 screens). Coverage and known issues are tracked in `design/screens/README.md`.
 
 ## 9. Assumptions and open items
+
+**Decision, 6 Dec 2026:** the founder chose to build the real product rather than publish the prototype as a demo. What a real launch needs (Indian law, security baseline, and the items pending from the founder) is in `docs/research/launch-readiness.md`. The prototype is not published and must not hold real society data. The sample society was renamed to the fictional Amberwood Enclave, because "Lakeview Residency" is a real community in Bengaluru.
 
 **Open items that need a decision or a check**
 - Trademark and domain check for "Steward".

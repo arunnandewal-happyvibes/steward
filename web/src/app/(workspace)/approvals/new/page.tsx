@@ -89,7 +89,7 @@ function CaptureBill() {
       </nav>
       <PageTitle title="Capture a bill" sub="Enter the vendor's invoice. It's checked as you type, then goes to the office-bearers who must approve it." />
 
-      <div className="mb-6"><PrototypeNote>try Otis Elevator India with invoice number OT-9821 to see the duplicate check, or Kaveri Pest Control to see a vendor that isn’t approved yet.</PrototypeNote></div>
+      <div className="mb-6"><PrototypeNote>try Verticor Lifts with invoice number VT-9821 to see the duplicate check, or Kaveri Pest Control to see a vendor that isn’t approved yet.</PrototypeNote></div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
         <Card>

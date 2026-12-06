@@ -15,7 +15,7 @@ const PROMISES = [
 export default function SignInPage() {
   const router = useRouter();
   const [step, setStep] = useState<1 | 2>(1);
-  const [id, setId] = useState("arun.menon@lakeviewresidency.in");
+  const [id, setId] = useState("arun.menon@amberwood.example");
   const [digits, setDigits] = useState<string[]>(Array(6).fill(""));
   const [trust, setTrust] = useState(true);
   const inputs = useRef<(HTMLInputElement | null)[]>([]);

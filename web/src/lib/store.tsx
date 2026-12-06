@@ -69,7 +69,7 @@ const initialState = (): State => ({
   closedPeriods: {},
 });
 
-const KEY = "steward-prototype-v1";
+const KEY = "steward-prototype-v2";
 
 function load(): State | null {
   try {

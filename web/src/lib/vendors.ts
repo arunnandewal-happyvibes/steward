@@ -1,5 +1,5 @@
 /**
- * Vendors, contracts and paid bills (workflow 3). Sample data for Lakeview Residency.
+ * Vendors, contracts and paid bills (workflow 3). Sample data for Amberwood Enclave.
  * Paid-this-year totals are computed from the payment records below, never typed in.
  *
  * TDS sections and rates here are DRAFTS for the prototype, not confirmed by a CA.
@@ -57,12 +57,12 @@ export const vendors: Vendor[] = [
     documents: [{ name: "Service contract 2024-27 (signed)", date: "2024-06-20" }, { name: "GST registration certificate", date: "2024-07-01" }, { name: "PAN card", date: "2024-07-01" }, { name: "Cancelled cheque", date: "2024-07-05" }, { name: "KSPCB consent to operate", date: "2026-05-14" }],
   },
   {
-    id: "otis", name: "Otis Elevator India", category: "Lift maintenance", budgetHead: "Lift and elevator", gstRate: 18, gstin: "29AAACO1203B1ZP", pan: "AAACO1203B", tds: c194_2,
+    id: "verticor", name: "Verticor Lifts", category: "Lift maintenance", budgetHead: "Lift and elevator", gstRate: 18, gstin: "29AAACV1203B1ZP", pan: "AAACV1203B", tds: c194_2,
     bank: { name: "Citibank", last4: "0198", ifsc: "CITI0100000", verifiedOn: "2022-10-01", verifiedBy: "Kavya (Steward accountant)" },
     contract: { ref: "OT-AMC-LR-0881", start: "2025-10-01", end: "2027-09-30", amount: rupees(1_45_000), per: "quarter", terms: "Comprehensive AMC for 9 lifts in Towers A, B and C, billed quarterly" },
     contact: { name: "Service desk", phone: "+91 80••• ••300" }, onboardedOn: "2022-10-01", status: "active",
     documents: [{ name: "Comprehensive AMC 2025-27 (signed)", date: "2025-09-22" }, { name: "GST registration certificate", date: "2022-10-01" }, { name: "PAN card", date: "2022-10-01" }, { name: "Lift licence renewals (9)", date: "2026-06-30" }],
-    note: "Invoice OT-9821 was sent again on 02 Dec 2026 after it had been paid in October. Kavya stopped it before it reached an approver.",
+    note: "Invoice VT-9821 was sent again on 02 Dec 2026 after it had been paid in October. Kavya stopped it before it reached an approver.",
   },
   {
     id: "hydrotech", name: "HydroTech Membranes", category: "STP equipment", budgetHead: "Capital expense", gstRate: 18, gstin: "29AAGCH0412F1ZS", pan: "AAGCH0412F", tds: { section: null, basis: "Purchase of goods" },
@@ -85,7 +85,7 @@ export const vendors: Vendor[] = [
     note: "Paid per job against the 2026 rate card. No annual contract.",
   },
   {
-    id: "prestige", name: "Prestige Power Backup", category: "DG maintenance", budgetHead: "Power backup", gstRate: 18, gstin: "29AAFCP5520R1ZT", pan: "AAFCP5520R", tds: c194_2,
+    id: "ampwise", name: "Ampwise Power Backup", category: "DG maintenance", budgetHead: "Power backup", gstRate: 18, gstin: "29AAFCA5520R1ZT", pan: "AAFCA5520R", tds: c194_2,
     bank: { name: "HDFC Bank", last4: "5520", ifsc: "HDFC0000053", verifiedOn: "2024-01-20", verifiedBy: "Kavya (Steward accountant)" },
     contract: { ref: "PPB/AMC/LR-24", start: "2024-01-16", end: "2027-01-15", amount: rupees(27_000), per: "quarter", terms: "AMC for two 500 kVA DG sets, quarterly service and load test" },
     contact: { name: "Naveen G", phone: "+91 94••• ••552" }, onboardedOn: "2024-01-16", status: "active",
@@ -136,12 +136,12 @@ export const payments: Payment[] = [
   ...monthly("greenleaf", "GL", 97, "Garden care", rupees(42_500)),
   ...monthly("aquapure", "AP", 2204, "STP maintenance", rupees(36_000)),
   ...monthly("cleancrest", "CC", 1123, "Housekeeping", rupees(46_800)),
-  { vendorId: "otis", invoice: "OT-9620", item: "Lift AMC, Q1", paidOn: "2026-07-14", amount: rupees(1_45_000) },
-  { vendorId: "otis", invoice: "OT-9781", item: "Lift AMC, Q2", paidOn: "2026-10-13", amount: rupees(1_45_000) },
-  { vendorId: "otis", invoice: "OT-9821", item: "Lift repair, Tower B (motor rewinding)", paidOn: "2026-10-13", amount: rupees(58_000) },
-  { vendorId: "prestige", invoice: "PPB-3317", item: "DG AMC, Apr to Jun", paidOn: "2026-04-22", amount: rupees(27_000) },
-  { vendorId: "prestige", invoice: "PPB-3402", item: "DG AMC, Jul to Sep", paidOn: "2026-07-21", amount: rupees(27_000) },
-  { vendorId: "prestige", invoice: "PPB-3488", item: "DG AMC, Oct to Dec", paidOn: "2026-10-20", amount: rupees(27_000) },
+  { vendorId: "verticor", invoice: "VT-9620", item: "Lift AMC, Q1", paidOn: "2026-07-14", amount: rupees(1_45_000) },
+  { vendorId: "verticor", invoice: "VT-9781", item: "Lift AMC, Q2", paidOn: "2026-10-13", amount: rupees(1_45_000) },
+  { vendorId: "verticor", invoice: "VT-9821", item: "Lift repair, Tower B (motor rewinding)", paidOn: "2026-10-13", amount: rupees(58_000) },
+  { vendorId: "ampwise", invoice: "APB-3317", item: "DG AMC, Apr to Jun", paidOn: "2026-04-22", amount: rupees(27_000) },
+  { vendorId: "ampwise", invoice: "APB-3402", item: "DG AMC, Jul to Sep", paidOn: "2026-07-21", amount: rupees(27_000) },
+  { vendorId: "ampwise", invoice: "APB-3488", item: "DG AMC, Oct to Dec", paidOn: "2026-10-20", amount: rupees(27_000) },
   { vendorId: "brightspark", invoice: "BS-061", item: "Clubhouse wiring repair", paidOn: "2026-06-03", amount: rupees(12_600) },
   { vendorId: "brightspark", invoice: "BS-068", item: "Tower C staircase lights", paidOn: "2026-08-19", amount: rupees(9_850) },
   { vendorId: "brightspark", invoice: "BS-072", item: "Gate motor control panel", paidOn: "2026-10-07", amount: rupees(15_200) },
